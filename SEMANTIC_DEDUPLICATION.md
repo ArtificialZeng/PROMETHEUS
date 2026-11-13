@@ -1,6 +1,6 @@
 # Semantic result comparison
 
-The current index preserves **93 manuscript PDFs and their source packages**. It presents **90 canonical research entries**: 32 proofs, 18 disproofs, 38 partial results and 2 computational results. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
+The current index preserves **94 manuscript PDFs and their source packages**. It presents **91 canonical research entries**: 32 proofs, 19 disproofs, 38 partial results and 2 computational results. The 2026-11-14 Claude Code entry `phys-cc00001-p01` (triangle-network local models) concerns conjectured network Bell inequalities and was compared against the existing entries; it does not overlap any of them. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
 
 Deduplication compares the original question, physical model, premises, quantifiers, observable and actual result. PDF hashes are used only for artifact integrity. Neither full-PDF text similarity nor a shared internal project number is a semantic equivalence test. The two machines' IDs remain separate: `phys-smallmac…` is the upstream collection, `phys-…` the original and subsequent big_mac collection.
 

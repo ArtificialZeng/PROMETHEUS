@@ -1,0 +1,2 @@
+Files in this folder (flags_high111.json, ws_*.txt, delta_ws_*.txt, probs_*.csv, flag_plotter_high111.py) are copied unchanged from
+https://github.com/tkrivachy/triangle-nonlocality-symmetric-subspace (MIT License, see LICENSE).

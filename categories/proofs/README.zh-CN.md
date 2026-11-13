@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-可检查的 AI 辅助物理研究档案。**保留 93 份 PDF，按 90 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
+可检查的 AI 辅助物理研究档案。**保留 94 份 PDF，按 91 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
 
 全部为待人类科学、新颖性和署名审核的研究草稿。证明、反证仅针对冻结命题的精确范围；部分结果、计算结果不表示原题完整解决。全新 AI 审查是内部检查，不是外部同行评审或期刊接收。原信道 boundariness 稿件仍保留历史绑定门禁缺口。
 
@@ -19,7 +19,7 @@
 | | 规范条目 |
 |---|---:|
 | [证明](../proofs/README.zh-CN.md) | **32** |
-| [反证](../disproofs/README.zh-CN.md) | **18** |
+| [反证](../disproofs/README.zh-CN.md) | **19** |
 | [部分结果](../partial-results/README.zh-CN.md) | **38** |
 | [计算结果](../computational-papers/README.zh-CN.md) | **2** |
 

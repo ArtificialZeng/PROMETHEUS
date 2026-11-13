@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Ein überprüfbares Archiv KI-gestützter Physikforschung. **93 PDFs bleiben erhalten; 90 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
+Ein überprüfbares Archiv KI-gestützter Physikforschung. **94 PDFs bleiben erhalten; 91 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
 
 Alle Texte sind Forschungsentwürfe und benötigen menschliche Prüfung von Wissenschaft, Priorität und Autorenschaft. Beweis und Widerlegung gelten nur im exakt angegebenen Umfang. Teil- und numerische Ergebnisse lösen die ursprüngliche Frage nicht vollständig. Getrennte KI-Prüfkontexte sind interne Kontrollen, kein externes Peer-Review und keine Zeitschriftenannahme. Die historische Einschränkung der Bindungsprüfung des Boundariness-Entwurfs bleibt bestehen.
 
@@ -17,7 +17,7 @@ Wissenschaftliche Aussagen und Titel bleiben in ihrer Quellsprache. Navigation, 
 | | Kanonische Einträge |
 |---|---:|
 | [Beweis](categories/proofs/README.de.md) | **32** |
-| [Widerlegung](categories/disproofs/README.de.md) | **18** |
+| [Widerlegung](categories/disproofs/README.de.md) | **19** |
 | [Teilergebnis](categories/partial-results/README.de.md) | **38** |
 | [Numerisches Ergebnis](categories/computational-papers/README.de.md) | **2** |
 
@@ -739,6 +739,20 @@ Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhän
 | **Vorgeschlagener Beitrag** | An exact fixed-parity fermionic family N=4m+2 has F=p^2+q^2 f(alpha)^m+2pq K_m(alpha), with explicit f and K. At alpha=pi/4, m=8,q=1/4 gives a finite N=34 two-outcome violation Delta=log(25836385/25165824)>0. For every fixed interior angle, parent P remains bounded but average measured-branch P grows linearly with m. |
 | **Grenzen / offene Schwierigkeiten** | Current primary version records and targeted defining/proof sections rechecked 2026-10-14, including the newly identified current bridge-degree v2 and stabilizer counterexample v2/v3. Existing covariance and convolution comparisons retained. Bounded search cannot certify priority; candidate_novel is a proposer hypothesis for fresh review, not acceptance. Exact model and scope are stated in the frozen claim. Human author review remains required. |
 | **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-00034-p01/paper.pdf) · [TeX](projects/phys-00034-p01/manuscript/main.tex) · [Code / data](projects/phys-00034-p01) · [Author handoff](projects/phys-00034-p01/AUTHOR_HANDOFF.md) · [Replay](projects/phys-00034-p01/reproducibility/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-cc00001-p01 · Exactly symmetric triangle-local correlations with s111 &gt; 1/4, and counterexamples to neural-network-conjectured network Bell inequalities</strong> — Widerlegung · Forschungstabelle aufklappen</summary>
+
+| | |
+|---|---|
+| **Hintergrund / ursprüngliche Frage** | Bäumer et al. (PRA 111, 052453, 2025) used the LHV-Net neural-network ansatz to conjecture Bell-type inequalities for the four-outcome triangle network that trade s111 against a penalty for asymmetry, and asked whether an exactly symmetric local distribution with s111 > 1/4 exists. Wang et al. (PRL 136, 180202, 2026) used one of these inequalities, Eq. (14), to support the nonlocality of an experimental Elegant-Joint-Measurement distribution, reporting a violation of more than five standard deviations. |
+| **Ursprüngliche Frage** | im angegebenen Umfang widerlegt |
+| **Ergebnis und genauer Geltungsbereich** | Four-outcome triangle network, each source uniform over 100 values. The explicit rational response tables in certificates/ define triangle-local distributions, verified in exact rational arithmetic: (S) an exactly fully symmetric p with s111 = 0.30458 > 1/4, answering the open question of PRA 111, 052453 affirmatively and violating its Eq. (9), s111 - 0.475 Delta_1 <= 0.289; (P) s111 - 5.211 Delta_2 = 0.32991 > 0.316, violating its Eq. (10), and 0.0922 s111 - 0.9078 Delta_2 = 0.030129 > 0.0264, violating Eq. (14) of PRL 136, 180202. With a third certified model R these violate 9 of 10 (l=1) and 8 of 14 (l=2, fine grid) of the authors' tabulated inequalities with delta_w > 1e-4. |
+| **Vorgeschlagener Beitrag** | Block-exact LP/QP see-saw over 100-valued discretised local models (one party's response table at a time, solved exactly), with basin hopping, and a three-stage exact symmetrisation that yields rational certificates. Recomputing from the PRL's 64 published coincidence counts (3,343 events), its Eq. (14) value 0.03046 +- 0.00077 exceeds the certified local value 0.03013 by only 0.4 sigma, against 5.3 sigma for the conjectured bound. Certificates were re-verified by a second implementation written without access to the search code. |
+| **Grenzen / offene Schwierigkeiten** | Counterexamples to conjectured bounds, not to theorems. The experimental distribution is not shown to be local: its point value stays above every local value found. Unaffected: the proven nonlocality of the ideal EJM distribution (Gitton & Renner, arXiv:2510.15143) and the PRL's neural-network distance evidence (best local distance found here 0.0259 vs reported 0.0230). 0.30458 is a lower bound on the symmetric local maximum. Tabulated inequalities at larger w were not violated. The original authors had not yet been contacted at release; human author review is required. Search and verification code written with Claude Code (Anthropic). |
+| **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-cc00001-p01/paper.pdf) · [TeX](projects/phys-cc00001-p01/manuscript/main.tex) · [Code / data](projects/phys-cc00001-p01) · [Replay](projects/phys-cc00001-p01/README.md) |
 
 </details>
 

@@ -1,0 +1,200 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\input{numbers.tex}
+
+\begin{document}
+
+\title{Exactly symmetric triangle-local correlations with $s_{111}>1/4$,\\
+and counterexamples to neural-network-conjectured network Bell inequalities}
+
+\author{Zijian Zeng}
+\affiliation{UCSI University}
+
+\begin{abstract}
+Bäumer \emph{et al.}\ [Phys.\ Rev.\ A \textbf{111}, 052453 (2025)] used a neural-network ansatz for local models
+(LHV-Net) to conjecture a family of Bell-type inequalities for the triangle network with four outcomes per party.
+The inequalities trade the probability $s_{111}$ that all three parties agree against a penalty $\Delta_l$ for leaving
+the fully symmetric subspace. The authors also asked whether an \emph{exactly} symmetric triangle-local distribution
+with $s_{111}>1/4$ exists. We answer yes: we give an explicit local model with $100$-valued sources and rational
+response functions whose output distribution lies exactly in the symmetric subspace and has $s_{111}=\sSym$. This
+model already violates the first headline inequality, $s_{111}-0.475\,\Delta_1\le 0.289$. A second local model, found
+like the first by alternately solving exact linear or quadratic programs for one party's response function, violates
+the second, $s_{111}-5.211\,\Delta_2\le 0.316$. Together our models violate \ltwov{} of the \ltwon{}
+squared-penalty and \lonev{} of the \lonen{} absolute-penalty inequalities in the authors'
+published tables. One of these inequalities, $0.0922\,s_{111}-0.9078\,\Delta_2\le 0.0264$, was used by Wang
+\emph{et al.}\ [Phys.\ Rev.\ Lett.\ \textbf{136}, 180202 (2026)] to support the nonlocality of an experimental
+Elegant-Joint-Measurement distribution, with a violation of more than five standard deviations. A local model reaches
+$\prlBest$ on its left-hand side. From the raw counts published with that work, the experimental value
+$\expPRL\pm\expSigma$ exceeds this local value by \sigBest{} standard deviations, compared with \sigBound{} against the
+conjectured bound. All models are verified in exact rational arithmetic; certificates and a stand-alone verifier are
+public.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Deciding whether a correlation in a network with independent sources is classical (``local'') is hard because the set
+of local correlations is not convex. In the triangle network, three sources $\alpha,\beta,\gamma$ are each shared by
+two of three parties, and a distribution is triangle-local if
+\begin{equation}
+p(a,b,c)=\int\! d\alpha\, d\beta\, d\gamma\; p_A(a|\beta,\gamma)\,p_B(b|\gamma,\alpha)\,p_C(c|\alpha,\beta).
+\label{eq:local}
+\end{equation}
+The Elegant Joint Measurement (EJM) distribution~\cite{gisin2019} is a highly symmetric quantum distribution in this
+network with four outcomes per party. It was long conjectured to be nonlocal, and this has now been proved with
+inflation~\cite{gitton2025}. Before that proof, Bäumer \emph{et al.}~\cite{baumer2025} mapped the local set near the
+symmetric subspace with LHV-Net, a neural-network ansatz for the response functions in Eq.~\eqref{eq:local}, and
+turned the results into conjectured Bell-type inequalities. Wang \emph{et al.}~\cite{wang2026} then used one of these
+inequalities, together with other neural-network evidence, to argue that an experimentally prepared EJM distribution
+is nonlocal.
+
+A neural network trained to find local models gives an \emph{inner} approximation of the local set: any model it finds
+is local, but failing to find one is not a proof. Inequalities built from the networks' best values are therefore
+conjectures, and their bounds are only as good as the search. Here we search the same objectives with a different
+method, block-exact see-saw optimisation over discretised local models, and certify the models it finds in exact
+arithmetic.
+
+\section{Setting}
+
+Each party outputs $a,b,c\in\{1,2,3,4\}$. Following Ref.~\cite{baumer2025}, the $64$ outcomes split into three classes:
+$I_{111}$ (all equal, 4 outcomes), $I_{112}$ (exactly two equal, 36) and $I_{123}$ (all different, 24). Let
+$s_X=\sum_{I_X}p$ and $M_X=s_X/|I_X|$. A distribution is fully symmetric (invariant under permutations of parties and of
+outcomes) exactly when it is constant on each class. The penalty for asymmetry is
+\begin{equation}
+\Delta_l(p)=\sum_{X}\sum_{(a,b,c)\in I_X}\bigl|M_X-p(a,b,c)\bigr|^l,\qquad l\in\{1,2\},
+\end{equation}
+and $f_w(p)=w\,s_{111}(p)-(1-w)\,\Delta_l(p)$. For each $w$, Ref.~\cite{baumer2025} trained LHV-Net to maximise $f_w$
+and conjectured
+\begin{equation}
+f_w(p)\le f_w(p_{\rm EJM})-\delta_w\quad\text{for all triangle-local }p,
+\label{eq:conj}
+\end{equation}
+with $s_{111}(p_{\rm EJM})=25/64$, $\Delta(p_{\rm EJM})=0$, and $\delta_w$ the gap LHV-Net could not close. The
+estimates of $\delta_w$ are published in the authors' data repository~\cite{repo}. The two headline instances are
+\begin{align}
+s_{111}-0.475\,\Delta_1&\le 0.289, \tag{9}\\
+s_{111}-5.211\,\Delta_2&\le 0.316. \tag{10}
+\end{align}
+In the symmetric subspace, Eq.~(9) reads $s_{111}\le 0.289$. The authors note that analytic constructions reach
+$s_{111}=1/4$ there, and ask whether ``an exactly symmetric local distribution with $s_{111}>1/4$'' exists.
+Ref.~\cite{wang2026} uses the instance $w=0.0922$, $\delta_w\approx0.00957$:
+\begin{equation}
+0.0922\,s_{111}-0.9078\,\Delta_2\le 0.0264. \tag{14}
+\end{equation}
+
+\section{Method}
+
+We take each source uniform over $n=100$ values, so a local model is three $100\times100$ tables of probability vectors.
+With two tables fixed, $p$ is linear in the third. Maximising $s_{111}$ under the $61$ linear equalities that define the
+symmetric subspace is then a linear program (LP). Maximising $f_w$ with $l=1$ is an LP with auxiliary variables, and
+with $l=2$ a convex quadratic program (QP). Each step solves its block exactly, so cycling through the three parties
+never decreases the objective. We start from the authors' published discretised model~\cite{repo} and from random
+deterministic tables. For Eq.~(14) we add basin hopping: reset a random block of cells in one table to random outcomes,
+re-optimise for three cycles, and keep the result if the objective improved. We used HiGHS for the LPs and Clarabel
+for the QPs.
+
+\emph{Exact certification.} For the penalised objectives we round every table to multiples of $2^{-20}$, keeping each row
+summing exactly to one, and evaluate everything in rational arithmetic. Exact symmetry needs more care, because
+some symmetry conditions do not depend on the free table. Charlie's marginal depends only on Charlie's table, and the
+Bob--Charlie marginal does not depend on Alice's. We therefore proceed in three stages.
+\begin{enumerate}
+\item Round Charlie's table and correct its marginal exactly.
+\item Round Bob's table and move small amounts of probability within cells, found by an LP and then solved exactly,
+so that the Bob--Charlie marginal has exactly symmetric form.
+\item Re-solve Alice's LP and correct the rounded solution with an exact, nonnegative combination of within-cell moves.
+\end{enumerate}
+The resulting model has rational entries. Every entry is nonnegative and every row sums to one, so it is local by
+construction. Its distribution is checked in exact arithmetic. The certificates were re-checked by an independent
+implementation written without access to our code.
+
+\section{Results}
+
+\begin{table}[t]
+\caption{Certified triangle-local models (exact rational arithmetic; values rounded for display). Bold: violation of
+the conjectured bound.}
+\label{tab:models}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & S & P\\
+\midrule
+$s_{111}$ & \sSym & \sP\\
+$(s_{112},\,s_{123})$ & $(\sSymTwo,\,\sSymThree)$ & $(\sPTwo,\,\sPThree)$\\
+$\Delta_1$ & $0$ (exact) & \DoneP\\
+$\Delta_2\times10^{4}$ & $0$ (exact) & \DtwoP\\
+Eq.~(9), bound $0.289$ & $\mathbf{\nineSym}$ & \nineP\\
+Eq.~(10), bound $0.316$ & \tenSym & $\mathbf{\tenP}$\\
+Eq.~(14), bound $0.0264$ & $\mathbf{\prlSym}$ & $\mathbf{\prlP}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Open question.} Model S in Table~\ref{tab:models} is exactly fully symmetric, with
+$(s_{111},s_{112},s_{123})=(\sSym,\sSymTwo,\sSymThree)$. So an exactly symmetric local distribution with $s_{111}>1/4$
+exists, and Eq.~(9) is false already inside the symmetric subspace. Before rounding, the see-saw continues to raise
+$s_{111}$ slowly, so $\sSym$ is a lower bound on the symmetric local maximum, not its value.
+
+\emph{Conjectured inequalities.} Model P was optimised for Eq.~(14). It also violates Eq.~(10), by $\tenMargin$, which is
+well beyond the rounding of the printed bound (the authors' tabulated $\delta_w$ at $w=0.1613$ gives $0.3144$). Over the published tables, our models (S, P, and a third certified model R optimised for $w=0.184$) violate \lonev{} of the \lonen{} inequalities with
+$\delta_w>0$ for $l=1$, and \ltwov{} of the \ltwon{} on the fine $l=2$ grid. The violated inequalities are those with
+$w\le\wmaxtwo$ for $l=2$ and $0.50\le w\le0.67$ for $l=1$, which includes both headline instances (Fig.~\ref{fig:l2}). The
+remaining inequalities, at larger $w$, are not violated by any model we found.
+
+\emph{The experimental violation.} The arXiv source of Ref.~\cite{wang2026} includes the $64$ six-fold coincidence counts
+($\expTotal$ events). They reproduce the reported $s_{111}=\expS$ and $\Delta_2=\expD\times10^{-4}$, giving
+$\expPRL$ for the left-hand side of Eq.~(14). Resampling the counts as independent Poisson variables (as in
+Ref.~\cite{wang2026}) gives a standard deviation of $\expSigma$. Against the conjectured bound $0.0264$, the violation is
+$\sigBound\,\sigma$, consistent with the ``more than five standard deviations'' reported. Against our best certified local
+value, $\prlBest$, the margin is $\marginNew$, or $\sigBest\,\sigma$: the experimental value is statistically
+indistinguishable from a local value. Model P also comes close to the experiment in the correlation strength itself,
+with $s_{111}=\sP$ against the measured $\expS$. Even the authors' own published discretised model
+from Ref.~\cite{repo} reaches $0.02711$ on Eq.~(14). Figure~\ref{fig:l2} shows the same comparison across the whole
+$l=2$ family.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_l2.pdf}
+\caption{The $l=2$ family of conjectured inequalities, Eq.~\eqref{eq:conj}, at the tabulated $w$ of Ref.~\cite{repo}.
+Positive values violate the conjectured inequality. Squares: the best of our certified local models. Circles: the
+experimental distribution of Ref.~\cite{wang2026}.}
+\label{fig:l2}
+\end{figure}
+
+\section{Discussion}
+
+Our results do not bear on the nonlocality of the ideal EJM distribution, which has been proved~\cite{gitton2025}. Nor do
+they show that the experimental distribution of Ref.~\cite{wang2026} is local: its point value on Eq.~(14) is still
+above every local value we found. They show that Eq.~(14) no longer provides statistically significant evidence of
+nonlocality for this experiment. Its bound was set by a heuristic search that our models beat by a wide margin. Ref.~\cite{wang2026} also reports a
+second line of evidence, a neural-network estimate of the distance from the experimental distribution to the local set.
+We also minimised the Euclidean distance from the experimental distribution to our local models with the same
+block-exact see-saw. The best distance we reached was $\distBest$, above the reported $0.0230\pm0.0027$, so we have no
+evidence against that line of argument.
+
+More generally, neural-network inner approximations are valuable for intuition, but a bound read off them should be treated
+as an upper estimate of the gap, not as a valid Bell inequality, until it is cross-checked by a different method. The
+check used here is block-exact and cheap: each LP or QP takes seconds on a laptop. Open questions remain: the exact local
+maximum of $s_{111}$ in the symmetric subspace (at least $\sSym$), and whether the inequalities at larger $w$ survive.
+
+\emph{Data and code.} Certificates (JSON with integer numerators and per-table denominators), the stand-alone verifier, the
+search code and the transcribed counts are available at \url{https://github.com/ArtificialZeng/PROMETHEUS/tree/main/projects/phys-cc00001-p01}.
+
+\emph{Use of AI.} The target was identified by an AI-assisted screen of conjectures stated in recent quant-ph abstracts.
+Code, searches and verification were carried out with an AI assistant (Claude, Anthropic) under the author's direction.
+Every claim rests on the exact-arithmetic certificates, which anyone can re-check. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{gisin2019} N. Gisin, Entanglement 25 years after quantum teleportation: testing joint measurements in quantum
+networks, Entropy \textbf{21}, 325 (2019).
+\bibitem{baumer2025} E. Bäumer, V. Gitton, T. Kriváchy, N. Gisin, and R. Renner, Exploring the local landscape in the
+triangle network, Phys. Rev. A \textbf{111}, 052453 (2025), arXiv:2405.08939.
+\bibitem{wang2026} N.-N. Wang, C. Zhang, H. Cao, K. Xu, B.-H. Liu, Y.-F. Huang, C.-F. Li, G.-C. Guo, N. Gisin,
+T. Kriváchy, and M.-O. Renou, Experimental genuine quantum nonlocality in the triangle network, Phys. Rev. Lett.
+\textbf{136}, 180202 (2026), arXiv:2401.15428.
+\bibitem{gitton2025} V. Gitton and R. Renner, The Elegant Joint Measurement is non-classical in the triangle network,
+arXiv:2510.15143 (2025).
+\bibitem{repo} T. Kriváchy \emph{et al.}, data and code for Ref.~\cite{baumer2025},
+\url{https://github.com/tkrivachy/triangle-nonlocality-symmetric-subspace}.
+\end{thebibliography}
+
+\end{document}

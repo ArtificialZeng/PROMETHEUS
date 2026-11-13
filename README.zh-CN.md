@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-可检查的 AI 辅助物理研究档案。**保留 93 份 PDF，按 90 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
+可检查的 AI 辅助物理研究档案。**保留 94 份 PDF，按 91 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
 
 全部为待人类科学、新颖性和署名审核的研究草稿。证明、反证仅针对冻结命题的精确范围；部分结果、计算结果不表示原题完整解决。全新 AI 审查是内部检查，不是外部同行评审或期刊接收。原信道 boundariness 稿件仍保留历史绑定门禁缺口。
 
@@ -17,7 +17,7 @@
 | | 规范条目 |
 |---|---:|
 | [证明](categories/proofs/README.zh-CN.md) | **32** |
-| [反证](categories/disproofs/README.zh-CN.md) | **18** |
+| [反证](categories/disproofs/README.zh-CN.md) | **19** |
 | [部分结果](categories/partial-results/README.zh-CN.md) | **38** |
 | [计算结果](categories/computational-papers/README.zh-CN.md) | **2** |
 
@@ -739,6 +739,20 @@
 | **拟议贡献与创新点** | An exact fixed-parity fermionic family N=4m+2 has F=p^2+q^2 f(alpha)^m+2pq K_m(alpha), with explicit f and K. At alpha=pi/4, m=8,q=1/4 gives a finite N=34 two-outcome violation Delta=log(25836385/25165824)>0. For every fixed interior angle, parent P remains bounded but average measured-branch P grows linearly with m. |
 | **卡点、缺憾及适用限制** | Current primary version records and targeted defining/proof sections rechecked 2026-10-14, including the newly identified current bridge-degree v2 and stabilizer counterexample v2/v3. Existing covariance and convolution comparisons retained. Bounded search cannot certify priority; candidate_novel is a proposer hypothesis for fresh review, not acceptance. Exact model and scope are stated in the frozen claim. Human author review remains required. |
 | **PDF、源码与复现** | [PDF](projects/phys-00034-p01/paper.pdf) · [TeX](projects/phys-00034-p01/manuscript/main.tex) · [Code / data](projects/phys-00034-p01) · [Author handoff](projects/phys-00034-p01/AUTHOR_HANDOFF.md) · [Replay](projects/phys-00034-p01/reproducibility/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-cc00001-p01 · Exactly symmetric triangle-local correlations with s111 &gt; 1/4, and counterexamples to neural-network-conjectured network Bell inequalities</strong> — 反证 · 点击展开研究表格</summary>
+
+| | |
+|---|---|
+| **物理背景 / 原始课题** | Bäumer et al. (PRA 111, 052453, 2025) used the LHV-Net neural-network ansatz to conjecture Bell-type inequalities for the four-outcome triangle network that trade s111 against a penalty for asymmetry, and asked whether an exactly symmetric local distribution with s111 > 1/4 exists. Wang et al. (PRL 136, 180202, 2026) used one of these inequalities, Eq. (14), to support the nonlocality of an experimental Elegant-Joint-Measurement distribution, reporting a violation of more than five standard deviations. |
+| **原题状态** | 在所述范围内被反例否定 |
+| **结论及原题解决的精确范围** | Four-outcome triangle network, each source uniform over 100 values. The explicit rational response tables in certificates/ define triangle-local distributions, verified in exact rational arithmetic: (S) an exactly fully symmetric p with s111 = 0.30458 > 1/4, answering the open question of PRA 111, 052453 affirmatively and violating its Eq. (9), s111 - 0.475 Delta_1 <= 0.289; (P) s111 - 5.211 Delta_2 = 0.32991 > 0.316, violating its Eq. (10), and 0.0922 s111 - 0.9078 Delta_2 = 0.030129 > 0.0264, violating Eq. (14) of PRL 136, 180202. With a third certified model R these violate 9 of 10 (l=1) and 8 of 14 (l=2, fine grid) of the authors' tabulated inequalities with delta_w > 1e-4. |
+| **拟议贡献与创新点** | Block-exact LP/QP see-saw over 100-valued discretised local models (one party's response table at a time, solved exactly), with basin hopping, and a three-stage exact symmetrisation that yields rational certificates. Recomputing from the PRL's 64 published coincidence counts (3,343 events), its Eq. (14) value 0.03046 +- 0.00077 exceeds the certified local value 0.03013 by only 0.4 sigma, against 5.3 sigma for the conjectured bound. Certificates were re-verified by a second implementation written without access to the search code. |
+| **卡点、缺憾及适用限制** | Counterexamples to conjectured bounds, not to theorems. The experimental distribution is not shown to be local: its point value stays above every local value found. Unaffected: the proven nonlocality of the ideal EJM distribution (Gitton & Renner, arXiv:2510.15143) and the PRL's neural-network distance evidence (best local distance found here 0.0259 vs reported 0.0230). 0.30458 is a lower bound on the symmetric local maximum. Tabulated inequalities at larger w were not violated. The original authors had not yet been contacted at release; human author review is required. Search and verification code written with Claude Code (Anthropic). |
+| **PDF、源码与复现** | [PDF](projects/phys-cc00001-p01/paper.pdf) · [TeX](projects/phys-cc00001-p01/manuscript/main.tex) · [Code / data](projects/phys-cc00001-p01) · [Replay](projects/phys-cc00001-p01/README.md) |
 
 </details>
 

@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-An inspectable archive of AI-assisted physics research. **93 PDFs are preserved; 90 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
+An inspectable archive of AI-assisted physics research. **94 PDFs are preserved; 91 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
 
 These are research drafts requiring human scientific, priority and authorship review. Recorded proof/disproof classes refer to the precise frozen claim. Partial and computational results leave the original problem unresolved. Separate AI review contexts are internal checks, not external peer review or journal acceptance. The original channel-boundariness draft retains its historical binding-gate limitation.
 
@@ -19,7 +19,7 @@ Scientific statements and manuscript titles retain their source language. Naviga
 | | Canonical entries |
 |---|---:|
 | [Proof](../proofs/README.md) | **32** |
-| [Disproof](../disproofs/README.md) | **18** |
+| [Disproof](../disproofs/README.md) | **19** |
 | [Partial result](../partial-results/README.md) | **38** |
 | [Computational result](../computational-papers/README.md) | **2** |
 
