@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 95 PDF; проиндексированы 92 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
+Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 96 PDF; проиндексированы 93 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
 
 Это исследовательские черновики, требующие человеческой проверки науки, приоритета и авторства. Доказательства и опровержения относятся только к точной области зафиксированного утверждения. Частичные и вычислительные результаты не означают полного решения исходной задачи. Независимые контексты ИИ — внутренние проверки, а не внешнее рецензирование или принятие журналом. Исторический пробел проверки привязки рукописи о boundariness сохраняется.
 
@@ -18,7 +18,7 @@
 |---|---:|
 | [Доказательство](categories/proofs/README.ru.md) | **32** |
 | [Опровержение](categories/disproofs/README.ru.md) | **19** |
-| [Частичный результат](categories/partial-results/README.ru.md) | **39** |
+| [Частичный результат](categories/partial-results/README.ru.md) | **40** |
 | [Вычислительный результат](categories/computational-papers/README.ru.md) | **2** |
 
 Контролируемый процесс проверяет первоисточники, независимо восстанавливает уравнения, воспроизводит опубликованный эталон и передаёт ограниченный результат свежей внутренней проверке перед написанием и выпуском. Короткие пакеты доказательств и общие инструменты уменьшают повторы. Кэш — часть входа; неизмеренная экономия токенов или вероятность успеха не заявляется.
@@ -1323,6 +1323,20 @@
 | **Предлагаемый вклад** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
 | **Ограничения / нерешённые трудности** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
 | **PDF, исходники и воспроизведение** | [PDF](projects/phys-bond-ssh-01/paper.pdf) · [TeX](projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](projects/phys-bond-ssh-01) · [Replay](projects/phys-bond-ssh-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-half-bps-01 · Coherent overlap near a rectangular half-BPS Young diagram</strong> — Частичный результат · Развернуть исследовательскую таблицу</summary>
+
+| | |
+|---|---|
+| **Контекст / исходная задача** | Lin and Zeng computed the rectangular optimum for M coherent parameters and M rows. A fixed number of boxes at either end can probe which details affect the optimized overlap. |
+| **Исходная задача** | не решена |
+| **Результат и точная область утверждения** | In the large-N bosonic model at bounded positive aspect ratio, the proposed ratio to the rectangular optimum converges to a squared displacement matrix element maximized over its amplitudes. For fixed partitions the ratio equals one for all sufficiently large M exactly when the removed shape transposes the added one. A one-box transfer on a square has sufficient threshold M ≥ 30. |
+| **Предлагаемый вклад** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
+| **Ограничения / нерешённые трудности** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
+| **PDF, исходники и воспроизведение** | [PDF](projects/phys-half-bps-01/paper.pdf) · [TeX](projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](projects/phys-half-bps-01) · [Replay](projects/phys-half-bps-01/README.md) |
 
 </details>
 

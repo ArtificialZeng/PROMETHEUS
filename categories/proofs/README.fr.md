@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Une archive vérifiable de recherche en physique assistée par IA. **95 PDF sont conservés ; 92 entrées canoniques sont indexées.** Trois résultats antérieurs couverts par des conclusions plus générales ou plus fortes restent accessibles comme versions historiques, sans double comptage. « 10 » désigne la collection initiale.
+Une archive vérifiable de recherche en physique assistée par IA. **96 PDF sont conservés ; 93 entrées canoniques sont indexées.** Trois résultats antérieurs couverts par des conclusions plus générales ou plus fortes restent accessibles comme versions historiques, sans double comptage. « 10 » désigne la collection initiale.
 
 Ce sont des manuscrits de recherche nécessitant une vérification humaine de la science, de la priorité et des auteurs. Preuve et réfutation concernent uniquement la portée exacte de la proposition figée. Les résultats partiels et numériques ne résolvent pas entièrement la question initiale. Les contextes IA séparés sont des contrôles internes, pas une évaluation externe ni une acceptation éditoriale. La limitation historique du contrôle de liaison du manuscrit sur la boundariness demeure.
 
@@ -20,7 +20,7 @@ Les énoncés scientifiques et les titres gardent leur langue source. Navigation
 |---|---:|
 | [Preuve](../proofs/README.fr.md) | **32** |
 | [Réfutation](../disproofs/README.fr.md) | **19** |
-| [Résultat partiel](../partial-results/README.fr.md) | **39** |
+| [Résultat partiel](../partial-results/README.fr.md) | **40** |
 | [Résultat numérique](../computational-papers/README.fr.md) | **2** |
 
 Le processus supervisé vérifie les sources primaires, reconstruit indépendamment les équations, reproduit un résultat publié et fait contrôler chaque contribution limitée avant rédaction et validation. Des dossiers courts et des outils partagés réduisent les répétitions. Le cache est une partie de l’entrée ; aucune économie de tokens ou probabilité de succès non mesurée n’est annoncée.

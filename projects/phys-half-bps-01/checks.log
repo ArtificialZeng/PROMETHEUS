@@ -1,0 +1,10 @@
+400 rectangle comparisons, equality exactly on the diagonal
+7 exact complex resultants and 293 rational character identities
+Square background, M*log(e*trial ratio), add and remove
+  16  0.52673669  2.00662094
+  32  0.51248214  2.00163421
+  64  0.50604354  2.00040731
+ 128  0.50297494  2.00010175
+ 256  0.50147606  2.00002543
+ 512  0.50073522  2.00000636
+Predicted limits: 0.5 and 2

@@ -1,8 +1,10 @@
 # Semantic result comparison
 
-The current index preserves **95 manuscript PDFs and their source packages**. It presents **92 canonical research entries**: 32 proofs, 19 disproofs, 39 partial results and 2 computational results. The 2026-11-14 Claude Code entry `phys-cc00001-p01` (triangle-network local models) concerns conjectured network Bell inequalities and was compared against the existing entries; it does not overlap any of them. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
+The current index preserves **96 manuscript PDFs and their source packages**. It presents **93 canonical research entries**: 32 proofs, 19 disproofs, 40 partial results and 2 computational results. The 2026-11-14 Claude Code entry `phys-cc00001-p01` (triangle-network local models) concerns conjectured network Bell inequalities and was compared against the existing entries; it does not overlap any of them. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
 
 The 2026-12-18 entry `phys-bond-ssh-01` compares an arbitrary even number of electrons with separated pairs in a bond-phonon model. The existing entry on Su–Schrieffer–Heeger edge splitting concerns a one-body boundary spectrum. The observables and claims are distinct.
+
+The 2026-12-18 entry `phys-half-bps-01` studies half-BPS coherent-state overlaps with fixed Young-diagram changes. The existing archive entries do not address this Schur-polynomial optimization. The package distinguishes the established rectangle formula from the candidate extension.
 
 Deduplication compares the original question, physical model, premises, quantifiers, observable and actual result. PDF hashes are used only for artifact integrity. Neither full-PDF text similarity nor a shared internal project number is a semantic equivalence test. The two machines' IDs remain separate: `phys-smallmac…` is the upstream collection, `phys-…` the original and subsequent big_mac collection.
 

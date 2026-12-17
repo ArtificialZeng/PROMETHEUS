@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-An inspectable archive of AI-assisted physics research. **95 PDFs are preserved; 92 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
+An inspectable archive of AI-assisted physics research. **96 PDFs are preserved; 93 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
 
 These are research drafts requiring human scientific, priority and authorship review. Recorded proof/disproof classes refer to the precise frozen claim. Partial and computational results leave the original problem unresolved. Separate AI review contexts are internal checks, not external peer review or journal acceptance. The original channel-boundariness draft retains its historical binding-gate limitation.
 
@@ -18,7 +18,7 @@ Scientific statements and manuscript titles retain their source language. Naviga
 |---|---:|
 | [Proof](categories/proofs/README.md) | **32** |
 | [Disproof](categories/disproofs/README.md) | **19** |
-| [Partial result](categories/partial-results/README.md) | **39** |
+| [Partial result](categories/partial-results/README.md) | **40** |
 | [Computational result](categories/computational-papers/README.md) | **2** |
 
 The supervised workflow checks primary sources, reconstructs equations independently, reproduces a published baseline, develops a bounded result, and uses a fresh internal referee before writing and release checks. Compact evidence-indexed handoffs and shared tools reduce repeated work; cached input is a subset of input, not additional usage. No unmeasured token savings or success rate is asserted.
@@ -1323,6 +1323,20 @@ The supervised workflow checks primary sources, reconstructs equations independe
 | **Proposed contribution** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
 | **Limitations / bottlenecks** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
 | **PDF, source and replay** | [PDF](projects/phys-bond-ssh-01/paper.pdf) · [TeX](projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](projects/phys-bond-ssh-01) · [Replay](projects/phys-bond-ssh-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-half-bps-01 · Coherent overlap near a rectangular half-BPS Young diagram</strong> — Partial result · Click to expand the research table</summary>
+
+| | |
+|---|---|
+| **Background / original question** | Lin and Zeng computed the rectangular optimum for M coherent parameters and M rows. A fixed number of boxes at either end can probe which details affect the optimized overlap. |
+| **Original question** | unresolved |
+| **Result and exact original-problem scope** | In the large-N bosonic model at bounded positive aspect ratio, the proposed ratio to the rectangular optimum converges to a squared displacement matrix element maximized over its amplitudes. For fixed partitions the ratio equals one for all sufficiently large M exactly when the removed shape transposes the added one. A one-box transfer on a square has sufficient threshold M ≥ 30. |
+| **Proposed contribution** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
+| **Limitations / bottlenecks** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
+| **PDF, source and replay** | [PDF](projects/phys-half-bps-01/paper.pdf) · [TeX](projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](projects/phys-half-bps-01) · [Replay](projects/phys-half-bps-01/README.md) |
 
 </details>
 
