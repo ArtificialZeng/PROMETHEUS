@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,xcolor,fancyhdr,booktabs,titlesec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{122A43}
+\definecolor{sea}{HTML}{09695D}
+\definecolor{grey}{HTML}{476379}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Coherent overlap near a rectangular half-BPS Young diagram}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MATHEMATICAL PHYSICS\quad / \quad HALF-BPS STATES}
+\fancyhead[R]{\sffamily\small\color{grey}RESEARCH NOTE\quad 18 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{grey}AI-assisted candidate proof\quad / \quad Independent review invited}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\enspace / \enspace 8}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{sea}\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\dd}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Tr}{\mathcal R}
+\newcommand{\Ch}{\mathcal X}
+\newcommand{\E}{\mathcal E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\linespread{1.08}\setlength{\emergencystretch}{2em}
+\begin{document}\color{ink}
+{\LARGE\sffamily\bfseries Coherent overlap near a rectangular\\[3pt]half-BPS Young diagram\par}
+{\sffamily\color{sea}Fixed additions, fixed removals and a transpose criterion for exact equality\par}
+\medskip
+How much does a small change of a Young diagram affect its best overlap with a coherent state? With exactly as many complex parameters as rows, adding a single box to a large square costs a factor tending to $e^{-1}$ in squared overlap. Moving one box from the last row to the first can cost exactly nothing. The proposed results below explain this contrast for arbitrary fixed partitions.
+
+\lead{Observable.} Use the large-$N$ bosonic normalization of Lin and Zeng [1, Secs. 3--4]. For an alphabet $x=(x_1,\ldots,x_M)\in\dd^M$, where $\dd$ is the open unit disk, define
+\[
+ \Tr(x)=\prod_{i,j=1}^M(1-x_i\bar x_j),\qquad
+ F_M(\lambda)=\sup_x \Tr(x)|s_\lambda(x)|^2.
+\]
+Here $s_\lambda$ is the Schur polynomial. The Cauchy identity makes $\Tr(x)$ the reciprocal squared norm of the coherent state. We optimize over this specified family only. Put
+\[
+ B_{L,M}=\left(\frac L{L+M}\right)^L\left(\frac M{L+M}\right)^M,\qquad
+ \rho=\frac L{L+M}.
+\]
+For fixed partitions $\alpha,\beta$, put $\lambda_i=L+\alpha_i-\beta_{M+1-i}$ using zero padding. Take $\ell(\alpha)+\ell(\beta)\le M$ and $L>\beta_1$ (empty parts are zero). Define $Q_{\alpha,\beta}=F_M(\lambda)/B_{L,M}$.
+
+\lead{Main results.} Let $M\to\infty$ with $L/M$ in any fixed compact subinterval of $(0,\infty)$. A prime on a partition denotes transpose.
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item The ratio tends to the maximum squared matrix element of a bosonic displacement between the Schur states $\alpha$ and $\beta'$ (Section 3). The error is $O(M^{-1})$.
+\item If $\beta=\alpha'$, then $Q_{\alpha,\beta}=1$ exactly for all sufficiently large $M$. Otherwise its limit is strictly below one.
+\item For a fixed nonempty partition $\nu$ of size $d$, the same constant $C_\nu>0$ occurs on both sides, with different first corrections:
+\[
+ \log Q_{\nu,\varnothing}=\log C_\nu+\frac{d\rho}{M}+O(M^{-2}),\qquad
+ \log Q_{\varnothing,\nu}=\log C_\nu+\frac{d}{\rho M}+O(M^{-2}).
+\]
+\end{enumerate}
+The results concern the stated overlap functional. They do not assert finite-rank supergravity corrections, a topology observable for arbitrary superpositions, or a dynamical transition rate. The rectangle value itself is due to [1]. For the one-box transfer on a square, Section 6 gives the explicit sufficient threshold $M\ge30$.
+
+\clearpage
+\section{1. The rectangle and the entropy comparison}
+Let $P_M(z)=\prod_i(z-x_i)$ and $P_j^*(z)=z^j\overline{P_j(1/\bar z)}$. The standard Szegő recursion in our phase convention is
+\[
+ P_0=1,\qquad P_j=zP_{j-1}+c_jP_{j-1}^*,\qquad
+ P_j^*=P_{j-1}^*+\bar c_j zP_{j-1}.
+\]
+It parametrizes monic disk-rooted polynomials by independent $c_j\in\dd$. Indeed, on the unit circle the two polynomials $P_{j-1},P_{j-1}^*$ have equal modulus, so Rouché's theorem proves the forward direction. Conversely $c_j=P_j(0)$ has modulus below one and
+\[
+ P_{j-1}=\frac{P_j-c_jP_j^*}{z(1-|c_j|^2)}
+\]
+is monic with all roots in the disk by the same argument.
+
+\lead{Finite product identity.} Write $\Tr_j=\prod_{P_j(u)=0}P_j^*(u)$, with multiplicities. At a root of $P_j$, $P_j^*=(1-|c_j|^2)P_{j-1}^*$. The product of $P_{j-1}^*$ over those roots is unchanged if we replace $P_j$ by $zP_{j-1}$, since the two monic polynomials agree modulo $P_{j-1}^*$. This follows by evaluating at the roots of $P_{j-1}^*$ in the reversed resultant and also covers a constant reverse polynomial. Since $P_{j-1}^*(0)=1$,
+\[
+ \Tr(x)=\prod_{j=1}^M(1-|c_j|^2)^j,\qquad
+ -\log\Tr_j=\sum_{k\ge1}\frac{|p_k^{(j)}|^2}{k},
+ \quad p_k^{(j)}=\sum_{P_j(u)=0}u^k . \tag{1}
+\]
+The second identity follows by expanding the logarithms. This is a finite-polynomial instance of familiar Szegő identities [4].
+
+\lead{Global optimization.} For the rectangle, $s_{(L^M)}=(\prod x_i)^L$. Its normalized probability is $\Tr_{M-1}t^L(1-t)^M$ with $t=|c_M|^2$. The unique optimal modulus is $t=\rho$, and every $c_j$ for $j<M$ must vanish. Thus the optimizers are regular $M$-gons of radius $\rho^{1/(2M)}$, up to rotation and permutation. This proves [1, Eq. (4.3)] without an equal-radius ansatz.
+
+\lead{Sign in the preprint.} Equations (4.4) and (B.14) of \arx{1705.10776v2} display the opposite of the comparison implied by (4.3). Indeed
+\[
+ B_{L,M}=2^{-(L+M)}\exp\!\left((L+M)
+ [\rho\log(2\rho)+(1-\rho)\log(2(1-\rho))]\right)\ge 2^{-(L+M)} .
+\]
+Equality holds only for $L=M$. Already $L=2m,\ M=m$ gives a ratio $(32/27)^m$ to the proposed upper bound. This observation leaves the exact rectangle value intact.
+
+\clearpage
+\section{2. A fixed change at each end}
+Let $D=\max(1,|\alpha|,|\beta|)$. For $v\in\CC^D$ let $s_\lambda[v]$ denote Schur evaluation with power sums $p_k=v_k$ for $1\le k\le D$ and zero thereafter. Use the same convention for skew Schur functions. Equivalently, the complete functions are the coefficients of $\exp(\sum v_k z^k/k)$. Write
+\[
+ A(v)=\sum_{k=1}^D |v_k|^2/k,\qquad
+ \Ch(v,w)=\sum_\tau(-1)^{|\tau|}s_{\alpha/\tau}[v]s_{\beta/\tau'}[w].
+\]
+Only $\tau\subseteq\alpha$ with $\tau'\subseteq\beta$ contribute. For nonzero $x_i$ put $p_k=\sum_i x_i^k$, $r_k=\sum_i x_i^{-k}$ for $1\le k\le D$. The rational general linear character identity [5, rational character expansion] gives
+\[
+ s_\lambda(x)=(\prod_i x_i)^L\Ch(p,r).
+\]
+This follows by shifting every weight in the Weyl alternant by $L$ and expanding the remaining rational character by Littlewood's formula. If any variable vanishes, $s_\lambda=0$ since $\lambda_M>0$.
+
+\lead{Separating the last coefficient.} For $c=c_M\ne0$ and $t=|c|^2$ write
+\[
+ W(t)=\frac{t^L(1-t)^M}{B_{L,M}},\qquad
+ \E=-\log\Tr_{M-1}=\sum_{j<M}-j\log(1-|c_j|^2).
+\]
+The objective divided by $B_{L,M}$ is
+\[
+ W(t)e^{-\E}|\Ch(p,r)|^2. \tag{2}
+\]
+With $b_j=P_j/P_j^*$, $u_k=p_k^{(M-1)}$ and $[z^k]$ denoting a Taylor coefficient, the recursion gives
+\[
+ \bar p_k=\bar u_k-k[z^k]\log(1+\bar c z b_{M-1}),\qquad
+ r_k=\bar u_k-k[z^k]\log(1+z b_{M-1}/c). \tag{3}
+\]
+Indeed $P_M^*=\prod_i(1-\bar x_i z)$ while $P_M/c=\prod_i(1-z/x_i)$. The logarithms need only be interpreted as series at zero.
+
+\lead{Compactness for optimizing sequences.} The $b_j$ map the disk to its closure. By (1) and (3), $|\Ch(p,r)|^2\le C(1+\E)^K t^{-K}$ for fixed $C,K$. The maximum of $W(t)t^{-K}$ occurs at $(L-K)/(L+M-K)$ and is uniformly bounded for large $M$, by evaluating $t^{-K}$ there and using $W\le1$. It decays exponentially outside a fixed compact subinterval of $(0,1)$ by strict log concavity. Thus whenever (2) is bounded below by a positive constant, $t$ stays in such an interval and $\E$ stays bounded. All implicit constants below may depend on the fixed partitions and aspect-ratio interval.
+\clearpage
+\section{3. The limiting displacement problem}
+Define
+\[
+ C_{\alpha,\beta}=\max_{v\in\CC^D} e^{-A(v)}|\Ch(v,\bar v)|^2,\qquad
+ C_\nu=C_{\nu,\varnothing}=C_{\varnothing,\nu}.
+\]
+The maximum exists by Gaussian decay and is positive. The term of highest combined weighted degree in $\Ch(v,\bar v)$ is $s_\alpha[v]s_\beta[\bar v]$, a nonzero polynomial in real and imaginary parts. Give coordinate $v_k$ and its conjugate weight $k$.
+
+\lead{A unitary interpretation.} Use the Hall inner product on symmetric functions, with the Schur basis orthonormal and $a_k^\dagger=p_k/\sqrt k,\ a_k=\sqrt k\,\partial_{p_k}$ on polynomial coordinates. The unitary displacement with amplitudes $v_k/\sqrt k$ has the normally ordered form
+\[
+ U(v)=e^{-A(v)/2}\exp\!\left(\sum_{k=1}^D v_k p_k/k\right)
+                    \exp\!\left(-\sum_{k=1}^D\bar v_k\partial_{p_k}\right).
+\]
+Indeed each creation-annihilation pair has commutator $[a_k,a_k^\dagger]=1$. Equivalently this is a Gaussian-space translation with a compensating exponential. On the Schur basis, the second exponential translates the power sums by $-\bar v$ and the first acts by Cauchy multiplication. The skew branching identity gives
+\[
+ \langle s_\alpha,U(v)s_{\beta'}\rangle
+ =e^{-A(v)/2}\sum_\tau s_{\alpha/\tau}[v]s_{\beta'/\tau}[-\bar v]
+ =(-1)^{|\beta|}e^{-A(v)/2}\Ch(v,\bar v).
+\]
+Here $-\bar v$ negates each power sum. The last step follows from
+$s_{\gamma/\tau}[-w]=(-1)^{|\gamma|-|\tau|}s_{\gamma'/\tau'}[w]$, obtained by the standard involution interchanging elementary and complete functions followed by a change of sign of the alphabet.
+
+\lead{Equality condition.} The squared matrix element is at most one. For $v\ne0$ the translated input is a nonzero polynomial multiplied by a nonconstant exponential, so it cannot be proportional to a Schur polynomial. To see this, restrict to a generic affine line where the exponent has nonzero slope and the translated polynomial is nonzero. Thus
+\[
+ C_{\alpha,\beta}=1\quad\Longleftrightarrow\quad\beta=\alpha',
+\]
+and in this case only $v=0$ attains one. In the one-box case $s_{(1)}[v]=v_1$ so $C_{(1)}=\max_{s\ge0}se^{-s}=e^{-1}$.
+
+This finite-dimensional problem appears after optimizing over all $M$ coherent parameters. Establishing the reduction requires both a realizability argument and control of the last few reflection coefficients.
+
+\clearpage
+\section{4. Realization and control of the last coefficients}
+\lead{Realization.} Given fixed $v$, let $H_n(z)$ be the degree-$n$ Taylor truncation of
+$H(z)=\exp(-\sum_{k\le D}\bar v_k z^k/k)$. On $|z|\le2$, $H_n/H=1+O(\theta^n)$ for some $0<\theta<1$, by Cauchy estimates on a larger circle. Thus for large $n$, $H_n$ is zero-free there and is the reverse of a monic polynomial $P_n$ with all zeros in $\dd$. The coefficients of $\log H_n$ through degree $D$ equal those of $\log H$. Applying Cauchy estimates to $\log(H_n/H)$ in (1) gives
+\[
+ p_k^{(n)}=v_k\ (k\le D),\qquad -\log\Tr_n=A(v)+O(\theta^n).
+\]
+Take $n=\lfloor M/3\rfloor$, extend by $c_j=0$ up to $M-1$ and let $|c_M|^2=\rho$. Then $b_{M-1}=z^{M-1-n}b_n$ so $p=v,\ r=\bar v$. This proves $Q_{\alpha,\beta}\ge C_{\alpha,\beta}-O(\theta^{\lfloor M/3\rfloor})$ and justifies use of the compact bounds in Section 2 at optimizers.
+
+\lead{A cut with small boundary cost.} By (1), $\sum_{j\ge M/4}^{M-1}|c_j|^2=O(M^{-1})$ whenever $\E$ is bounded. Choose $m$ between $M/3$ and $M/2$ such that the last $D$ coefficients through $m$ have squared sum $O(M^{-2})$, by averaging. Set
+\[
+ v_k=p_k^{(m)},\quad T=\sum_{m<j<M}-j\log(1-|c_j|^2),\quad
+ y_k=c_{M-k}\quad(1\le k\le D).
+\]
+Then $\E\ge A(v)+T$ and $T\ge(M-D)\|y\|^2$. Uniformly on the compact range,
+\[
+ p_k=v_k-kc\bar y_k+O(T/M+M^{-2}),\qquad
+ \bar r_k=v_k-k\bar y_k/\bar c+O(T/M+M^{-2}). \tag{4}
+\]
+Indeed $b_j=(c_j+zb_{j-1})/(1+\bar c_jzb_{j-1})$. Through degree $D-1$ its coefficients depend only on the last $D$ parameters. Their linear parts are $c_j,c_{j-1},\ldots,c_{j-D+1}$. All other monomials are at least cubic, by expanding the denominator. For $m<j<M$, the increment $\bar p_k^{(j)}-\bar p_k^{(j-1)}$ is $-k[z^k]\log(1+\bar c_jzb_{j-1})$, bounded by a constant times $\sum_{i=j-D}^j|c_i|^2$. Summation counts each parameter at most $D+1$ times and costs $O(T/M+M^{-2})$. Finally apply (3) using the linear parts of $b_{M-1}$. Higher terms cost $O(T/M)$ since the last $D$ squared moduli sum to at most $T/(M-D)$.
+
+\clearpage
+\section{5. Uniform convergence and exact agreement}
+\lead{Upper bound.} At an optimizer, $v,p,r$ are bounded. Equations (2) and (4), polynomial Lipschitz continuity on bounded sets, and $W\le1$ give
+\[
+ Q_{\alpha,\beta}
+ \le e^{-T}\left(C_{\alpha,\beta}+K\sqrt{T/M}+K/M^2\right).
+\]
+We used $T=O(1)$ to absorb $T/M$ in the square-root error. Comparing to the lower bound from Section 4, and using $1-e^{-T}\ge c_0 T$ on this bounded interval, gives $T=O(1/M)$ by solving a quadratic inequality in $\sqrt T$. This proves
+\[
+ Q_{\alpha,\beta}= C_{\alpha,\beta}+O(1/M).
+\]
+It also improves the error in (4) to $O(M^{-2})$ at every optimizer and gives $\|y\|=O(M^{-1})$. An optimizer exists by continuity on the closed polydisk, since a boundary variable kills $\Tr$ and positive values occur in the interior.
+
+\lead{Why the equality persists at finite size.} Assume $\beta=\alpha'$. Choosing $c_j=0$ for $j<M$ and $|c_M|^2=\rho$ gives (2) equal to one for $M>D$. Take any sequence of optimizers with $M\to\infty$. Now apply (3) directly to $u$, without the intermediate cut. Since the last $D$ squared moduli are at most $\E/(M-D)$ in sum, the recursion gives
+\[
+ p=u+O(\sqrt{\E/M}),\qquad \bar r=u+O(\sqrt{\E/M}),\qquad A(u)\le\E.
+\]
+On each convergent subsequence of $(u,\E)$ with limit $(u_0,E_0)$ we have
+\[
+ 1\le e^{-E_0}|\Ch(u_0,\bar u_0)|^2
+       \le e^{-A(u_0)}|\Ch(u_0,\bar u_0)|^2\le 1.
+\]
+Section 3 forces $u_0=0,\ E_0=0$. Thus $\E\to0$ on any such sequence.
+
+In the matched case, after multiplying by $(-1)^{|\alpha|}$, $\Ch(u,\bar u)$ has constant term one and no linear term. Its quadratic part is nonpositive. Indeed each proper $\tau$ contributes a product of two skew functions of equal positive weight, and the sign involution in Section 3 makes its quadratic contribution minus the squared modulus of the linear part of $s_{\alpha/\tau}[u]$. Therefore
+\[
+ |\Ch(p,r)|^2\le 1+O(\E^{3/2}+\E/\sqrt M).
+\]
+The second error follows from the absence of linear terms and the bounds on $p,r$. For sufficiently large $M$ the right-hand side times $e^{-\E}$ is strictly below one if $\E>0$ at an optimizer. Hence $\E=0$ and $W=1$. Only the rectangular regular polygons maximize, proving eventual exact equality without specifying a threshold.
+
+\clearpage
+\section{6. The shape-independent first correction}
+Let $\nu$ have $d>0$ boxes. Use $P=p$ for addition and $P=\bar r$ for removal. The Schur coefficients are real, so in either case the character modulus is $|s_\nu[P]|$. Put $a=c$ for addition and $a=1/\bar c$ for removal. At an optimizer (4) reads
+\[
+ P_k=v_k-ka\bar y_k+O(M^{-2}),\qquad
+ h=|a|^2/M,\qquad v=O(1),\quad y=O(M^{-1}).
+\]
+Since $s_\nu$ has weighted degree $d$, the definition of $C_\nu$ with the rescaled vector $(e^{-kh/2}P_k)$ gives
+\[
+ \log|s_\nu[P]|^2 \le \log C_\nu+dh+\sum_{k=1}^D e^{-kh}|P_k|^2/k .
+\]
+The sum equals $A(v)-2\Re\sum_k\bar v_k a\bar y_k-h\sum_k|v_k|^2+O(M^{-2})$. Also $T\ge M\|y\|^2-O(M^{-2})$. Completing squares gives
+\[
+ -M\|y\|^2-2\Re\sum_k\bar v_k a\bar y_k\le h\sum_k|v_k|^2 .
+\]
+The square-completion cost cancels the negative term $-h\sum_k|v_k|^2$ from the rescaling. Using $\E\ge A(v)+T$ in (2) gives
+\[
+ \log Q\le \log C_\nu+\log W(t)+d|a|^2/M+O(M^{-2}). \tag{5}
+\]
+On the compact range, $|a|^2$ is a Lipschitz function of $t$ and $\log W(t)\le -c_1 M(t-\rho)^2$. Thus replacing $|a|^2$ in (5) by its value at $\rho$ and dropping $\log W$ costs at most $O(M^{-3})$.
+
+\lead{Attaining the correction.} Choose $v$ maximizing $e^{-A(v)}|s_\nu[v]|^2$. Differentiation along $v_k\mapsto e^{ks}v_k$ at zero gives $\sum_k|v_k|^2=d$. Use the Taylor construction in Section 4 with $c=\sqrt\rho$ and now set $c_{M-k}=y_k=-a\bar v_k/M$ for $1\le k\le D$. All other parameters between the Taylor block and $c_M$ vanish. The cut estimate applies in the intervening zero block, giving $P_k=e^{kh}v_k+O(M^{-2})$ and $T=dh+O(M^{-2})$. Thus the log Schur factor gains $2dh+O(M^{-2})$ while the log normalization loses $dh+O(M^{-2})$. This attains (5) to the stated precision in both cases.
+
+\lead{An explicit threshold for moving one box.} Let $L=M\ge30$ and $\alpha=\beta=(1)$. Set $u=u_1$, $y=c_{M-1}$. By (1) and (3), $p_1=u-c\bar y$, $r_1=\bar u-y/c$ and
+\[
+ |1-p_1r_1|\le\max(1,\E-1)+\E\left(\frac1{M-1}
+ +\frac{\sqrt t+1/\sqrt t}{\sqrt{M-1}}\right).
+\]
+If $t\ge1/4$ the parentheses are below $1/2$. For $\E>0$ this bound is strictly below $e^{\E/2}$, since $e^{x/2}>1+x/2$ and $e^{x/2}>3x/2-1$ for $x>0$. If $0<t<1/4$, the same estimate gives $|1-p_1r_1|\le 1+4\E/\sqrt t$. Thus the square root of (2) is at most $5\sqrt{W(t)/t}\le10(3/4)^{M/2}<1$, using monotonicity of $W(t)/t$ up to $1/4$. Hence $Q_{(1),(1)}=1$ for every $M\ge30$. The threshold is sufficient and may be loose.
+
+\clearpage
+\section{7. Checks, interpretation and references}
+\lead{A one-box test.} For $L=M$ let $q_+$ and $q_-$ be trial values of the ratios for adding or removing one box. The proposed limits of $M\log(eQ)$ are $1/2$ for addition and $2$ for removal. Both leading ratios tend to $e^{-1}$. The following numbers were obtained by optimizing trial vectors of nonnegative real reflection coefficients, without using the predicted correction as an objective.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$M$ & $M\log(e q_+)$ & $M\log(e q_-)$\\\midrule
+16  & 0.526737 & 2.006621\\
+32  & 0.512482 & 2.001634\\
+64  & 0.506044 & 2.000407\\
+128 & 0.502975 & 2.000102\\
+256 & 0.501476 & 2.000025\\
+512 & 0.500735 & 2.000006\\\bottomrule
+\end{tabular}
+\end{center}
+For a simultaneous one-box transfer $\alpha=\beta=(1)$, the character is $p_1 r_1-1$ and the limiting function is $e^{-|v_1|^2}(|v_1|^2-1)^2$. Its maximum is one at zero. A transfer preserves box number, unlike a single addition. The matched result concerns equality of the two optimized probabilities, not equality of the states. Fixed changes do not in themselves create macroscopic LLM rings.
+
+\lead{Checks.} The companion script \texttt{overlap\_check.py} uses exact arithmetic for 400 entropy comparisons, seven complex resultants and 293 rational character evaluations against independent Weyl alternants. The floating-point rows above are trials only. Neither these checks nor the literature search certify the proof or establish priority. The small-tail estimate (4) and the finite-size equality argument are the main points for independent review.
+
+\lead{Scope of the contribution.} The rectangle formula is credited to [1]. The candidate additions are the optimized fixed-partition limit, eventual equality for transposed shapes and the asymmetric $1/M$ corrections. The case of growing defects and optimization over a different number of coherent parameters are outside this note.
+
+{\small\setlength{\parskip}{4pt}
+[1] H. Lin and K. Zeng, \emph{Detecting topology change via correlations and entanglement from gauge/gravity correspondence}, J. Math. Phys. 59, 032301 (2018). Equation numbers here refer to \arx{1705.10776v2}, Secs. 3, 4 and Appendix B.\par
+[2] H. Lin, O. Lunin and J. Maldacena, \emph{Bubbling AdS space and 1/2 BPS geometries}, JHEP 10 (2004) 025. \arx{hep-th/0409174}.\par
+[3] D. Berenstein and A. Miller, \emph{Superposition induced topology changes in quantum gravity}. \arx{1702.03011}.\par
+[4] B. Simon, \emph{The sharp form of the strong Szegő theorem}. \arx{math/0402110}.\par
+[5] S. P. Albion, \emph{Universal characters twisted by roots of unity}, \href{https://doi.org/10.5802/alco.320}{Algebraic Combinatorics}, rational characters.\par}
+\end{document}

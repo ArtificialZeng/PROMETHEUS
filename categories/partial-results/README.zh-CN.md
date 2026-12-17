@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-可检查的 AI 辅助物理研究档案。**保留 95 份 PDF，按 92 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
+可检查的 AI 辅助物理研究档案。**保留 96 份 PDF，按 93 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
 
 全部为待人类科学、新颖性和署名审核的研究草稿。证明、反证仅针对冻结命题的精确范围；部分结果、计算结果不表示原题完整解决。全新 AI 审查是内部检查，不是外部同行评审或期刊接收。原信道 boundariness 稿件仍保留历史绑定门禁缺口。
 
@@ -20,7 +20,7 @@
 |---|---:|
 | [证明](../proofs/README.zh-CN.md) | **32** |
 | [反证](../disproofs/README.zh-CN.md) | **19** |
-| [部分结果](../partial-results/README.zh-CN.md) | **39** |
+| [部分结果](../partial-results/README.zh-CN.md) | **40** |
 | [计算结果](../computational-papers/README.zh-CN.md) | **2** |
 
 监督流程核验一手原文，独立重建方程，复现发表基准，开展有界研究，再由全新内部审查角色核验后成文和发布检查。短证据索引、共用工具及语义去重减少重复工作；缓存输入属于输入的子集，不重复相加。不编造 token 节省比例或成功率。
@@ -592,6 +592,20 @@
 | **拟议贡献与创新点** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
 | **卡点、缺憾及适用限制** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
 | **PDF、源码与复现** | [PDF](../../projects/phys-bond-ssh-01/paper.pdf) · [TeX](../../projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](../../projects/phys-bond-ssh-01) · [Replay](../../projects/phys-bond-ssh-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-half-bps-01 · Coherent overlap near a rectangular half-BPS Young diagram</strong> — 部分结果 · 点击展开研究表格</summary>
+
+| | |
+|---|---|
+| **物理背景 / 原始课题** | Lin and Zeng computed the rectangular optimum for M coherent parameters and M rows. A fixed number of boxes at either end can probe which details affect the optimized overlap. |
+| **原题状态** | 未解决 |
+| **结论及原题解决的精确范围** | In the large-N bosonic model at bounded positive aspect ratio, the proposed ratio to the rectangular optimum converges to a squared displacement matrix element maximized over its amplitudes. For fixed partitions the ratio equals one for all sufficiently large M exactly when the removed shape transposes the added one. A one-box transfer on a square has sufficient threshold M ≥ 30. |
+| **拟议贡献与创新点** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
+| **卡点、缺憾及适用限制** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
+| **PDF、源码与复现** | [PDF](../../projects/phys-half-bps-01/paper.pdf) · [TeX](../../projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](../../projects/phys-half-bps-01) · [Replay](../../projects/phys-half-bps-01/README.md) |
 
 </details>
 

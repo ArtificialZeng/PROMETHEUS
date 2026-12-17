@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Ein überprüfbares Archiv KI-gestützter Physikforschung. **95 PDFs bleiben erhalten; 92 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
+Ein überprüfbares Archiv KI-gestützter Physikforschung. **96 PDFs bleiben erhalten; 93 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
 
 Alle Texte sind Forschungsentwürfe und benötigen menschliche Prüfung von Wissenschaft, Priorität und Autorenschaft. Beweis und Widerlegung gelten nur im exakt angegebenen Umfang. Teil- und numerische Ergebnisse lösen die ursprüngliche Frage nicht vollständig. Getrennte KI-Prüfkontexte sind interne Kontrollen, kein externes Peer-Review und keine Zeitschriftenannahme. Die historische Einschränkung der Bindungsprüfung des Boundariness-Entwurfs bleibt bestehen.
 
@@ -20,7 +20,7 @@ Wissenschaftliche Aussagen und Titel bleiben in ihrer Quellsprache. Navigation, 
 |---|---:|
 | [Beweis](../proofs/README.de.md) | **32** |
 | [Widerlegung](../disproofs/README.de.md) | **19** |
-| [Teilergebnis](../partial-results/README.de.md) | **39** |
+| [Teilergebnis](../partial-results/README.de.md) | **40** |
 | [Numerisches Ergebnis](../computational-papers/README.de.md) | **2** |
 
 Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhängig, reproduziert publizierte Referenzen und lässt begrenzte Ergebnisse vor Manuskript und Freigabe frisch intern prüfen. Kurze Evidenzpakete und gemeinsame Werkzeuge vermeiden Wiederholungen. Cache-Eingaben sind Teil der Eingaben; unbelegte Token-Einsparungen oder Erfolgsquoten werden nicht behauptet.
@@ -592,6 +592,20 @@ Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhän
 | **Vorgeschlagener Beitrag** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
 | **Grenzen / offene Schwierigkeiten** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
 | **PDF, Quelltext und Reproduktion** | [PDF](../../projects/phys-bond-ssh-01/paper.pdf) · [TeX](../../projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](../../projects/phys-bond-ssh-01) · [Replay](../../projects/phys-bond-ssh-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-half-bps-01 · Coherent overlap near a rectangular half-BPS Young diagram</strong> — Teilergebnis · Forschungstabelle aufklappen</summary>
+
+| | |
+|---|---|
+| **Hintergrund / ursprüngliche Frage** | Lin and Zeng computed the rectangular optimum for M coherent parameters and M rows. A fixed number of boxes at either end can probe which details affect the optimized overlap. |
+| **Ursprüngliche Frage** | ungelöst |
+| **Ergebnis und genauer Geltungsbereich** | In the large-N bosonic model at bounded positive aspect ratio, the proposed ratio to the rectangular optimum converges to a squared displacement matrix element maximized over its amplitudes. For fixed partitions the ratio equals one for all sufficiently large M exactly when the removed shape transposes the added one. A one-box transfer on a square has sufficient threshold M ≥ 30. |
+| **Vorgeschlagener Beitrag** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
+| **Grenzen / offene Schwierigkeiten** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
+| **PDF, Quelltext und Reproduktion** | [PDF](../../projects/phys-half-bps-01/paper.pdf) · [TeX](../../projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](../../projects/phys-half-bps-01) · [Replay](../../projects/phys-half-bps-01/README.md) |
 
 </details>
 

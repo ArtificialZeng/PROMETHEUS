@@ -3,12 +3,12 @@
   "name": "PROMETHEUS-10",
   "updated_at": "2026-12-18",
   "upstream_base_commit": "07342ef",
-  "stored_manuscripts": 95,
-  "canonical_entries": 92,
+  "stored_manuscripts": 96,
+  "canonical_entries": 93,
   "counts": {
     "proofs": 32,
     "disproofs": 19,
-    "partial-results": 39,
+    "partial-results": 40,
     "computational-papers": 2
   },
   "policy": "Topic/model, physical premises, original question and frozen claim comparison; no PDF-text or byte-similarity semantic dedup. Earlier contained scopes are preserved as linked versions and excluded from independent-entry counts. Related but incomparable scopes stay separate. These are research drafts, not externally peer-reviewed publications.",
@@ -2935,6 +2935,32 @@
         "requirements.txt"
       ],
       "canonical_id": "phys-bond-ssh-01",
+      "counted_as_distinct": true
+    },
+    {
+      "id": "phys-half-bps-01",
+      "series": "ai_assisted_notes",
+      "title": "Coherent overlap near a rectangular half-BPS Young diagram",
+      "category": "partial-results",
+      "original_status": "unresolved",
+      "release_status": "candidate_proof_independent_review_required",
+      "original_question": "How does the best coherent-state overlap change when a rectangular half-BPS Young diagram is deformed?",
+      "claim_statement": "In the large-N bosonic model at bounded positive aspect ratio, the proposed ratio to the rectangular optimum converges to a squared displacement matrix element maximized over its amplitudes. For fixed partitions the ratio equals one for all sufficiently large M exactly when the removed shape transposes the added one. A one-box transfer on a square has sufficient threshold M ≥ 30.",
+      "background": "Lin and Zeng computed the rectangular optimum for M coherent parameters and M rows. A fixed number of boxes at either end can probe which details affect the optimized overlap.",
+      "novelty": "A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M).",
+      "limitations": "The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary.",
+      "pdf": "projects/phys-half-bps-01/paper.pdf",
+      "pdf_sha256": "bbc5bf7e8c078862fd8f864b62f5275c6fdf7f9ad01bccc78b828103394e15c9",
+      "code_files": [
+        "overlap_check.py"
+      ],
+      "reproduction_guides": [
+        "README.md"
+      ],
+      "dependency_files": [
+        "requirements.txt"
+      ],
+      "canonical_id": "phys-half-bps-01",
       "counted_as_distinct": true
     }
   ]
