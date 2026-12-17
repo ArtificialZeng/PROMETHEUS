@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Ein überprüfbares Archiv KI-gestützter Physikforschung. **94 PDFs bleiben erhalten; 91 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
+Ein überprüfbares Archiv KI-gestützter Physikforschung. **95 PDFs bleiben erhalten; 92 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
 
 Alle Texte sind Forschungsentwürfe und benötigen menschliche Prüfung von Wissenschaft, Priorität und Autorenschaft. Beweis und Widerlegung gelten nur im exakt angegebenen Umfang. Teil- und numerische Ergebnisse lösen die ursprüngliche Frage nicht vollständig. Getrennte KI-Prüfkontexte sind interne Kontrollen, kein externes Peer-Review und keine Zeitschriftenannahme. Die historische Einschränkung der Bindungsprüfung des Boundariness-Entwurfs bleibt bestehen.
 
@@ -18,7 +18,7 @@ Wissenschaftliche Aussagen und Titel bleiben in ihrer Quellsprache. Navigation, 
 |---|---:|
 | [Beweis](categories/proofs/README.de.md) | **32** |
 | [Widerlegung](categories/disproofs/README.de.md) | **19** |
-| [Teilergebnis](categories/partial-results/README.de.md) | **38** |
+| [Teilergebnis](categories/partial-results/README.de.md) | **39** |
 | [Numerisches Ergebnis](categories/computational-papers/README.de.md) | **2** |
 
 Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhängig, reproduziert publizierte Referenzen und lässt begrenzte Ergebnisse vor Manuskript und Freigabe frisch intern prüfen. Kurze Evidenzpakete und gemeinsame Werkzeuge vermeiden Wiederholungen. Cache-Eingaben sind Teil der Eingaben; unbelegte Token-Einsparungen oder Erfolgsquoten werden nicht behauptet.
@@ -1309,6 +1309,20 @@ Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhän
 | **Vorgeschlagener Beitrag** | For every fixed finite normalized separated beam configuration with centered independent local transverse/longitudinal positive polynomial-Gaussian factors and widths sqrt(p),p, derive the full original-collision initial derivative Dprime_0(f_p)=p^-2 sum w C_j+O(p^-1). The general product coefficient includes longitudinal score skewness. Projected longitudinal curvature and transverse moment-curvature inequalities prove C_j<=-45/(14a_j^2), hence sum w C_j<=-45/14. Actual-mixture posterior overlap, tails and fixed-p initial differentiability are controlled analytically. |
 | **Grenzen / offene Schwierigkeiten** | Fresh primary histories/fulltexts and bounded exact-claim/successor/product-beam neighbor searches on 2026-10-14. Actual located Villani v5 sections 7,13,24.1 and Delarue-Menozzi-Nualart v1 Proposition 2.3 checked. No matching later resolution or identical criterion located; absence is not openness/priority proof. Older Villani 1998/2000 fulltexts remain unreviewed. Candidate novelty/value are proposer assessments requiring a fresh referee; earlier acceptance covers a different scope. Exact model and scope are stated in the frozen claim. Human author review remains required. |
 | **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-00040-p01/paper.pdf) · [TeX](projects/phys-00040-p01/manuscript/main.tex) · [Code / data](projects/phys-00040-p01) · [Author handoff](projects/phys-00040-p01/AUTHOR_HANDOFF.md) · [Replay](projects/phys-00040-p01/repro/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-bond-ssh-01 · Can light bond bipolarons gain energy by clustering?</strong> — Teilergebnis · Forschungstabelle aufklappen</summary>
+
+| | |
+|---|---|
+| **Hintergrund / ursprüngliche Frage** | A dilute gas of mobile bipolarons may be unstable if many electrons bind more efficiently than two. The relevant comparison is the energy per electron at fixed even particle number on the infinite lattice. |
+| **Ursprüngliche Frage** | ungelöst |
+| **Ergebnis und genauer Geltungsbereich** | For the instantaneous model on the hypercubic lattice with 0 ≤ V ≤ 2J and the repulsion assumptions of Theorem 1, E₂ₚ(0) = p E₂(0). For δ > C_z &#124;t&#124;, the proposed upper bound on E₂(t)/2 − E₂ₚ(t)/(2p) is 2z C_z² t⁴/δ³, uniformly in p. Independent bond phonons add an explicit finite-frequency error at fixed J. |
+| **Vorgeschlagener Beitrag** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
+| **Grenzen / offene Schwierigkeiten** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
+| **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-bond-ssh-01/paper.pdf) · [TeX](projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](projects/phys-bond-ssh-01) · [Replay](projects/phys-bond-ssh-01/README.md) |
 
 </details>
 

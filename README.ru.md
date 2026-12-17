@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 94 PDF; проиндексированы 91 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
+Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 95 PDF; проиндексированы 92 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
 
 Это исследовательские черновики, требующие человеческой проверки науки, приоритета и авторства. Доказательства и опровержения относятся только к точной области зафиксированного утверждения. Частичные и вычислительные результаты не означают полного решения исходной задачи. Независимые контексты ИИ — внутренние проверки, а не внешнее рецензирование или принятие журналом. Исторический пробел проверки привязки рукописи о boundariness сохраняется.
 
@@ -18,7 +18,7 @@
 |---|---:|
 | [Доказательство](categories/proofs/README.ru.md) | **32** |
 | [Опровержение](categories/disproofs/README.ru.md) | **19** |
-| [Частичный результат](categories/partial-results/README.ru.md) | **38** |
+| [Частичный результат](categories/partial-results/README.ru.md) | **39** |
 | [Вычислительный результат](categories/computational-papers/README.ru.md) | **2** |
 
 Контролируемый процесс проверяет первоисточники, независимо восстанавливает уравнения, воспроизводит опубликованный эталон и передаёт ограниченный результат свежей внутренней проверке перед написанием и выпуском. Короткие пакеты доказательств и общие инструменты уменьшают повторы. Кэш — часть входа; неизмеренная экономия токенов или вероятность успеха не заявляется.
@@ -1309,6 +1309,20 @@
 | **Предлагаемый вклад** | For every fixed finite normalized separated beam configuration with centered independent local transverse/longitudinal positive polynomial-Gaussian factors and widths sqrt(p),p, derive the full original-collision initial derivative Dprime_0(f_p)=p^-2 sum w C_j+O(p^-1). The general product coefficient includes longitudinal score skewness. Projected longitudinal curvature and transverse moment-curvature inequalities prove C_j<=-45/(14a_j^2), hence sum w C_j<=-45/14. Actual-mixture posterior overlap, tails and fixed-p initial differentiability are controlled analytically. |
 | **Ограничения / нерешённые трудности** | Fresh primary histories/fulltexts and bounded exact-claim/successor/product-beam neighbor searches on 2026-10-14. Actual located Villani v5 sections 7,13,24.1 and Delarue-Menozzi-Nualart v1 Proposition 2.3 checked. No matching later resolution or identical criterion located; absence is not openness/priority proof. Older Villani 1998/2000 fulltexts remain unreviewed. Candidate novelty/value are proposer assessments requiring a fresh referee; earlier acceptance covers a different scope. Exact model and scope are stated in the frozen claim. Human author review remains required. |
 | **PDF, исходники и воспроизведение** | [PDF](projects/phys-00040-p01/paper.pdf) · [TeX](projects/phys-00040-p01/manuscript/main.tex) · [Code / data](projects/phys-00040-p01) · [Author handoff](projects/phys-00040-p01/AUTHOR_HANDOFF.md) · [Replay](projects/phys-00040-p01/repro/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-bond-ssh-01 · Can light bond bipolarons gain energy by clustering?</strong> — Частичный результат · Развернуть исследовательскую таблицу</summary>
+
+| | |
+|---|---|
+| **Контекст / исходная задача** | A dilute gas of mobile bipolarons may be unstable if many electrons bind more efficiently than two. The relevant comparison is the energy per electron at fixed even particle number on the infinite lattice. |
+| **Исходная задача** | не решена |
+| **Результат и точная область утверждения** | For the instantaneous model on the hypercubic lattice with 0 ≤ V ≤ 2J and the repulsion assumptions of Theorem 1, E₂ₚ(0) = p E₂(0). For δ > C_z &#124;t&#124;, the proposed upper bound on E₂(t)/2 − E₂ₚ(t)/(2p) is 2z C_z² t⁴/δ³, uniformly in p. Independent bond phonons add an explicit finite-frequency error at fixed J. |
+| **Предлагаемый вклад** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
+| **Ограничения / нерешённые трудности** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
+| **PDF, исходники и воспроизведение** | [PDF](projects/phys-bond-ssh-01/paper.pdf) · [TeX](projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](projects/phys-bond-ssh-01) · [Replay](projects/phys-bond-ssh-01/README.md) |
 
 </details>
 

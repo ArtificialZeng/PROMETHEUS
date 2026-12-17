@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,xcolor,fancyhdr,booktabs,titlesec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142B43}
+\definecolor{sea}{HTML}{07685F}
+\definecolor{grey}{HTML}{476379}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Can light bond bipolarons gain energy by clustering?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}CONDENSED MATTER\quad / \quad BOND-SSH MODEL}
+\fancyhead[R]{\sffamily\small\color{grey}RESEARCH NOTE\quad 18 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{grey}Candidate proof\quad / \quad Independent review invited}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\enspace / \enspace 7}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{sea}\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\dd}{\delta_*}
+\newcommand{\eD}{e_{\rm D}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:#1}}
+\linespread{1.12}\setlength{\emergencystretch}{2em}
+\begin{document}\color{ink}
+{\LARGE\sffamily\bfseries Can light bond bipolarons gain energy\\[3pt]by clustering?\par}
+{\sffamily\color{sea}An energy bound uniform in particle number for small bare hopping\par}
+\medskip
+Two electrons may form a mobile bound pair while four or more prefer a larger cluster. How much energy could the larger cluster save? For the instantaneous bond-SSH model, the argument below bounds that saving per electron by a term of fourth order in the bare hopping. At zero bare hopping the saving vanishes exactly. A second estimate controls finite phonon frequency.
+
+\lead{Setting.} Consider finitely many spin-$1/2$ electrons on $\mathbb Z^d$ with coordination $z=2d$. Let $E_N(t)$ denote the bottom of the $N$-electron spectrum of
+\[
+ H(t)=-t\sum_{b}B_b-J\sum_b B_b^2+U\sum_i n_{i\uparrow}n_{i\downarrow}
+             +\sum_{i<j} W_{ij}n_i n_j ,
+ \qquad B_{ij}=\sum_\sigma(c_{i\sigma}^\dagger c_{j\sigma}+c_{j\sigma}^\dagger c_{i\sigma}).
+\]
+Each bond $b$ is an undirected nearest-neighbor edge counted once. Take $J>0$, $U\ge0$, real $t$, and translation-invariant $0\le W_{ij}\le V\le 2J$ with $W_{ij}=V$ on bonds and $W_{ij}\to0$ at large distance. This includes $W_{ij}=V/|i-j|$ with unit lattice spacing. There is no neutralizing background. All infinite-lattice statements concern fixed finite $N$.
+
+\lead{Theorem 1.} Set
+\[
+ \eD=U/2-2zJ,\quad e_{\rm S}=-(z+1)J+V/2,\quad
+ \delta=e_{\rm S}-\eD,\quad C_z=2z\big(\sqrt z+\sqrt{2(z-1)}\big).
+\]
+For every integer $p\ge1$, $E_{2p}(0)/(2p)=E_2(0)/2=\min(\eD,e_{\rm S})$.
+If $\delta>C_z|t|$, define
+\[
+ \dd=\tfrac12\big(\delta+\sqrt{\delta^2-C_z^2t^2}\big),\qquad
+ f(x)=\tfrac12\big(x-\sqrt{x^2+4zt^2}\big).
+\]
+Then
+\[
+ \boxed{\quad \eD+f(\dd)\ \le\ \frac{E_{2p}(t)}{2p}\
+ \le\ \frac{E_2(t)}2\ \le\ \eD+f(\delta).\quad}
+\]
+The width is $O_z(t^4/\delta^3)$, uniformly in $p$. In particular, every even sector has the same second-order energy per electron. At $t=0$ the term $-JB_b^2$ still moves on-site pairs.
+
+\lead{Scope.} The bound permits weak clustering at nonzero $t$. It does not establish a thermodynamic phase, a transition temperature or stability throughout the parameter range of the simulations in [1--3]. This AI-assisted manuscript is a proposed proof for independent review. No claim of publication priority is made.
+
+\clearpage
+\section{1. A lower bound from spin and charge}
+Write $D=\sum_i n_{i\uparrow}n_{i\downarrow}$ for the number of doubly occupied sites and $M=N-2D$ for the number of singly occupied sites. Write $\Delta_i=c_{i\downarrow}c_{i\uparrow}$ and $\mathbf S_i$ for the spin operator, zero on empty and doubly occupied sites. Expanding the bond operator using the fermionic anticommutation relations gives
+\[
+ -J B_{ij}^2=-J(n_i+n_j)+J n_i n_j+4J\mathbf S_i\cdot\mathbf S_j
+ -2J(\Delta_i^\dagger\Delta_j+\Delta_j^\dagger\Delta_i).
+\]
+For example, on two singly occupied sites the eigenvalues of $-JB^2$ are $-4J$ and zero in the singlet and triplet sectors. On the basis $(|2,0\rangle,|0,2\rangle)$ all four entries are $-2J$. With one or three electrons the operator is $-J$ times the identity. These blocks and the two trivial sectors exhaust a bond. In the two-electron subspace with no singles, the $t=0$ dispersion is $U-2zJ-4J\sum_{\alpha=1}^d\cos k_\alpha$. Its curvature at zero momentum is $4J$ along each axis, even as bare hopping vanishes.
+
+\lead{Pair motion.} Positivity of $(\Delta_i-\Delta_j)^\dagger(\Delta_i-\Delta_j)$ bounds the sum of the pair-hopping terms below by $-2zJD$. The linear term sums to $-zJN$. Dropping nonnegative density interactions except on bonds with two singles leaves a spin estimate to prove.
+
+\lead{Spin estimate.} At $t=0$ the set of singly occupied sites is conserved. Let $\Gamma$ be their induced graph, with $m$ vertices and $m_+$ nonisolated vertices. For a site with $q\ge1$ single neighbors let $\mathbf L$ be the sum of their spins. Coupling spin $1/2$ to spin $\ell\le q/2$ gives $4\mathbf S_i\cdot\mathbf L\ge-2(\ell+1)\ge-(q+2)$. Thus
+\[
+ \sum_{j\sim_\Gamma i}(1+4\mathbf S_i\cdot\mathbf S_j)\ge -2 .
+\]
+For $q=0$ the sum is zero. This is the usual spin-star bound [5]. Summing over centers and halving gives
+\[
+ \sum_{ij\in\Gamma}\!\big[J(1+4\mathbf S_i\cdot\mathbf S_j)+V\big]
+ \ge -Jm_++V|E(\Gamma)|\ge -(J-V/2)m .
+\]
+Here $2|E(\Gamma)|\ge m_+$ and $J-V/2\ge0$. The inequalities hold within each fixed set of singles and hence as operator bounds. Combining them yields
+\[
+ H(0)\ge -zJN+(U-2zJ)D-(J-V/2)M = \eD N+\delta M. \tag{1}
+\]
+In particular $H(0)\ge N\min(\eD,e_{\rm S})$. An isolated nearest-neighbor singlet attains $2e_{\rm S}$. A uniform superposition of on-site pairs approaches $2\eD$ on expanding boxes because the fraction of missing boundary bonds tends to zero. Section 3 explains how to separate copies. This proves the assertion at zero hopping.
+
+\clearpage
+\section{2. Following a broken pair}
+A singly occupied site is called \emph{paired} here if it belongs to a two-vertex connected component of the graph of singles. This is a condition on occupations alone. Let $G$ count those sites and $R=M-G$ all other singles, including isolated vertices. In this section $M,G,R$ in inequalities denote expectations in the same normalized $N$-particle state.
+
+\lead{Counting principle.} Decompose the state into charge configurations $x\in\{0,1,2\}^{\Lambda}$ with sector norms $w_x$. Spin labels remain inside each sector. Orient each allowed link between configurations once. If its block norm is at most $a$, the contribution to $|\langle\T\rangle|$ for $\T=\sum_b B_b$ is bounded, for a family of links, by
+\[
+ 2a\sum_{x\to y}w_x w_y
+ \le 2a\sqrt{\Big(\sum_x d_{\rm out}(x)w_x^2\Big)
+             \Big(\sum_y d_{\rm in}(y)w_y^2\Big)} . \tag{2}
+\]
+The norm is $\sqrt2$ for $(2,0)\leftrightarrow(1,1)$ and its reflection, and one for a swap of a single with an empty or double site. Fermion signs do not affect these norms.
+
+\lead{Creating an isolated edge.} Orient pair splitting toward the two singles. If neither endpoint has another single neighbor, the outgoing count is at most $zD$ and the incoming count is $G$, since each isolated edge admits two recombinations. Equation (2) gives $2\sqrt{z(N-M)G}$.
+
+\lead{Splitting next to a single.} Otherwise an existing single touches an endpoint. Starting from that single gives at most $z(z-1)M$ outgoing choices. In the reverse direction both new sites lie in components of size at least three. The two recombinations on each such edge give at most $zR$ incoming choices. The contribution is at most $2z\sqrt{2(z-1)MR}$.
+
+\lead{Moving one single.} Swapping a single at $i$ with an even site $j$ preserves $M$. Mark a configuration on this link if the departing single there is counted by $R$, or if the reverse move departs from a paired site. At least one endpoint is marked. The moved single can acquire a different partner, so it is essential to count the partner it left behind. At a fixed configuration the first test marks at most $zR$ links. For the second test, the partner left behind by the reverse move is now isolated. It cannot be adjacent to the newly moved single on a triangle-free graph. From that isolated site there are at most $z$ choices of the site it lost and $z-1$ choices of the current position of the moved single. Thus at most $z^2R$ links are marked. Orient from a marked endpoint, breaking ties arbitrarily. Incoming degree is at most $zM$. The cost is at most $2z\sqrt{zMR}$.
+
+Adding these bounds gives the key estimate
+\[
+ \abs{\av{\T}}\le 2\sqrt{z(N-M)G}+C_z\sqrt{MR}. \tag{3}
+\]
+\clearpage
+\section{3. Matching the two-electron energy}
+\lead{All particle numbers.} Since $\dd(\delta-\dd)=C_z^2t^2/4$, the following square absorbs every hop in (3) except those creating an isolated edge:
+\[
+ \delta M-\dd G-C_z|t|\sqrt{MR}
+ =\big(\sqrt{(\delta-\dd)M}-\sqrt{\dd R}\big)^2\ge0.
+\]
+Using $G\le M$, (1) and (3) now imply
+\[
+ \langle H(t)\rangle-\eD N
+ \ge\dd G-2|t|\sqrt{z(N-G)G}\ge N f(\dd).
+\]
+The last step is the lower eigenvalue bound for a two-by-two matrix with diagonal $(0,\dd)$ and off-diagonal $-\sqrt z\,|t|$, evaluated at $(\sqrt{N-G},\sqrt G)$. The proof works for either parity of $N$ and also for finite simple triangle-free regular graphs.
+
+\lead{Two-electron trial space.} On a large periodic box of $L$ sites, let $|D_0\rangle$ be the uniform normalized sum of its on-site pairs, and $|S_0\rangle$ the uniform normalized sum of the $Lz/2$ bond singlets. Use the convention $|S_{ij}\rangle=(c^\dagger_{i\uparrow}c^\dagger_{j\downarrow}-c^\dagger_{i\downarrow}c^\dagger_{j\uparrow})|0\rangle/\sqrt2$. Each end of a bond contributes $\sqrt2$ to its singlet under $B_{ij}$. Thus $\T |D_0\rangle=2\sqrt z\,|S_0\rangle$. A single hop cannot take a bond singlet to another bond singlet without a triangle. The compression of $H(t)/2$ to this basis is
+\[
+ \begin{pmatrix}\eD&-t\sqrt z\\-t\sqrt z&e_{\rm S}\end{pmatrix}.
+\]
+For compact trials on the infinite lattice, restrict the uniform sums to sites and internal bonds of an expanding cube. The missing bonds are a surface correction, giving the displayed entries in the limit. The lower eigenvalue is $\eD+f(\delta)$, an upper bound for $E_2/2$.
+
+\lead{Separation.} Approximate a two-electron minimizing sequence by states of finite support, then translate $p$ copies to boxes with arbitrarily large separation and take their fermionic product. Orthogonal supports give norm one. Every local term has additive expectation and the cross-box density interactions tend to zero for fixed $p$. This proves $E_{2p}\le p E_2$ and finishes Theorem 1. The same argument works with finitely supported phonon excitations in Section 4. The middle inequality need not hold in a fixed finite box.
+
+\lead{Size of the possible gain.} For $x>0$ one has $0\le f'(x)\le zt^2/x^2$. Since $\dd\ge\delta/2$ and $\delta-\dd=C_z^2t^2/(4\dd)$,
+\[
+ 0\le \frac{E_2}2-\frac{E_{2p}}{2p}\le f(\delta)-f(\dd)
+ \le \frac{2 z C_z^2 t^4}{\delta^3} . \tag{4}
+\]
+Thus $E_{2p}/(2p)=\eD-zt^2/\delta+O_z(t^4/\delta^3)$ uniformly in $p$. No assumption on a gap between the centers of mass of separated pairs is needed.
+
+\clearpage
+\section{4. A finite-frequency estimate}
+Consider independent Einstein oscillators on the bonds, with the vacuum energy subtracted. Set $H_{\rm el}=H(t)+J\sum_b B_b^2$, $\Omega>0$, $J=g^2/\Omega$, and
+\[
+ \mathcal H=H_{\rm el}+\Omega\sum_b a_b^\dagger a_b
+       +g\sum_b B_b(a_b+a_b^\dagger).
+\]
+Write $\EE_N$ for its spectral infimum in the $N$-electron sector. Work first on the finite-particle, finite-support core and take the lower semibounded form closure. On fixed $N$, $\sum_b B_b^2\le2zN$ follows from (1) at $U=V=0$, so the linear term is infinitesimally form bounded with respect to the phonon number. Compact states are sufficient for the variational limits below.
+
+\lead{Corollary.} In the same regime $\delta>C_z|t|$, put $h=\eD+f(\delta)$,
+\[
+ A=\max(U,V)+2z|t|,\qquad
+ \eta_\Omega=\frac{2zJ}{\Omega}(A-2h).
+\]
+For every $p\ge1$,
+\[
+ \eD+f(\dd)\le\frac{\EE_{2p}}{2p}\le\frac{\EE_2}{2}\le h+\eta_\Omega .
+\]
+The possible gain per electron is bounded by the width in (4) plus $\eta_\Omega$. The correction tends to zero for fixed $J,t,U,V$ as $\Omega$ increases.
+
+\lead{Proof.} Completing each oscillator square yields
+\[
+ \mathcal H=H(t)+\Omega\sum_b
+ \big(a_b+gB_b/\Omega\big)^\dagger\big(a_b+gB_b/\Omega\big)\ge H(t).
+\]
+This is an inequality even when different $B_b$ fail to commute. For a normalized compact two-electron trial $\psi$ from Section 3 let $K=\sum_b\|B_b\psi\|^2\le4z$. Use
+\[
+ \Phi=\psi\otimes |0\rangle-\frac{g}{\Omega}\sum_b B_b\psi\otimes|1_b\rangle,
+ \qquad \|\Phi\|^2=1+JK/\Omega.
+\]
+The numerator is $\langle\psi,H(t)\psi\rangle+(J/\Omega)\sum_b\langle B_b\psi,H_{\rm el}B_b\psi\rangle$. Indeed the oscillator cost is $JK$ and the vacuum to one-phonon cross term is $-2JK$. Since $H_{\rm el}\le A$ on two electrons, division by the norm and the box limit give $\EE_2\le 2h+(4zJ/\Omega)(A-2h)$. Here $A\ge 2h$ since $\delta>0$ and $V\le2J$. Separation gives the middle inequality.
+
+\lead{Pair binding.} The one-electron instantaneous bottom is $-zJ-z|t|$, by the nearest-neighbor dispersion. Thus $2\EE_1-\EE_2\ge2(-zJ-z|t|-h-\eta_\Omega)$. A positive value certifies binding even when a smaller residual clustering energy remains unresolved.
+
+\clearpage
+\section{5. Which spin clusters can tie at zero hopping?}
+\lead{Proposition 2.} Take the instantaneous square lattice with $t=0$, $W=0$ and $U>6J$. On a square torus of side $L\ge8$ divisible by four, the bound $E_N\ge-5JN$ is attained for every even $N\le L^2/2$ and for no $N>L^2/2$. The occupation sectors attaining equality consist of separated dimers and elementary square plaquettes of singles. Each component carries its sublattice singlet.
+
+\lead{Equality in the spin estimate.} Here $\delta<0$, so (1) forces $M=N$. All occupied sites are single and none can be isolated at equality. There is no hopping of these charges. An equality state must saturate every star in Section 1 because the star slacks are positive semidefinite. The neighbors of each vertex must then have maximal spin and are symmetric under every permutation of those neighbors.
+
+In a connected bipartite component let the sublattice sizes be $a\le b$. Paths of even length connect each sublattice, so these swaps generate all permutations within each side. The total sublattice spins therefore have lengths $a/2,b/2$ and all cross-sublattice pairs have the same spin correlation. Angular momentum addition gives
+\[
+ 4\langle\mathbf S_A\cdot\mathbf S_B\rangle\ge -a(b+2).
+\]
+Consequently each edge has expectation $\langle 1+4\mathbf S_i\cdot\mathbf S_j\rangle\ge-2/b$. For $m$ edges, saturation requires $a+b\le 2m/b\le 2a$. Hence $a=b$, $m=ab$, and total spin is zero. Conversely the singlet of the two maximal sublattice spins on a complete balanced bipartite graph achieves equality. Two distinct square-lattice vertices share at most two neighbors, so the only possible connected components are a dimer or an elementary square.
+
+\lead{Packing.} Assign one half-unit from each occupied site to each of two empty neighbors. For a dimer use the directions perpendicular to its bond. For a square use its two outward directions. Every transfer is perpendicular to an occupied internal bond at its source. Thus a vacancy receiving a transfer must also have a vacant neighbor perpendicular to the incoming direction. Otherwise that neighbor would extend the same component across the boundary of the dimer or square.
+
+A vacancy with three occupied neighbors can receive only from the two directions perpendicular to its one empty neighbor. With four occupied neighbors it receives nothing, and with at most two it receives at most two transfers. Therefore the total received at any vacancy is at most one. This proves $N\le L^2-N$.
+
+Repeat the occupancy pattern $1100$ on even rows and $0011$ on odd rows. This gives isolated horizontal dimers at density $1/2$. Removing whole dimers realizes every smaller even number. In particular, a zero energy advantage for four electrons still allows a localized plaquette tied with two distant dimers.
+
+\clearpage
+\section{6. Numerical checks and relation to previous work}
+\lead{Example.} Take $z=4$, $J=1$, $U=2$, $V=0.5$, so $\delta=2.25$. The table gives the analytic bounds from Theorem 1 in units of $J$. The last column uses unrounded values. It bounds the possible gain per electron relative to isolated pairs at any even particle number.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$|t|$ & All-sector lower bound & Pair upper bound & Width\\ \midrule
+0.0500 & $-7.00549825$ & $-7.00443570$ & $1.063\times10^{-3}$\\
+0.0250 & $-7.00115771$ & $-7.00111056$ & $4.715\times10^{-5}$\\
+0.0125 & $-7.00028051$ & $-7.00027774$ & $2.769\times10^{-6}$\\ \bottomrule
+\end{tabular}
+\end{center}
+At $|t|=0.05$ and $\Omega=1000$, the finite-frequency correction is about $0.13127$. Pair binding is at least $5.3463$ while the possible gain from larger clusters is below $0.13234$ per electron. This deliberately high frequency illustrates the scope of the estimate. The correction could overwhelm the result at smaller frequencies.
+
+\lead{Reproduction.} Run \texttt{python bond\_check.py} with Python 3.10 or newer, NumPy and SciPy 1.9 or later. The script exhausts 13,851 charge configurations on the six-cycle, cube and $K_{4,4}$, checking link counts and the isolated partner rule. It constructs $B_b$ directly in a fermion basis, checks 120 finite electronic spectra and checks three truncations allowing at most one phonon. Spin rotation symmetry permits use of minimum $|S^z|$. These are consistency checks, independent of the analytic proof, with no extrapolation in size or cutoff. The code also checks seven small spin spectra and solves an independent integer packing problem on the $8\times8$ torus. It finds a maximum of 32 occupied sites.
+
+\lead{What needs review.} Prior work developed the mobile-pair mechanism [1], used two-electron properties for dilute-gas estimates [2,3], and studied aggregation by DMRG for a chain with site displacements [4]. The present model uses independent bond modes. The spin-star bound [5] and instantaneous exchange representation [6] are established tools. Reference [7] treats a four-body problem with finite-range attraction. The proposed step here is the occupation counting in Section 2 and the resulting uniform fourth-order estimate. Whether the width can be reduced to zero at nonzero $t$ remains open in this analysis.
+
+{\small\setlength{\parskip}{3pt}
+[1] J. Sous, M. Chakraborty, R. V. Krems and M. Berciu, \emph{Phys. Rev. Lett.} 121, 247001 (2018). \arx{1805.06109}.\par
+[2] C. Zhang, J. Sous et al., \emph{Phys. Rev. X} 13, 011010 (2023), Sec. III. \arx{2203.07380}.\par
+[3] C. Zhang, \emph{APS Open Sci.} 1, 000033 (2026). \DOI{10.1103/zddz-992r}.\par
+[4] A. Nocera, J. Sous, A. E. Feiguin and M. Berciu, \emph{Bipolaron liquids at strong Peierls electron-phonon couplings}. \arx{2008.03304}.\par
+[5] A. Anshu, D. Gosset and K. Morenz, TQC 2020, Lemma 1. \arx{2003.14394}.\par
+[6] X. Cai, Z.-X. Li and H. Yao, \emph{High-temperature superconductivity induced by the Su-Schrieffer-Heeger electron-phonon coupling}. \arx{2308.06222}.\par
+[7] P. Kornilovitch, \emph{Stable pair liquid phase in fermionic systems}. \arx{2204.02214}.\par}
+\end{document}
