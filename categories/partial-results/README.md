@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-An inspectable archive of AI-assisted physics research. **94 PDFs are preserved; 91 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
+An inspectable archive of AI-assisted physics research. **95 PDFs are preserved; 92 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
 
 These are research drafts requiring human scientific, priority and authorship review. Recorded proof/disproof classes refer to the precise frozen claim. Partial and computational results leave the original problem unresolved. Separate AI review contexts are internal checks, not external peer review or journal acceptance. The original channel-boundariness draft retains its historical binding-gate limitation.
 
@@ -20,7 +20,7 @@ Scientific statements and manuscript titles retain their source language. Naviga
 |---|---:|
 | [Proof](../proofs/README.md) | **32** |
 | [Disproof](../disproofs/README.md) | **19** |
-| [Partial result](../partial-results/README.md) | **38** |
+| [Partial result](../partial-results/README.md) | **39** |
 | [Computational result](../computational-papers/README.md) | **2** |
 
 The supervised workflow checks primary sources, reconstructs equations independently, reproduces a published baseline, develops a bounded result, and uses a fresh internal referee before writing and release checks. Compact evidence-indexed handoffs and shared tools reduce repeated work; cached input is a subset of input, not additional usage. No unmeasured token savings or success rate is asserted.
@@ -578,6 +578,20 @@ The supervised workflow checks primary sources, reconstructs equations independe
 | **Proposed contribution** | For every fixed finite normalized separated beam configuration with centered independent local transverse/longitudinal positive polynomial-Gaussian factors and widths sqrt(p),p, derive the full original-collision initial derivative Dprime_0(f_p)=p^-2 sum w C_j+O(p^-1). The general product coefficient includes longitudinal score skewness. Projected longitudinal curvature and transverse moment-curvature inequalities prove C_j<=-45/(14a_j^2), hence sum w C_j<=-45/14. Actual-mixture posterior overlap, tails and fixed-p initial differentiability are controlled analytically. |
 | **Limitations / bottlenecks** | Fresh primary histories/fulltexts and bounded exact-claim/successor/product-beam neighbor searches on 2026-10-14. Actual located Villani v5 sections 7,13,24.1 and Delarue-Menozzi-Nualart v1 Proposition 2.3 checked. No matching later resolution or identical criterion located; absence is not openness/priority proof. Older Villani 1998/2000 fulltexts remain unreviewed. Candidate novelty/value are proposer assessments requiring a fresh referee; earlier acceptance covers a different scope. Exact model and scope are stated in the frozen claim. Human author review remains required. |
 | **PDF, source and replay** | [PDF](../../projects/phys-00040-p01/paper.pdf) · [TeX](../../projects/phys-00040-p01/manuscript/main.tex) · [Code / data](../../projects/phys-00040-p01) · [Author handoff](../../projects/phys-00040-p01/AUTHOR_HANDOFF.md) · [Replay](../../projects/phys-00040-p01/repro/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-bond-ssh-01 · Can light bond bipolarons gain energy by clustering?</strong> — Partial result · Click to expand the research table</summary>
+
+| | |
+|---|---|
+| **Background / original question** | A dilute gas of mobile bipolarons may be unstable if many electrons bind more efficiently than two. The relevant comparison is the energy per electron at fixed even particle number on the infinite lattice. |
+| **Original question** | unresolved |
+| **Result and exact original-problem scope** | For the instantaneous model on the hypercubic lattice with 0 ≤ V ≤ 2J and the repulsion assumptions of Theorem 1, E₂ₚ(0) = p E₂(0). For δ > C_z &#124;t&#124;, the proposed upper bound on E₂(t)/2 − E₂ₚ(t)/(2p) is 2z C_z² t⁴/δ³, uniformly in p. Independent bond phonons add an explicit finite-frequency error at fixed J. |
+| **Proposed contribution** | The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs. |
+| **Limitations / bottlenecks** | At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review. |
+| **PDF, source and replay** | [PDF](../../projects/phys-bond-ssh-01/paper.pdf) · [TeX](../../projects/phys-bond-ssh-01/manuscript/main.tex) · [Code / data](../../projects/phys-bond-ssh-01) · [Replay](../../projects/phys-bond-ssh-01/README.md) |
 
 </details>
 

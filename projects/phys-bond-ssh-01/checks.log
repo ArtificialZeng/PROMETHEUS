@@ -1,0 +1,26 @@
+ring6 charge sectors checked: 729
+  N=2 E/N=-3.5066228686 lower=-3.5079469974 pair upper=-3.5066084381
+  N=4 E/N=-3.0931306544 lower=-3.5079469974 pair upper=-3.5066084381
+cube charge sectors checked: 6561
+  N=2 E/N=-5.5042850114 lower=-5.5048314789 pair upper=-5.5042752698
+  N=4 E/N=-4.8352567984 lower=-5.5048314789 pair upper=-5.5042752698
+K44 charge sectors checked: 6561
+  N=2 E/N=-7.5036428806 lower=-7.5041197838 pair upper=-7.5036315679
+  N=4 E/N=-6.2974395050 lower=-7.5041197838 pair upper=-7.5036315679
+electronic spectra checked: 120
+ring6 one-phonon E2/2=-3.362380261 in [-3.501726430,-3.339596460]
+cube one-phonon E2/2=-5.191577489 in [-5.501099628,-5.136506527]
+K44 one-phonon E2/2=-6.962862145 in [-7.500933898,-6.852836087]
+Square lattice example at z=4, J=1, U=2, V=0.5
+t=0.05 lower=-7.0054982463 pair upper=-7.0044356998 width=0.001062546479 eta(1000)=0.131270971 binding >= 5.34632946
+t=0.025 lower=-7.0011577145 pair upper=-7.0011105630 width=4.715156938e-05 eta(1000)=0.129617769 binding >= 5.54298559
+t=0.0125 lower=-7.0002805127 pair upper=-7.0002777435 width=2.769171016e-06 eta(1000)=0.128804444 binding >= 5.64294660
+8x8 square torus, MILP maximum coverage: 32
+  path 2 spin contribution=-2.000000000, slack=0.000000000
+  path 3 spin contribution=-2.000000000, slack=1.000000000
+  path 4 spin contribution=-3.464101615, slack=0.535898385
+  cycle 4 spin contribution=-4.000000000, slack=-0.000000000
+  path 5 spin contribution=-3.711545013, slack=1.288454987
+  path 6 spin contribution=-4.974308536, slack=1.025691464
+  cycle 6 spin contribution=-5.211102551, slack=0.788897449
+All checks passed.

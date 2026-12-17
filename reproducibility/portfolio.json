@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "name": "PROMETHEUS-10",
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-12-18",
   "upstream_base_commit": "07342ef",
-  "stored_manuscripts": 94,
-  "canonical_entries": 91,
+  "stored_manuscripts": 95,
+  "canonical_entries": 92,
   "counts": {
     "proofs": 32,
     "disproofs": 19,
-    "partial-results": 38,
+    "partial-results": 39,
     "computational-papers": 2
   },
   "policy": "Topic/model, physical premises, original question and frozen claim comparison; no PDF-text or byte-similarity semantic dedup. Earlier contained scopes are preserved as linked versions and excluded from independent-entry counts. Related but incomparable scopes stay separate. These are research drafts, not externally peer-reviewed publications.",
@@ -2909,6 +2909,32 @@
         "requirements.txt"
       ],
       "canonical_id": "phys-cc00001-p01",
+      "counted_as_distinct": true
+    },
+    {
+      "id": "phys-bond-ssh-01",
+      "series": "ai_assisted_notes",
+      "title": "Can light bond bipolarons gain energy by clustering?",
+      "category": "partial-results",
+      "original_status": "unresolved",
+      "release_status": "candidate_proof_independent_review_required",
+      "original_question": "Can any larger, even-electron cluster lower its energy per electron below the isolated-pair threshold in the bond-SSH model?",
+      "claim_statement": "For the instantaneous model on the hypercubic lattice with 0 ≤ V ≤ 2J and the repulsion assumptions of Theorem 1, E₂ₚ(0) = p E₂(0). For δ > C_z |t|, the proposed upper bound on E₂(t)/2 − E₂ₚ(t)/(2p) is 2z C_z² t⁴/δ³, uniformly in p. Independent bond phonons add an explicit finite-frequency error at fixed J.",
+      "background": "A dilute gas of mobile bipolarons may be unstable if many electrons bind more efficiently than two. The relevant comparison is the energy per electron at fixed even particle number on the infinite lattice.",
+      "novelty": "The argument counts hops by following the partner left behind after a single electron moves. It bounds the energy of all even sectors through second order without assuming a spectral gap between separated pairs.",
+      "limitations": "At nonzero bare hopping, weaker cluster binding remains possible. The estimates do not determine a phase diagram or a critical temperature. This AI-assisted proof awaits independent review.",
+      "pdf": "projects/phys-bond-ssh-01/paper.pdf",
+      "pdf_sha256": "aecebf82cdc5a38d2306bab2ccbf3346579c7474e784fb0006f735149f5f0f5e",
+      "code_files": [
+        "bond_check.py"
+      ],
+      "reproduction_guides": [
+        "README.md"
+      ],
+      "dependency_files": [
+        "requirements.txt"
+      ],
+      "canonical_id": "phys-bond-ssh-01",
       "counted_as_distinct": true
     }
   ]
