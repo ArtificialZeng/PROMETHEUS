@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-検証可能な AI 支援物理研究アーカイブです。**98 件の PDF を保持し、95 件の代表研究項目を索引化しました。** 後の一般的・強い結果に含まれる初期の 3 件は関連する旧版として保持し、重複して数えません。「10」は最初のコレクション名です。
+検証可能な AI 支援物理研究アーカイブです。**99 件の PDF を保持し、96 件の代表研究項目を索引化しました。** 後の一般的・強い結果に含まれる初期の 3 件は関連する旧版として保持し、重複して数えません。「10」は最初のコレクション名です。
 
 すべて人間による科学的内容、先取権、著者情報の確認が必要な研究草稿です。証明と反証は凍結された命題の明示範囲に限られます。部分結果・計算結果は元の問題の完全解決を意味しません。別の AI コンテキストでの審査は内部確認であり、外部査読や雑誌の採択ではありません。boundariness の旧草稿には過去の整合性ゲートの欠落が残ります。
 
@@ -20,7 +20,7 @@
 |---|---:|
 | [証明](../proofs/README.ja.md) | **32** |
 | [反証](../disproofs/README.ja.md) | **19** |
-| [部分結果](../partial-results/README.ja.md) | **42** |
+| [部分結果](../partial-results/README.ja.md) | **43** |
 | [計算結果](../computational-papers/README.ja.md) | **2** |
 
 監督付きの工程は一次文献を確認し、方程式を独立に再構成し、公開済み基準を再現して、有界の研究を新しい内部審査に回します。短い証拠索引と共通ツールは反復を減らします。キャッシュ入力は入力の一部であり、未測定のトークン節約率や成功率は示しません。
@@ -634,6 +634,20 @@
 | **提案された貢献** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
 | **制約 / 残る課題** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
 | **PDF・ソース・再現方法** | [PDF](../../projects/phys-peierls-pi-01/paper.pdf) · [TeX](../../projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](../../projects/phys-peierls-pi-01) · [Replay](../../projects/phys-peierls-pi-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-dynamic-bond-01 · Pair order from dynamical bond phonons</strong> — 部分結果 · 研究表を展開</summary>
+
+| | |
+|---|---|
+| **物理的背景 / 元の課題** | In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities. |
+| **元の問題の状態** | 未解決 |
+| **結果と元の問題を解決した正確な範囲** | For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of \[2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations. |
+| **提案された貢献** | A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions. |
+| **制約 / 残る課題** | This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open. |
+| **PDF・ソース・再現方法** | [PDF](../../projects/phys-dynamic-bond-01/paper.pdf) · [TeX](../../projects/phys-dynamic-bond-01/manuscript/main.tex) · [Code / data](../../projects/phys-dynamic-bond-01) · [Replay](../../projects/phys-dynamic-bond-01/README.md) |
 
 </details>
 

@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-An inspectable archive of AI-assisted physics research. **98 PDFs are preserved; 95 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
+An inspectable archive of AI-assisted physics research. **99 PDFs are preserved; 96 canonical research entries are indexed.** Three earlier results covered by later, more general or stronger claims remain linked as historical versions and are not counted twice. “10” is the name of the original collection, not the current manuscript count.
 
 These are research drafts requiring human scientific, priority and authorship review. Recorded proof/disproof classes refer to the precise frozen claim. Partial and computational results leave the original problem unresolved. Separate AI review contexts are internal checks, not external peer review or journal acceptance. The original channel-boundariness draft retains its historical binding-gate limitation.
 
@@ -20,7 +20,7 @@ Scientific statements and manuscript titles retain their source language. Naviga
 |---|---:|
 | [Proof](../proofs/README.md) | **32** |
 | [Disproof](../disproofs/README.md) | **19** |
-| [Partial result](../partial-results/README.md) | **42** |
+| [Partial result](../partial-results/README.md) | **43** |
 | [Computational result](../computational-papers/README.md) | **2** |
 
 The supervised workflow checks primary sources, reconstructs equations independently, reproduces a published baseline, develops a bounded result, and uses a fresh internal referee before writing and release checks. Compact evidence-indexed handoffs and shared tools reduce repeated work; cached input is a subset of input, not additional usage. No unmeasured token savings or success rate is asserted.
@@ -634,6 +634,20 @@ The supervised workflow checks primary sources, reconstructs equations independe
 | **Proposed contribution** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
 | **Limitations / bottlenecks** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
 | **PDF, source and replay** | [PDF](../../projects/phys-peierls-pi-01/paper.pdf) · [TeX](../../projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](../../projects/phys-peierls-pi-01) · [Replay](../../projects/phys-peierls-pi-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-dynamic-bond-01 · Pair order from dynamical bond phonons</strong> — Partial result · Click to expand the research table</summary>
+
+| | |
+|---|---|
+| **Background / original question** | In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities. |
+| **Original question** | unresolved |
+| **Result and exact original-problem scope** | For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of \[2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations. |
+| **Proposed contribution** | A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions. |
+| **Limitations / bottlenecks** | This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open. |
+| **PDF, source and replay** | [PDF](../../projects/phys-dynamic-bond-01/paper.pdf) · [TeX](../../projects/phys-dynamic-bond-01/manuscript/main.tex) · [Code / data](../../projects/phys-dynamic-bond-01) · [Replay](../../projects/phys-dynamic-bond-01/README.md) |
 
 </details>
 

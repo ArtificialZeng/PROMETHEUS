@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "name": "PROMETHEUS-10",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "upstream_base_commit": "07342ef",
-  "stored_manuscripts": 98,
-  "canonical_entries": 95,
+  "stored_manuscripts": 99,
+  "canonical_entries": 96,
   "counts": {
     "proofs": 32,
     "disproofs": 19,
-    "partial-results": 42,
+    "partial-results": 43,
     "computational-papers": 2
   },
   "policy": "Topic/model, physical premises, original question and frozen claim comparison; no PDF-text or byte-similarity semantic dedup. Earlier contained scopes are preserved as linked versions and excluded from independent-entry counts. Related but incomparable scopes stay separate. These are research drafts, not externally peer-reviewed publications.",
@@ -3014,6 +3014,33 @@
         "requirements.txt"
       ],
       "canonical_id": "phys-peierls-pi-01",
+      "counted_as_distinct": true
+    },
+    {
+      "id": "phys-dynamic-bond-01",
+      "series": "ai_assisted_notes",
+      "title": "Pair order from dynamical bond phonons",
+      "category": "partial-results",
+      "original_status": "unresolved",
+      "release_status": "candidate_proof_independent_review_required",
+      "original_question": "At fixed temperature, mean density, bare hopping and static response, can an ion mass change induce macroscopic pair order?",
+      "claim_statement": "For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of [2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations.",
+      "background": "In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities.",
+      "novelty": "A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions.",
+      "limitations": "This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open.",
+      "pdf": "projects/phys-dynamic-bond-01/paper.pdf",
+      "pdf_sha256": "ec44bf4e8dece6104b7384b1f9f652753cd0347995ace775929bab0873647a96",
+      "code_files": [
+        "check.py",
+        "finite.py"
+      ],
+      "reproduction_guides": [
+        "README.md"
+      ],
+      "dependency_files": [
+        "requirements.txt"
+      ],
+      "canonical_id": "phys-dynamic-bond-01",
       "counted_as_distinct": true
     }
   ]

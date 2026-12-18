@@ -1,0 +1,20 @@
+K3 exact upper bound 790387333/2097152000 decimal 0.37688604974746703
+gauge checks L 4 internal links 240
+gauge checks L 8 internal links 2112
+gauge checks L 16 internal links 17664
+Majorana hopping, bilocal factors, source normalization and time signs OK
+single bond | bare C | corrected C | effective C in full state | -eta_z eta_z
+    8  1.93906917  1.20643744  0.96405380  0.11875384
+   32  1.93906917  1.02464971  0.96405380  0.11875384
+  128  1.93906917  0.97920278  0.96405380  0.11875384
+  512  1.93906917  0.96784104  0.96405380  0.11875384
+small-contour series upper bound 5.165e-32
+biased lower margin 0.003998093, zero bias 0.003970788
+scalar checks OK
+ordered mirror words 1960 nonzero 669
+restricted traces by number of disagreeing links (0,1,2)
+instantaneous [385.99528148 390.9766564   71.70702513]
+Omega   16   t 0.25000 [ 974.01963627 1039.30504573  151.16364587] max relative difference 1.6582   cutoff difference 2.0746e-06
+Omega   64   t 0.12500 [509.8612467  522.8897165   86.29930295] max relative difference 0.33739   cutoff difference 9.8156e-09
+Omega  256   t 0.06250 [415.65282289 422.23427521  75.06418888] max relative difference 0.079948   cutoff difference 4.1062e-11
+Omega 1024   t 0.03125 [393.32983656 398.685932    72.52870799] max relative difference 0.019718   cutoff difference 3.479e-12
