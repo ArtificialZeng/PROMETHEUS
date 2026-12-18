@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,xcolor,fancyhdr,booktabs,titlesec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142B43}
+\definecolor{sea}{HTML}{07685F}
+\definecolor{grey}{HTML}{476379}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Dissociation of a Peierls bipolaron at finite momentum}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}CONDENSED MATTER\quad / \quad OPTICAL PEIERLS CHAIN}
+\fancyhead[R]{\sffamily\small\color{grey}RESEARCH NOTE\quad 18 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{grey}Candidate proof\quad / \quad Independent review invited}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\enspace / \enspace 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.07}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{sea}\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\kb}{\kappa_*}
+\newcommand{\ez}{\varepsilon}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont Dissociation of a Peierls bipolaron\\at finite momentum\par}
+{\sffamily\large\color{grey}A joint large-frequency and large-repulsion limit\par}
+\medskip
+\lead{Question.} In the optical chain of Sous et al. [1], the cost of a virtual doublon can compete with the cost of a phonon. How large can the repulsion become before the lowest pair loses its energetic advantage over two separated polarons? We keep the ratio of the two costs finite. The resulting momentum-$\pi$ level can meet the global separation threshold while still isolated at its own momentum.
+
+\section{1. Model and result}
+On $\mathbb Z$ set $\hbar=1$, lattice spacing one, $B_i=\sum_\sigma(c^\dagger_{i\sigma}c_{i+1,\sigma}+\mathrm{h.c.})$, $X_i=b_i+b_i^\dagger$, $D_{\rm el}=\sum_i n_{i\uparrow}n_{i\downarrow}$ and $N_b=\sum_i b_i^\dagger b_i$. Consider one and two electrons in
+\[
+ H=\Omega N_b+U D_{\rm el}-t\sum_i B_i+
+ V\sum_i n_i n_{i+1}+g\sum_i B_i(X_i-X_{i+1}).
+\]
+Write $J=g^2/\Omega>0$, $\tau=t/J$, $v=V/J$, $\kappa=U/\Omega$, $\ez=\sqrt{J/\Omega}$. Let $E_j$ be the spectral bottom with $j$ electrons and $U_c=\sup\{U\ge0:E_2<2E_1\}$. No criterion involving only the local continuum at one momentum is used to define binding.
+
+\lead{Candidate theorem.} Fix $0<\tau<4$, $v\ge0$, and assume
+\[
+ q=\tau/4,\qquad D_*=2(q+\sqrt{1+q^2})^2,\qquad
+ \kb=\frac{12}{2+v+D_*}-1>0 .
+\]
+As $\Omega/J\to\infty$, the proposed threshold is $U_c=\kb\Omega+O(J)$. For fixed $\kappa>0$ below $\kb$ the global minimum at sufficiently high frequency is a singlet at $K=\pi$. With $D=12/(1+\kappa)-2-v$,
+\[
+ (2E_1-E_2)/J=D+4/D-4-8q^2+O(J/\Omega).
+\]
+For fixed $\kappa>\kb$ the proposed result is exact equality $E_2=2E_1$ at sufficiently high frequency. At $\tau=\sqrt2,\ v=0$ the calculation below gives
+\[
+ \boxed{\displaystyle U_c=\Omega+\frac{127}{9}J+O(J^2/\Omega).}
+\]
+\lead{Scope.} This is a vacuum threshold in one dimension. It gives no finite-density transition temperature. The fixed positive $\kappa$ expansion excludes fixed finite $U$ as $\Omega$ grows. The earlier work already identified the large-$U$ momentum change [1]. Our subject is the competition with the global continuum and its first frequency correction.
+
+{\small\color{grey}AI-assisted draft. Independent mathematical, physical and priority review required.}
+\newpage
+\section{2. Which virtual hops survive?}
+Divide $H$ by $\Omega$ and write $H_0+\ez W+\ez^2 B$ with $H_0=N_b+\kappa D_{\rm el}$, $W=\sum_i B_i(X_i-X_{i+1})$ and $B=-\tau\sum_iB_i+v\sum_i n_i n_{i+1}$. For $\kappa>0$ let $P$ project onto zero phonons and no doublons, $Q=1-P$ and $R=QH_0^{-1}Q$ on the complement. The leading operator in units $J$ is
+\[
+ H^{(0)}=PBP-PWRWP .
+\]
+One particle has dispersion $e(k)=-4-2\tau\cos k+2\cos 2k$. Its minimum is $-6-4q^2$, reached at $\cos k=q$. For two particles use ordered separation $m\ge1$, center-of-mass phase $e^{iK(i+m/2)}$ and $x=\cos^2(K/2)$ with $|K|\le\pi$. The singlet fiber is a half-line Toeplitz compression plus one boundary term,
+\begin{align*}
+ H^{(0)}_K&=-8I+A_1(S+S^*)+A_2(S^2+S^{*2})
+              +d(x)|1\rangle\langle1|,\\
+ A_1&=-2\tau\sqrt x,\qquad A_2=4x-2,\qquad
+ d(x)=-D+(4+8s)x,\qquad s=(1+\kappa)^{-1}.
+\end{align*}
+Here $S$ shifts $m$ up by one. In the triplet fiber set $s=0$ everywhere including $D=12s-2-v$.
+
+\lead{Check at contact.} A hop sees a difference of two site displacements with squared norm two. Adjacent bond differences have inner product $-1$ and disjoint bonds have zero overlap. For $m=1$, the two outward returns cost $-4$, and translating the pair by one site without overlap gives $+1$ per direction. Each doublon route has two factors $\sqrt2$ in the singlet. Together they give $-8s$ on the diagonal and $+2s$ per direction. This yields $-4-8s+v+(2+4s)\cos K=-8+d(x)$. At $m\ge2$ all allowed returns and next-nearest steps are the compressed bulk terms. This also explains why projecting out double occupation before virtual hopping would give a different answer.
+
+\lead{The candidate crossing.} At $K=\pi$ the two subchains have hopping $-2$. For $D>2$ the odd-separation state has
+\[
+ \psi_{2n+1}=\sqrt{1-z^2}\,z^n,\quad z=2/D,\quad
+ \psi_{2n+2}=0,\qquad e_\pi=-8-D-4/D .
+\]
+It reaches the global two-polaron edge $-12-8q^2$ at $D=D_*$. Its own continuum starts at $-12$, a gap $8q^2$ higher there. The mean separation $(1+z^2)/(1-z^2)$ is finite at the crossing. For $\tau=\sqrt2$ it is $5/3$. A local level crossing is insufficient until competing momenta and weak residual attraction have been controlled.
+\newpage
+\section{3. A bound uniform in total momentum}
+Subtract $-12-8q^2$ from the bulk compression. Its quadratic form $T_x$ has Fourier symbol
+\[
+ h_x(k)=8[(\sqrt{x}\cos k-q)^2+(1-x)\sin^2 k].
+\]
+The best coefficient in $T_x[u]\ge F(x)|u_1|^2$ is
+\[
+ F(x)=
+ \begin{cases}
+ 2(q+\sqrt{1+q^2-2x})^2,&0\le x\le q^2,\\
+ 2+4\sqrt{x(1-x)},&q^2\le x\le1 .
+ \end{cases}
+\]
+To verify this, set $A=(\sqrt x+\sqrt{1-x})/2$, $B'=(\sqrt x-\sqrt{1-x})/2$. On the unit circle $h_x=8|A z^2-qz+B'|^2$. The two roots lie in the closed disk if $q\le\sqrt x$ by the quadratic disk criterion $|B'|\le A$, $q\le A+B'$. Otherwise exactly one exceeds one and the other is inside. Reflect interior roots to obtain a factor $p(z)=p_0(1-\alpha z)(1-\gamma z)$ with $|\alpha|,|\gamma|\le1$ and $|p_0|^2=F(x)$, handling a zero root by a constant. For $U(z)=\sum_{m\ge1}u_m z^{m-1}$, $T_x[u]=\|pU\|_2^2$. The constant coefficient gives the bound. Taking $U=p_0/p(\rho z)$, $\rho\uparrow1$, gives sharpness by bounded convergence, including unit roots. The inverse series coefficients are at most $(n+1)/|p_0|$, hence
+\begin{equation}
+ |u_m|^2\le m^3 T_x[u]/F(x).
+\end{equation}
+
+\lead{Comparison at $s_*=(2+v+D_*)/12$.} The function $F+d$ is concave separately on the two intervals. It vanishes at $0$, is at least $4$ at $1$, and at $q^2$ equals
+\[
+ 8q^2\left(s_*-\frac{q}{\sqrt{1+q^2}+\sqrt{1-q^2}}\right)>0 .
+\]
+Indeed $3s_*\ge 1+q^2+q\sqrt{1+q^2}$ and $(1+q^2)^{3/2}>2q$. Thus every other momentum has strict boundary slack, at least a constant times $x$. Lowering $s$ increases $d$ at rate $12-8x\ge4$ per unit decrease. When $s<s_*$ all shifted fibers dominate a uniform positive multiple of $T_x$.
+
+\lead{Bound side.} For $s>s_*$ choose $q'>q$ with $2(q'+\sqrt{1+q'^2})^2=D$. Since $D\le10$, $q'<1$. The same comparison at $q'$ proves the lower bound $e_\pi$ there. Holding that energy fixed and reducing $\tau$ to $4q$ preserves the bound by convexity, since the two opposite hopping signs are related by $u_m\mapsto(-1)^mu_m$. The linear slack in $x$ persists for the boundary term. The isolated eigenvalue at $\pi$ has $|u_1|^2>0$, so its curvature is strictly positive, also at the crossing.
+\newpage
+\section{4. Why a small remainder cannot restore binding}
+An operator-norm error alone would permit a shallow bound state. We give the locality argument used to control the continuum. Work with $\kappa$ in a compact subinterval of $(0,\infty)$.
+ 
+\lead{Low band.} In one or two particle space $B$ is bounded and $W(N_b+1)^{-1/2}$ is bounded. At each electronic configuration there are at most four oriented hops and two oscillator sites per hop, with uniformly bounded inverse multiplicity. The resolvent expansion on a circle of radius less than $\min(1,\kappa)/2$ gives an analytic Riesz projector $\Pi$. A form bound $|\ez W|\le (H_0+1)O(|\ez|)$ in quadratic-form sense keeps the rest of the spectrum high. Use the canonical low-space isometry $\Pi P G^{-1/2}$, $G=P\Pi P$ on $P$. The compressed operator in units of $J$ is
+\[
+ \ez^{-2} G^{-1/2} P\big[(H/\Omega)\Pi\big]P G^{-1/2}.
+\]
+It is analytic, even by phonon parity, and starts at $H^{(0)}$. Each coefficient of degree $n$ before division has at most $n$ hops, including products from expanding $G^{-1/2}$. Its norm is bounded by $C^{n+1}$ by analyticity.
+
+\lead{Separation.} Compare labeled particles with two independent copies of the one-electron system, each with its own oscillators. The reference low projection is a tensor product, so the canonical compression is exactly the sum of the two one-particle bands. At input separation $m>2n+4$, the degree-$n$ paths stay in disjoint neighborhoods. Each vacuum-to-vacuum path then uses disjoint oscillator sets, never touches the interaction or reverses order, and has identical number denominators in the two expansions. This applies also to products with intermediate $P$. Restricting to ordered coordinates discards only crossing paths at short distance. By adjunction a difference requires both endpoints within $2n+4$. Center displacements are at most $n$. The finite number of Fourier terms adds only polynomial factors to coefficient bounds. Thus after removing the exact bulk compression and the leading contact term the matrix remainder satisfies
+\[
+ |R_{ml}(K)|\le C\ez^2 e^{-c(m+l)}
+\]
+by the geometric tail, also for two momentum derivatives. The same argument gives real analyticity in $K$ locally, using the signed cosine convention across $\pi$.
+
+\lead{Moving band minima.} The one-electron band, even in momentum, is a function of $y=\cos k$ within $O(\ez^2)$ of $e$ in $C^2[-1,1]$ by the finite Fourier range and polynomial Chebyshev derivative bounds. Its minimum moves to $q_\ez=q+O(\ez^2)$. Above that minimum the band is bounded below by $(4-O(\ez^2))(y-q_\ez)^2$. Therefore the exact shifted bulk dominates $(1-O(\ez^2))T_x(q_\ez)$. By (1) the localized error costs at most $C\ez^2 T_x(q_\ez)$. The strict slack of page 3 excludes binding on the unbound side, uniformly off a neighborhood of $\pi$ near the crossing. Two separated trial packets attain the continuum infimum in the limit.
+\newpage
+\section{5. Locating the crossing and its first correction}
+Near the crossing the $\pi$ eigenvalue is simple and isolated within its fiber. Its curvature is positive by page 3. Analytic perturbation and reflection about $\pi$ preserve this minimum locally. Away from it page 4 excludes binding near the crossing. On the strict bound side the other momenta outside any fixed neighborhood have a positive energy margin by compactness and page 3. The derivative of $e_\pi-2\min e$ in $\kappa$ at the crossing is $12s_*^2(1-4/D_*^2)>0$. The implicit function theorem gives a crossing analytic in $\ez^2$. Since $H$ increases with $U$ and $E_1$ is independent of $U$, it is the global binding threshold.
+
+\lead{Worked point.} Take $\tau=\sqrt2,\ v=0,\ \kappa=1$. Then $D=4$, $e_\pi=-13$ and $\min e=-13/2$. For the normalized leading eigenvector $\phi$ in either fixed momentum fiber put $u=RW\phi$ and $e_0$ its leading energy. The $\ez^2$ energy coefficient in units of $J$ is
+\[
+ c=\av{u,(B-e_0)u}-\tfrac12\|W_+u\|^2 ,
+\]
+where $W_+$ creates a phonon. Indeed the Schur complement expanded through fourth order gives the second term initially as $-\|R^{1/2}Q(B\phi-Wu)\|^2$. Bare hopping vanishes at total $\pi$ on zero phonons for the pair. The two-hop pair still has odd separation, so the remaining excited component has two phonons and no doublon. The single particle also has no doublon. This gives the factor $1/2$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Fiber & $\|u\|^2$ & $\av{u,Bu}$ & $\|W_+u\|^2$ & $c$\\
+\midrule
+One, $\cos k=1/\sqrt8$ & $11/2$ & 0 & 42 & $59/4$\\
+Two, $K=\pi$ & $43/4$ & 0 & 284 & $-9/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Exact replay.} In the frame of electron one a hop by that electron through $d$ translates all relative coordinates by $-d$ and contributes $e^{-iKd}$. Create at the left or right endpoint with sign $+,-$. Count a repeated oscillator twice in the squared monomial norm. In the two-spin labeled basis take signed separations $\pm(2n+1)$ with opposite amplitudes proportional to $(-1/2)^n$. For one and two creations the Gram rows for offsets $0,1$ and $0,1,2$ at $n=0$ are $(18,-4)$ and $(504,-128,8)$. For $n\ge1$ these become $(16,-4)$ and $(264,-96,8)$ by translation of the disjoint endpoint paths. Larger offsets cannot overlap. The script checks $n=1$ explicitly. For $n\ge2$ separation exceeds four hops. Geometric summation gives the table. The slope $9/4$ yields $(2c_1-c_2)/(9/4)=127/9$.
+
+\small
+[1] J. Sous et al., \href{https://arxiv.org/abs/1805.06109}{Phys. Rev. Lett. 121, 247001 (2018)}. See also \href{https://arxiv.org/abs/1703.01696}{the hard-core problem} and \href{https://arxiv.org/abs/2008.03304}{the finite-density study}. Exact sums and finite-ring checks accompany this draft. Priority is unverified.
+\end{document}

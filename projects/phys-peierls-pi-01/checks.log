@@ -1,0 +1,31 @@
+single 11/2 0 42 correction 59/4
+pair kernel 1 [['18', '-4'], ['16', '-4'], ['16', '-4']]
+pair kernel 2 [['504', '-128', '8'], ['264', '-96', '8'], ['264', '-96', '8']]
+pair 43/4 284 correction -9/4
+shift 127/9
+numpy 2.3.5 scipy 1.17.0
+half-line finite sections 10248 min numerical minus lower bound -3.55e-15
+threshold curvature 0.99999946
+L 24 phonon cutoff 2 dimensions 325 7800
+Epi leading on ring -13.0010945000   deviation from -13 -0.00109
+Omega   Omega*(E1+6.5)  Omega*(Epi-e0)   difference   shifted residual
+  128       14.223430        2.258313       26.188547         -3.837061
+  512       14.613881       -0.941786       30.169549         -1.121747
+ 2048       14.715676       -1.827259       31.258610         -0.305597
+ 8192       14.741400       -2.054091       31.536891         -0.091955
+L 48 phonon cutoff 2 dimensions 1225 58800
+Epi leading on ring -13.0000002682   deviation from -13 -2.68e-07
+Omega   Omega*(E1+6.5)  Omega*(Epi-e0)   difference   shifted residual
+  128       14.223430        2.180606       26.266254         -3.820487
+  512       14.613881       -1.048325       30.276088         -1.102754
+ 2048       14.715676       -1.943488       31.374840         -0.285961
+ 8192       14.741400       -2.172941       31.655741         -0.072156
+expected infinite-volume limits 14.75 -2.25 0
+L 28 phonon cutoff 3 dimensions 4495 125860
+Epi leading on ring -13.0002743486   deviation from -13 -0.000274
+Omega   Omega*(E1+6.5)  Omega*(Epi-e0)   difference   shifted residual
+  128       13.962843       -3.546747       31.472433          1.088666
+  512       14.542105       -2.621544       31.705754          0.328935
+ 2048       14.697277       -2.320376       31.714929          0.082170
+ 8192       14.736771       -2.240297       31.713839          0.016399
+expected infinite-volume limits 14.75 -2.25 0

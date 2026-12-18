@@ -3,12 +3,12 @@
   "name": "PROMETHEUS-10",
   "updated_at": "2026-12-18",
   "upstream_base_commit": "07342ef",
-  "stored_manuscripts": 96,
-  "canonical_entries": 93,
+  "stored_manuscripts": 98,
+  "canonical_entries": 95,
   "counts": {
     "proofs": 32,
     "disproofs": 19,
-    "partial-results": 40,
+    "partial-results": 42,
     "computational-papers": 2
   },
   "policy": "Topic/model, physical premises, original question and frozen claim comparison; no PDF-text or byte-similarity semantic dedup. Earlier contained scopes are preserved as linked versions and excluded from independent-entry counts. Related but incomparable scopes stay separate. These are research drafts, not externally peer-reviewed publications.",
@@ -2961,6 +2961,59 @@
         "requirements.txt"
       ],
       "canonical_id": "phys-half-bps-01",
+      "counted_as_distinct": true
+    },
+    {
+      "id": "phys-pair-order-01",
+      "series": "ai_assisted_notes",
+      "title": "Identical mobile pairs, opposite thermal order",
+      "category": "partial-results",
+      "original_status": "unresolved",
+      "release_status": "candidate_proof_independent_review_required",
+      "original_question": "How much does the dispersion of a vacuum pair tell us about collective order at nonzero density?",
+      "claim_statement": "At half filling in the grand canonical trace with zero bare hopping, the candidate proof gives pair ODLRO for 0 < a < 1 and a bounded two-particle density matrix in operator norm for 1 < a < 13/3 at sufficiently low positive temperature. At a = 1 it predicts a cusp in the pressure as exchange varies.",
+      "background": "An instantaneous cubic bond model permits direct exchange to vary while the on-site pair branch, binding energy, mass and internal wavefunction remain fixed.",
+      "novelty": "A bond free-energy bound controls thermal domains of either site parity. A weighted infrared bound then detects order in the favored channel.",
+      "limitations": "Other two-electron levels vary. This result does not determine the dilute transition temperature, magnetic response, or survival at finite phonon frequency or nonzero bare hopping. Independent review is required.",
+      "pdf": "projects/phys-pair-order-01/paper.pdf",
+      "pdf_sha256": "d2440a65e9013dd8dbf00dcdd2a135b771e19240cdba9317c44cc489207f49a8",
+      "code_files": [
+        "check.py"
+      ],
+      "reproduction_guides": [
+        "README.md"
+      ],
+      "dependency_files": [
+        "requirements.txt"
+      ],
+      "canonical_id": "phys-pair-order-01",
+      "counted_as_distinct": true
+    },
+    {
+      "id": "phys-peierls-pi-01",
+      "series": "ai_assisted_notes",
+      "title": "Dissociation of a Peierls bipolaron at finite momentum",
+      "category": "partial-results",
+      "original_status": "unresolved",
+      "release_status": "candidate_proof_independent_review_required",
+      "original_question": "How large can on-site repulsion become before a mobile pair loses its advantage over two isolated polarons?",
+      "claim_statement": "For fixed J = g²/Ω, 0 < t/J < 4 and positive κ* as defined on page 1, the candidate threshold is Uc = κ*Ω + O(J). For t/J = √2 and V = 0 the proposed next term gives Uc = Ω + 127J/9 + O(J²/Ω).",
+      "background": "The 2018 optical Peierls chain permits virtual states carrying both a phonon and a doubly occupied site. The two excitation costs compete when U grows with Ω.",
+      "novelty": "A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model.",
+      "limitations": "The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required.",
+      "pdf": "projects/phys-peierls-pi-01/paper.pdf",
+      "pdf_sha256": "fdf57da185e38aa5e74d3861d5027d2ec227708f6d5c3578a4939dbe35ebda84",
+      "code_files": [
+        "check.py",
+        "shift.py"
+      ],
+      "reproduction_guides": [
+        "README.md"
+      ],
+      "dependency_files": [
+        "requirements.txt"
+      ],
+      "canonical_id": "phys-peierls-pi-01",
       "counted_as_distinct": true
     }
   ]

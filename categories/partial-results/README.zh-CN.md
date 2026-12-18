@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-可检查的 AI 辅助物理研究档案。**保留 96 份 PDF，按 93 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
+可检查的 AI 辅助物理研究档案。**保留 98 份 PDF，按 95 个规范研究条目索引。** 三项被后续更一般或更强结论覆盖的早期结果保留为关联历史版本，不重复计数。“10”沿用首批项目名称，不是当前论文数。
 
 全部为待人类科学、新颖性和署名审核的研究草稿。证明、反证仅针对冻结命题的精确范围；部分结果、计算结果不表示原题完整解决。全新 AI 审查是内部检查，不是外部同行评审或期刊接收。原信道 boundariness 稿件仍保留历史绑定门禁缺口。
 
@@ -20,7 +20,7 @@
 |---|---:|
 | [证明](../proofs/README.zh-CN.md) | **32** |
 | [反证](../disproofs/README.zh-CN.md) | **19** |
-| [部分结果](../partial-results/README.zh-CN.md) | **40** |
+| [部分结果](../partial-results/README.zh-CN.md) | **42** |
 | [计算结果](../computational-papers/README.zh-CN.md) | **2** |
 
 监督流程核验一手原文，独立重建方程，复现发表基准，开展有界研究，再由全新内部审查角色核验后成文和发布检查。短证据索引、共用工具及语义去重减少重复工作；缓存输入属于输入的子集，不重复相加。不编造 token 节省比例或成功率。
@@ -606,6 +606,34 @@
 | **拟议贡献与创新点** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
 | **卡点、缺憾及适用限制** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
 | **PDF、源码与复现** | [PDF](../../projects/phys-half-bps-01/paper.pdf) · [TeX](../../projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](../../projects/phys-half-bps-01) · [Replay](../../projects/phys-half-bps-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-pair-order-01 · Identical mobile pairs, opposite thermal order</strong> — 部分结果 · 点击展开研究表格</summary>
+
+| | |
+|---|---|
+| **物理背景 / 原始课题** | An instantaneous cubic bond model permits direct exchange to vary while the on-site pair branch, binding energy, mass and internal wavefunction remain fixed. |
+| **原题状态** | 未解决 |
+| **结论及原题解决的精确范围** | At half filling in the grand canonical trace with zero bare hopping, the candidate proof gives pair ODLRO for 0 < a < 1 and a bounded two-particle density matrix in operator norm for 1 < a < 13/3 at sufficiently low positive temperature. At a = 1 it predicts a cusp in the pressure as exchange varies. |
+| **拟议贡献与创新点** | A bond free-energy bound controls thermal domains of either site parity. A weighted infrared bound then detects order in the favored channel. |
+| **卡点、缺憾及适用限制** | Other two-electron levels vary. This result does not determine the dilute transition temperature, magnetic response, or survival at finite phonon frequency or nonzero bare hopping. Independent review is required. |
+| **PDF、源码与复现** | [PDF](../../projects/phys-pair-order-01/paper.pdf) · [TeX](../../projects/phys-pair-order-01/manuscript/main.tex) · [Code / data](../../projects/phys-pair-order-01) · [Replay](../../projects/phys-pair-order-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-peierls-pi-01 · Dissociation of a Peierls bipolaron at finite momentum</strong> — 部分结果 · 点击展开研究表格</summary>
+
+| | |
+|---|---|
+| **物理背景 / 原始课题** | The 2018 optical Peierls chain permits virtual states carrying both a phonon and a doubly occupied site. The two excitation costs compete when U grows with Ω. |
+| **原题状态** | 未解决 |
+| **结论及原题解决的精确范围** | For fixed J = g²/Ω, 0 < t/J < 4 and positive κ* as defined on page 1, the candidate threshold is Uc = κ*Ω + O(J). For t/J = √2 and V = 0 the proposed next term gives Uc = Ω + 127J/9 + O(J²/Ω). |
+| **拟议贡献与创新点** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
+| **卡点、缺憾及适用限制** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
+| **PDF、源码与复现** | [PDF](../../projects/phys-peierls-pi-01/paper.pdf) · [TeX](../../projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](../../projects/phys-peierls-pi-01) · [Replay](../../projects/phys-peierls-pi-01/README.md) |
 
 </details>
 

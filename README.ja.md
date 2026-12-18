@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-検証可能な AI 支援物理研究アーカイブです。**96 件の PDF を保持し、93 件の代表研究項目を索引化しました。** 後の一般的・強い結果に含まれる初期の 3 件は関連する旧版として保持し、重複して数えません。「10」は最初のコレクション名です。
+検証可能な AI 支援物理研究アーカイブです。**98 件の PDF を保持し、95 件の代表研究項目を索引化しました。** 後の一般的・強い結果に含まれる初期の 3 件は関連する旧版として保持し、重複して数えません。「10」は最初のコレクション名です。
 
 すべて人間による科学的内容、先取権、著者情報の確認が必要な研究草稿です。証明と反証は凍結された命題の明示範囲に限られます。部分結果・計算結果は元の問題の完全解決を意味しません。別の AI コンテキストでの審査は内部確認であり、外部査読や雑誌の採択ではありません。boundariness の旧草稿には過去の整合性ゲートの欠落が残ります。
 
@@ -18,7 +18,7 @@
 |---|---:|
 | [証明](categories/proofs/README.ja.md) | **32** |
 | [反証](categories/disproofs/README.ja.md) | **19** |
-| [部分結果](categories/partial-results/README.ja.md) | **40** |
+| [部分結果](categories/partial-results/README.ja.md) | **42** |
 | [計算結果](categories/computational-papers/README.ja.md) | **2** |
 
 監督付きの工程は一次文献を確認し、方程式を独立に再構成し、公開済み基準を再現して、有界の研究を新しい内部審査に回します。短い証拠索引と共通ツールは反復を減らします。キャッシュ入力は入力の一部であり、未測定のトークン節約率や成功率は示しません。
@@ -1337,6 +1337,34 @@
 | **提案された貢献** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
 | **制約 / 残る課題** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
 | **PDF・ソース・再現方法** | [PDF](projects/phys-half-bps-01/paper.pdf) · [TeX](projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](projects/phys-half-bps-01) · [Replay](projects/phys-half-bps-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-pair-order-01 · Identical mobile pairs, opposite thermal order</strong> — 部分結果 · 研究表を展開</summary>
+
+| | |
+|---|---|
+| **物理的背景 / 元の課題** | An instantaneous cubic bond model permits direct exchange to vary while the on-site pair branch, binding energy, mass and internal wavefunction remain fixed. |
+| **元の問題の状態** | 未解決 |
+| **結果と元の問題を解決した正確な範囲** | At half filling in the grand canonical trace with zero bare hopping, the candidate proof gives pair ODLRO for 0 < a < 1 and a bounded two-particle density matrix in operator norm for 1 < a < 13/3 at sufficiently low positive temperature. At a = 1 it predicts a cusp in the pressure as exchange varies. |
+| **提案された貢献** | A bond free-energy bound controls thermal domains of either site parity. A weighted infrared bound then detects order in the favored channel. |
+| **制約 / 残る課題** | Other two-electron levels vary. This result does not determine the dilute transition temperature, magnetic response, or survival at finite phonon frequency or nonzero bare hopping. Independent review is required. |
+| **PDF・ソース・再現方法** | [PDF](projects/phys-pair-order-01/paper.pdf) · [TeX](projects/phys-pair-order-01/manuscript/main.tex) · [Code / data](projects/phys-pair-order-01) · [Replay](projects/phys-pair-order-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-peierls-pi-01 · Dissociation of a Peierls bipolaron at finite momentum</strong> — 部分結果 · 研究表を展開</summary>
+
+| | |
+|---|---|
+| **物理的背景 / 元の課題** | The 2018 optical Peierls chain permits virtual states carrying both a phonon and a doubly occupied site. The two excitation costs compete when U grows with Ω. |
+| **元の問題の状態** | 未解決 |
+| **結果と元の問題を解決した正確な範囲** | For fixed J = g²/Ω, 0 < t/J < 4 and positive κ* as defined on page 1, the candidate threshold is Uc = κ*Ω + O(J). For t/J = √2 and V = 0 the proposed next term gives Uc = Ω + 127J/9 + O(J²/Ω). |
+| **提案された貢献** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
+| **制約 / 残る課題** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
+| **PDF・ソース・再現方法** | [PDF](projects/phys-peierls-pi-01/paper.pdf) · [TeX](projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](projects/phys-peierls-pi-01) · [Replay](projects/phys-peierls-pi-01/README.md) |
 
 </details>
 
