@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Ein überprüfbares Archiv KI-gestützter Physikforschung. **98 PDFs bleiben erhalten; 95 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
+Ein überprüfbares Archiv KI-gestützter Physikforschung. **99 PDFs bleiben erhalten; 96 kanonische Forschungseinträge werden indexiert.** Drei ältere Ergebnisse, die durch allgemeinere oder stärkere Aussagen abgedeckt sind, bleiben als verknüpfte historische Fassungen erhalten und werden nicht doppelt gezählt. „10“ bezeichnet die ursprüngliche Sammlung.
 
 Alle Texte sind Forschungsentwürfe und benötigen menschliche Prüfung von Wissenschaft, Priorität und Autorenschaft. Beweis und Widerlegung gelten nur im exakt angegebenen Umfang. Teil- und numerische Ergebnisse lösen die ursprüngliche Frage nicht vollständig. Getrennte KI-Prüfkontexte sind interne Kontrollen, kein externes Peer-Review und keine Zeitschriftenannahme. Die historische Einschränkung der Bindungsprüfung des Boundariness-Entwurfs bleibt bestehen.
 
@@ -18,7 +18,7 @@ Wissenschaftliche Aussagen und Titel bleiben in ihrer Quellsprache. Navigation, 
 |---|---:|
 | [Beweis](categories/proofs/README.de.md) | **32** |
 | [Widerlegung](categories/disproofs/README.de.md) | **19** |
-| [Teilergebnis](categories/partial-results/README.de.md) | **42** |
+| [Teilergebnis](categories/partial-results/README.de.md) | **43** |
 | [Numerisches Ergebnis](categories/computational-papers/README.de.md) | **2** |
 
 Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhängig, reproduziert publizierte Referenzen und lässt begrenzte Ergebnisse vor Manuskript und Freigabe frisch intern prüfen. Kurze Evidenzpakete und gemeinsame Werkzeuge vermeiden Wiederholungen. Cache-Eingaben sind Teil der Eingaben; unbelegte Token-Einsparungen oder Erfolgsquoten werden nicht behauptet.
@@ -1365,6 +1365,20 @@ Der überwachte Ablauf prüft Primärquellen, rekonstruiert Gleichungen unabhän
 | **Vorgeschlagener Beitrag** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
 | **Grenzen / offene Schwierigkeiten** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
 | **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-peierls-pi-01/paper.pdf) · [TeX](projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](projects/phys-peierls-pi-01) · [Replay](projects/phys-peierls-pi-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-dynamic-bond-01 · Pair order from dynamical bond phonons</strong> — Teilergebnis · Forschungstabelle aufklappen</summary>
+
+| | |
+|---|---|
+| **Hintergrund / ursprüngliche Frage** | In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities. |
+| **Ursprüngliche Frage** | ungelöst |
+| **Ergebnis und genauer Geltungsbereich** | For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of \[2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations. |
+| **Vorgeschlagener Beitrag** | A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions. |
+| **Grenzen / offene Schwierigkeiten** | This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open. |
+| **PDF, Quelltext und Reproduktion** | [PDF](projects/phys-dynamic-bond-01/paper.pdf) · [TeX](projects/phys-dynamic-bond-01/manuscript/main.tex) · [Code / data](projects/phys-dynamic-bond-01) · [Replay](projects/phys-dynamic-bond-01/README.md) |
 
 </details>
 

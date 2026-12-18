@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 98 PDF; проиндексированы 95 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
+Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 99 PDF; проиндексированы 96 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
 
 Это исследовательские черновики, требующие человеческой проверки науки, приоритета и авторства. Доказательства и опровержения относятся только к точной области зафиксированного утверждения. Частичные и вычислительные результаты не означают полного решения исходной задачи. Независимые контексты ИИ — внутренние проверки, а не внешнее рецензирование или принятие журналом. Исторический пробел проверки привязки рукописи о boundariness сохраняется.
 
@@ -18,7 +18,7 @@
 |---|---:|
 | [Доказательство](categories/proofs/README.ru.md) | **32** |
 | [Опровержение](categories/disproofs/README.ru.md) | **19** |
-| [Частичный результат](categories/partial-results/README.ru.md) | **42** |
+| [Частичный результат](categories/partial-results/README.ru.md) | **43** |
 | [Вычислительный результат](categories/computational-papers/README.ru.md) | **2** |
 
 Контролируемый процесс проверяет первоисточники, независимо восстанавливает уравнения, воспроизводит опубликованный эталон и передаёт ограниченный результат свежей внутренней проверке перед написанием и выпуском. Короткие пакеты доказательств и общие инструменты уменьшают повторы. Кэш — часть входа; неизмеренная экономия токенов или вероятность успеха не заявляется.
@@ -1365,6 +1365,20 @@
 | **Предлагаемый вклад** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
 | **Ограничения / нерешённые трудности** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
 | **PDF, исходники и воспроизведение** | [PDF](projects/phys-peierls-pi-01/paper.pdf) · [TeX](projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](projects/phys-peierls-pi-01) · [Replay](projects/phys-peierls-pi-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-dynamic-bond-01 · Pair order from dynamical bond phonons</strong> — Частичный результат · Развернуть исследовательскую таблицу</summary>
+
+| | |
+|---|---|
+| **Контекст / исходная задача** | In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities. |
+| **Исходная задача** | не решена |
+| **Результат и точная область утверждения** | For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of \[2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations. |
+| **Предлагаемый вклад** | A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions. |
+| **Ограничения / нерешённые трудности** | This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open. |
+| **PDF, исходники и воспроизведение** | [PDF](projects/phys-dynamic-bond-01/paper.pdf) · [TeX](projects/phys-dynamic-bond-01/manuscript/main.tex) · [Code / data](projects/phys-dynamic-bond-01) · [Replay](projects/phys-dynamic-bond-01/README.md) |
 
 </details>
 

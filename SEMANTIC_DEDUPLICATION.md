@@ -1,6 +1,6 @@
 # Semantic result comparison
 
-The current index preserves **98 manuscript PDFs and their source packages**. It presents **95 canonical research entries**: 32 proofs, 19 disproofs, 42 partial results and 2 computational results. The 2026-11-14 Claude Code entry `phys-cc00001-p01` (triangle-network local models) concerns conjectured network Bell inequalities and was compared against the existing entries; it does not overlap any of them. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
+The current index preserves **99 manuscript PDFs and their source packages**. It presents **96 canonical research entries**: 32 proofs, 19 disproofs, 43 partial results and 2 computational results. The 2026-11-14 Claude Code entry `phys-cc00001-p01` (triangle-network local models) concerns conjectured network Bell inequalities and was compared against the existing entries; it does not overlap any of them. Classification follows the recorded frozen scope, not the strength of a title. These are drafts requiring human author review; the original boundariness manuscript retains its historical binding-gate limitation.
 
 The 2026-12-18 entry `phys-bond-ssh-01` compares an arbitrary even number of electrons with separated pairs in a bond-phonon model. The existing entry on Su–Schrieffer–Heeger edge splitting concerns a one-body boundary spectrum. The observables and claims are distinct.
 
@@ -9,6 +9,8 @@ The 2026-12-18 entry `phys-half-bps-01` studies half-BPS coherent-state overlaps
 The 2026-12-18 entry `phys-pair-order-01` compares equilibrium pair order at half filling at fixed vacuum pair dispersion. The previous bond-SSH entry concerns finite particle clusters. The pressure derivative and the pair density matrix are new observables in this comparison.
 
 The 2026-12-18 entry `phys-peierls-pi-01` uses a one-dimensional chain with differences of site displacements. The two bond-oscillator studies use a different phonon geometry. This calculation concerns the global two-particle threshold.
+
+The 2026-12-19 entry `phys-dynamic-bond-01` compares finite phonon frequencies at fixed static coupling. It retains the oscillators and permits small bare hopping under π flux. The earlier instantaneous pair comparison varies an added exchange interaction, while the optical-chain calculation concerns vacuum dissociation.
 
 Deduplication compares the original question, physical model, premises, quantifiers, observable and actual result. PDF hashes are used only for artifact integrity. Neither full-PDF text similarity nor a shared internal project number is a semantic equivalence test. The two machines' IDs remain separate: `phys-smallmac…` is the upstream collection, `phys-…` the original and subsequent big_mac collection.
 

@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,xcolor,fancyhdr,booktabs,titlesec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142B43}
+\definecolor{sea}{HTML}{07685F}
+\definecolor{grey}{HTML}{476379}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Pair order from dynamical bond phonons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}CONDENSED MATTER\quad / \quad BOND PHONONS}
+\fancyhead[R]{\sffamily\small\color{grey}RESEARCH NOTE\quad 19 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{grey}Candidate proof\quad / \quad Independent review invited}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\enspace / \enspace 15}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.06}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{sea}\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\p}{\symbf p}
+\newcommand{\Qc}{\symbf Q}
+\newcommand{\br}{\symbf r}
+\newcommand{\bS}{\symbf S}
+\newcommand{\be}{\symbf\eta}
+\newcommand{\bT}{\symbf T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\lbl}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ep}{\epsilon}
+\newcommand{\om}{\Omega}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\odd}{\mathrm{odd}}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont Pair order from dynamical bond phonons\par}
+{\sffamily\large\color{grey}A frequency contrast in a three-dimensional electron lattice\par}
+\medskip
+\lead{Question.} At fixed temperature, density, hopping and static lattice response, can changing only the ion mass change whether electron pairs have long-range order? We propose a proof in a half-filled cubic bond model. The difficult direction is to obtain order from finite-frequency oscillators without any explicit pair hopping, spin exchange or Hubbard attraction.
+
+\section{1. Statement}
+Let $N=L^3$ with $L=2^m\ge4$ on periodic cubic tori. In the grand canonical trace at zero chemical potential use spin-$1/2$ fermions and one unrestricted oscillator per edge $e=ij$,
+\begin{equation}
+ H=\om\sum_e b_e^\dagger b_e-\sum_e(t+g X_e)B_e,\qquad
+ B_e=s_e\sum_\sigma(c^\dagger_{i\sigma}c_{j\sigma}+\mathrm{h.c.}),\quad X_e=b_e+b_e^\dagger .
+\end{equation}
+The signs $s_e=\pm1$ have product $-1$ around each plaquette and each straight winding loop. Measure energy in units $4J=4g^2/\om=1$, $t\ge0$. Write $\Delta_i=c_{i\downarrow}c_{i\uparrow}$ and
+\[
+ \mathcal P_L=N^{-2}\sum_{ij}\av{\Delta_i^\dagger\Delta_j}.
+\]
+\lead{Candidate theorem.} Fix any compact inverse-temperature interval $I\subset[2^{19},\infty)$. There exist $t_I>0$ and $0<\om_-<\om_+<\infty$ such that for all $\beta\in I$ and $0\le t\le t_I$,
+\[
+\begin{array}{rll}
+ 0<\om<\om_- & |\av{\Delta_i^\dagger\Delta_j}|\le C e^{-c\,\dist(i,j)}
+   &\text{uniformly in }L,\\[2pt]
+ \om>\om_+ & \displaystyle\liminf_{L\to\infty}\mathcal P_L\ge 0.003
+   &\text{at fixed finite }\om .
+\end{array}
+\]
+At sufficiently high temperature the first conclusion holds at all frequencies for these hoppings. At $t=0$ the signs can be removed by oscillator parity. At $t>0$ the $\pi$ flux is essential to our argument.
+
+\lead{Interpretation.} In physical coordinates $g=F/\sqrt{2M\om}$ and $\om^2=K/M$. Hence $J=F^2/(2K)$ stays fixed as the mass $M$ varies. The large $\beta$ threshold is only a sufficient condition. We prove no monotonicity, sharp transition frequency, superfluid stiffness, Meissner response or high critical temperature.
+
+{\small\color{grey}AI-assisted mathematical physics draft. Independent checking of the argument and priority is required.}
+\newpage
+\section{2. Symmetry, reference model and proof strategy}
+Let $\ep_x=(-1)^{x_1+x_2+x_3}$, $\eta_x^+=\ep_x\Delta_x^\dagger$, $\eta_x^z=(n_x-1)/2$ and $\bS_x=\tfrac12 c_x^\dagger\symbf\sigma c_x$. Each bond hopping commutes with global spin and pseudospin rotations, as follows by pairing the two opposite sublattice signs. The mean occupation is one at each site. Transforming only down-spin particles into $\ep_x$ times holes interchanges spin and pseudospin. It exchanges odd and even occupations and leaves (1) invariant. Define
+\[
+ O_x=\ep_x\eta_x^z,\quad w=N^{-1}\sum_x P_x^{\odd},\quad
+ A=\left(N^{-1}\sum_x O_x\right)^2,\quad
+ H_C=H+\frac{Cw}{\beta},\qquad 0\le C\le10.
+\]
+The last term is a probe of bounded total strength. Spin and pseudospin rotations remain exact for this probe. Thus $\mathcal P_L=2\av A_0$, with the subscript denoting the probe. In the zero-probe state $\av w_0=1/2$. The symmetry also implies staggered spin order when the pair bound holds. That is a statement about a symmetric trace. A pure phase need not have both orders.
+
+\lead{Instantaneous reference.} The exact two-site identity [2,3] gives
+\begin{equation}
+ H_*=-\tfrac14\sum_e B_e^2
+     =\sum_{\langle xy\rangle}(\bS_x\cdot\bS_y+\be_x\cdot\be_y)-3N/4 .
+\end{equation}
+On two sites of the same parity $B_e^2$ is four times the spin or staggered pseudospin singlet projector. On mixed sites it is one. Thus each fixed parity pattern for (2) carries one two-dimensional doublet per site. Its exchange graph retains just the edges of equal parity. The finite-frequency proof retains the oscillators in (1).
+
+\lead{Three issues in the fast regime.}
+First, Gaussian domination acts on a product of fields at \emph{two} times. Pages 3--5 obtain a bound for this object. Pages 6--7 pass it to a corrected density without losing weight near zero momentum. Second, one needs to know that large regions favor one doublet. Pages 8--10 compare constrained traces by pairing nearby imaginary times and bounding all temporal collisions. Third, the bias must be removed despite nonconservation of site parity. Pages 11--12 do this by a thermal differential inequality. Pages 13--14 treat the opposite frequency limit.
+
+\lead{Quantifiers.} For the fast estimates it suffices to work along every sequence
+\[
+ L\longrightarrow\infty,\qquad t\longrightarrow0,\qquad
+ \om\longrightarrow\infty,\qquad \beta\in I .
+\]
+All $o(1)$ terms in this argument have that meaning. A bound with strict slack along every such sequence implies a rectangular region of finite parameters by contradiction. No limiting exchange of a fixed-volume expansion and the thermodynamic limit is assumed.
+\newpage
+\section{3. Thermal contractions with unbounded oscillators}
+Use imaginary-time ordering $\T$, with a sign for interchanged odd fermion factors. The free coordinate kernel and a normalized measure on the time square are
+\[
+ D(u)=\frac{e^{-\om |u|}+e^{-\om(\beta-|u|)}}{1-e^{-\beta\om}},\qquad
+ \dd\nu(u,v)=\tfrac{\om}{2}D(u-v)\,\dd u\,\dd v,\qquad 0\le u,v\le\beta .
+\]
+Each marginal is Lebesgue measure, so the total mass is $\beta$. One has $\int |u-v|\dd\nu=O_I(\om^{-1})$, including the two corners of the square. Dividing out the free oscillator partition function gives the electronic time-ordered trace with hopping insertions $t B_e(u)\dd u$ and pair insertions
+\begin{equation}
+ \tfrac{g^2}{2}D(u-v) B_e(u)B_e(v)\dd u\,\dd v
+ =\tfrac14 B_e(u)B_e(v)\dd\nu .
+\end{equation}
+Here and below these are exponential series inside $\T$. The remaining electron generator can be the probe alone. Products with prescribed electron insertions use the same series.
+
+\lead{Justification.} At fixed volume the electronic matrices are bounded and the linear coupling is infinitesimally form bounded relative to the oscillator energy. The harmonic path integral follows by the product formula, or first truncating the coordinate potential and taking the form limit. Absolute values of ordered electron traces are bounded by a dimension factor times the exponential of a constant times the sum of integrated absolute Gaussian coordinates. This is integrable by Jensen and Gaussian moments. Wick expansion and resummation therefore apply before any volume estimate. The final series is absolutely bounded using $\|B_e\|\le2$ and the mass of $\nu$. For extra free oscillator legs use the number basis in the free trace and Wick's rule, where finitely many extra legs only add polynomial factors to the absolutely convergent series.
+
+\lead{Uniform estimates.} In a normalized interacting trace an externally inserted $X_e$ or $Y_e=b_e^\dagger-b_e$ contracts with another external oscillator or with an interaction. In the latter case it gives $g\int D_{ZX}(u-v)B_e(v)\dd v$, $Z=X,Y$, with $|D_{ZX}|\le D$. All remaining electron insertions, now ordered in the interacting ensemble, are bounded by the product of their norms by trace Hölder. Hence an unpaired oscillator costs at most $4g/\om$, and a fixed number of legs has uniformly bounded moments for large $\om$. At equal times use the specified product order. In particular,
+\[
+ \av{X_eY_f F}_C=\delta_{ef}\av F_C+O(\om^{-1}),\qquad
+ \av{Y_f X_e F}_C=-\delta_{ef}\av F_C+O(\om^{-1})
+\]
+for bounded local electronic $F$. These estimates require no cutoff. They also justify spectral commutator identities for polynomial observables by finite-volume moment convergence.
+\newpage
+\section{4. Reflection through a plane of bonds}
+Choose a gauge with $s_{x,x+\hat j}=(-1)^{\sum_{k<j}x_k}$ times a minus sign for the seam in direction $j$. Choices with the same loops differ by site signs. Translations and cubic transformations preserve the flux and winding data, hence the gauge-invariant correlations used below are homogeneous.
+
+Write $c_x=d_x$ for even sublattice and $c_x=i d_x$ for odd sublattice, and use four Majoranas $\gamma_x^a$ per site, $d+d^\dagger,i(d^\dagger-d)$ for each spin. For an edge oriented from $x$ to $y$,
+\[
+ B_e=\tfrac i2\ep_x s_e\sum_{a=1}^4\gamma_x^a\gamma_y^a .
+\]
+For a fixed mirror $\vartheta$ normal to axis $j$, put the left layers at $0,\ldots,L/2-1$ and place the normal seam at the lower face. Take the anti-linear multiplicative map
+$\theta\gamma_x^a=\sigma_x\gamma_{\vartheta x}^a$ from left to right, with $\sigma_x$ constant along each normal line and equal to $\ep_x s_{x,\vartheta x}$ at its lower face. The same formula holds at the upper face because $L/2$ is even and the seam changes sign. For internal edges $\sigma_x\sigma_y=s_{xy}s_{\vartheta x,\vartheta y}$ by the plaquette flux. This maps internal hopping and the probe to their mirror copies.
+
+\lead{Paired insertions.} Introduce the two-time symbols
+\[
+ M_x^{ab}(u,v)=i\ep_x\gamma_x^a(u)\gamma_x^b(v),\quad
+ A_x(u,v)=\tfrac18(M_x^{12}-M_x^{21}+M_x^{34}-M_x^{43}).
+\]
+They are always interpreted inside graded time ordering, without moving the times. Reflection sends $M_x$ to $M_{\vartheta x}$. Regrouping the two hopping factors in (3) moves one odd leg past another, giving the crossing weight
+\[
+ \tfrac1{16}\sum_{ab}M_x^{ab} M_y^{ab}\,\dd\nu .
+\]
+The unit direction $(12-21+34-43)/2$ in this 16-dimensional index space contributes exactly $A_x A_y\,\dd\nu$. In the coincident-time limit $A_x=O_x$.
+
+\lead{Crossing signs.} A single hopping on a crossing edge contributes $(t/2)i\gamma_x^a\,\theta\gamma_x^a$. On collecting left and right legs, $n$ singles give $i^n(-1)^{n(n-1)/2}=1$ for even $n$. Odd $n$ gives zero by half-trace parity. The bilocals are even as lists. This bookkeeping is done before the final graded ordering. Ordering within the two half-lists then reproduces the full ordering sign, including interlaced times. Even half-products have factorizing traces and the reflected trace is the complex conjugate [4]. More explicitly, a graded permutation to the two half-lists contributes the grouping sign above. Sorting the two lists separately differs from global sorting by a shuffle. Moving the disjoint odd factors back through one another in the actual operator product cancels that shuffle sign. The half-trace conjugation follows since the normalized Clifford trace extracts the scalar coefficient and the generator of the probe is reflection invariant.
+\newpage
+\section{5. An infrared bound for a two-time field}
+For real site values $v_x$ deform the exponent in the $A$ direction by adding on each edge
+\[
+ \int\dd\nu\,\left[(v_x-v_y)(A_x-A_y)-\tfrac12(v_x-v_y)^2\right].
+\]
+The entire crossing expression in that direction becomes
+\[
+ (A_x-v_x)(A_y-v_y)+v_x A_x-v_x^2/2+v_y A_y-v_y^2/2 .
+\]
+Thus every crossing term is a positive-weight product of reflected lists, plus separate single-side terms that depend only on the field on that side. Expanding crossing terms with common time labels and summing internal insertions gives an inner product of the two half-trace functions of the crossing histories. Absolute convergence follows as on page 3. Cauchy--Schwarz bounds the squared modulus of the deformed partition function by the two partition functions copied from its halves. The same argument at zero deformation with even parity projectors inserted at time zero gives ordinary spatial reflection positivity for the equal-time distribution of the site parities.
+
+The deformed modulus has a maximum modulo constants. The quadratic gradient cost dominates the at-most-linear growth of the logarithmic absolute series bound at fixed volume. A maximizer minimizing the number of unequal edges must be constant. Otherwise reflection across an unequal edge gives two maximizing copies with fewer unequal edges on average. Hence the undeformed value dominates.
+
+\lead{Normalization and differentiation.} Write $E_p=\sum_j(1-\cos p_j)$, with $p=2\pi n/L$. Define $R_{xy}$ as the real symmetric connected ordered correlation of $\int A_x\dd\nu$ and $\int A_y\dd\nu$, divided by $\beta$. For any kernel $K$, let
+\[
+ K_p=N^{-1}\sum_{xy} e^{ip\cdot(x-y)}K_{xy}.
+\]
+The gradient source is $\sum_x(-\Delta v)_x\int A_x\dd\nu$, with $-\Delta$ of symbol $2E_p$. The first derivative vanishes by particle-hole symmetry on both spins, which fixes the first Majorana and reverses the second for each spin. The second derivative of the log modulus in real sine and cosine directions gives
+\begin{equation}
+ R_p\le (2E_p)^{-1}\qquad(p\ne0).
+\end{equation}
+No positivity of $R_p$ is needed.
+
+\lead{Returning to one time.} Let $\chi^O_{xy}=\int_0^\beta\av{O_x(u)O_y}_C^{\rm conn}\dd u$. Uniformly in $x,y$, $R_{xy}-\chi^O_{xy}=O_I(\om^{-1})$. To see this, move each second leg to its first time. Between crossings a derivative inserts $[H_C,\gamma]$. Its normalized ordered moments are bounded uniformly by locality and page 3, since $g^2/\om=1/4$. Distinct Majoranas within a projected bilocal have zero anticommutator. Crossings with the other bilocal can give bounded jumps. Each of its two times has uniform marginal, so the integrated cost is bounded by a constant times $\int|u-v|\dd\nu$. Collapsing the second bilocal gives the same estimate. This real-space bound alone gives no uniform mode-by-mode error.
+\newpage
+\section{6. Removing the high-frequency part of the sum rule}
+The bare density costs a nonvanishing amount of double-commutator weight at high oscillator frequency. This matters because the infrared estimate has little slack. Introduce instead a Hermitian observable supported on a site and its incident edges,
+\[
+ F_x=O_x+\frac g\om\sum_e Y_e [B_e,O_x],\qquad
+ H_s=-t\sum_e B_e+Cw/\beta .
+\]
+Both observables are centered by the pseudospin rotation that reverses $O_x$. Page 3 gives $\av{(F_x-O_x)^2}_C=O(\om^{-1})$. Equal-time covariances differ uniformly by $O(\om^{-1/2})$. The same holds with a constant depending on $I$ for static susceptibilities, by Cauchy--Schwarz in the Duhamel product and its diagonal bound by the variance times $\beta$.
+
+\lead{Commutator cancellation.} Since $[\sum b_e^\dagger b_e,Y_f]=X_f$, writing $D_{fx}=[B_f,O_x]$ gives exactly
+\[
+ [H_C,F_x]=[H_s,O_x]+[H_s,F_x-O_x]
+ -\tfrac14\sum_{ef}[X_e B_e,Y_f D_{fx}].
+\]
+Only a bounded neighborhood contributes, because terms on disjoint supports commute. In the expectation of the outer commutator with $F_y$ one may replace $F_y$ by $O_y$ at cost $O_I(\om^{-1/2})$ by page 3. The second term on the right also costs $O_I(\om^{-1/2})$. In the last term the two oscillator contractions leave
+\[
+ B_fD_{fx}+D_{fx} B_f=[B_f^2,O_x].
+\]
+Consequently, in the \emph{actual} Gibbs ensemble,
+\begin{equation}
+ C^F_{yx}:=\av{[F_y,[H_C,F_x]]}_C
+ =\av{[O_y,[H_s+H_*,O_x]]}_C+O_I(\om^{-1/2}).
+\end{equation}
+The error vanishes identically beyond a fixed range, so its Fourier transform is uniformly small even on growing tori.
+
+\lead{Normalization.} Put $b=-\av{\eta_0^z\eta_{\hat1}^z}_C$, $\Qc=(\pi,\pi,\pi)$. The pseudospin bond contributes minus its transverse expectation times the squared difference of the staggered Fourier coefficients. That expectation is $-2b$ by rotation symmetry. The spin and probe terms commute, and bare hopping contributes $O(t)$. Thus
+\[
+ C^F_p=4b E_{p+\Qc}+o(1).
+\]
+In a two-site check at $\beta=6,t=0.025,\om=512$, the bare difference of the two densities gives a sum rule of $1.9391$. The corrected value is $0.9678$ and the reference commutator in the same state gives $0.9641$. This tests the sign and normalization only.
+\newpage
+\section{7. Transferring the bound without losing a Bragg peak}
+For a centered Hermitian variable $X$ write $G=\av{X^2}$, $\chi=\int_0^\beta\av{X(u)X}\dd u$, $C_X=\av{[X,[H_C,X]]}$. Spectral decomposition gives
+\begin{equation}
+ 0\le G-\chi/\beta\le\min\left\{\tfrac12\sqrt{\chi C_X},\,\beta C_X/12\right\}.
+\end{equation}
+For a transition of frequency $\omega$ the variance and commutator weights relative to susceptibility are $(\omega/2)\coth(\beta\omega/2)$ and $\omega^2$. Use $\coth u\le 1/u+\min(1,u/3)$ and Cauchy--Schwarz. Add real and imaginary modes to apply (6) to Fourier covariances.
+
+\lead{Puncture first.} With $G^F,\chi^F,C^F$ the three Fourier kernels, define positive measures
+\[
+ \mu_K=N^{-1}\sum_{p\ne0} K_p\delta_p,\qquad K=G^F,\chi^F,C^F.
+\]
+Their masses are bounded by the site estimates. Pass to a subsequence with weak limits, $\beta\to\beta_0\in I$ and $b\to b_0$. For any fixed nonnegative trigonometric polynomial $f$,
+\[
+ \left|N^{-1}\sum_{p\ne0} f(p)(\chi^F_p-R_p)\right|
+ \le \big(\|\widehat f\|_1+|f(0)|\big)\sup_{xy}|\chi^F_{xy}-R_{xy}|=o(1).
+\]
+For example $N^{-1}K_0=N^{-2}\sum_{xy}K_{xy}$. The removed mode is controlled by a spatial average, just as each fixed Fourier coefficient is. Equation (4) and convergence of the punctured Riemann sums imply
+\[
+ \dd\mu_\chi^{\rm lim}\le(2E_p)^{-1}\dd p,\qquad
+ \dd\mu_C^{\rm lim}=4b_0 E_{p+\Qc}\dd p
+\]
+with normalized Haar measure. Nonnegative trigonometric polynomials approximate nonnegative continuous tests by convolution. The singularity is integrable in three dimensions, with the contribution of shells of radius below $\delta$ bounded by $O(\delta)$ uniformly in $L$.
+
+\lead{Equal-time weight.} Sum (6) on a test with nonnegative weight and apply Cauchy--Schwarz. The resulting measure inequality implies absolute continuity for the punctured variance limit and the pointwise estimate
+\[
+ \frac{\dd\mu_G^{\rm lim}}{\dd p}
+ \le\frac{1}{2\beta_0 E_p}
+     +\sqrt{\frac{b_0}{2}}\sqrt{\frac{E_{p+\Qc}}{E_p}} .
+\]
+Indeed the inequality extends to sets by regularity, then differentiate on balls. This excludes a hidden atom from nonzero momenta approaching zero. It does not remove the exact zero mode, whose weight is $\av A_C+o(1)$.
+\newpage
+\section{8. Comparing parity patterns in a quantum trace}
+For this part take $C=0$. Let $Z_{\rm ref}$ be the partition function in one uniform sector of (2), including its constant. Let $Z(F)$ denote the full trace with a projector imposing a parity event $F$ at time zero, divided by the free oscillator partition function. Write $Z$ for no constraint.
+
+\lead{Cost of a missing edge.} On a finite bipartite spin-$1/2$ graph of maximum degree six, with antiferromagnetic weights in $[0,1]$, raising one edge coupling from zero to one increases $\beta^{-1}\log Z_{\rm spin}$ by at least $1/512$ for $\beta\ge1$. For $D=-\bT_i\cdot\bT_j$ let $m(s)=\av D_s$ at edge weight $s$. Rotating the spins by $\pi$ around $z$ on one sublattice makes the Gibbs matrix entrywise nonnegative in the $z$ basis. The transverse edge exchange changes sign and has nonnegative entries before this sign. Rotation symmetry in the original state gives $m(s)\ge0$.
+
+Differentiation gives $m'(s)=\chi_{D-m}\ge0$. While $m\le1/4$, the variance equals $3/16+m/2-m^2\ge3/16$. At most eleven bonds enter the double commutator, so $C_D\le4\cdot11(3/4)^3<20$. Equation (6) now implies $\chi_{D-m}>1/256$ there. Consequently $m(s)\ge s/256$ on $[0,1]$. Integrating proves the cost. In any pattern with $M$ unlike neighboring parities the sector trace of (2) is at most $Z_{\rm ref}\exp(-\beta M/512)$.
+
+\lead{Lower bound on the full trace.} Along the sequences on page 2,
+\[
+ \liminf N^{-1}\log(Z/Z_{\rm ref})\ge0 .
+\]
+Tile by cubes of fixed dyadic side $l$. Use the product of open-box Gibbs states and free oscillators on the omitted bonds in the Gibbs variational principle. The omitted hopping expectations vanish by number conservation in each box. At fixed $l$ the divided box trace tends to the electronic trace of (2) on that box. This follows termwise from (3) by concentration at coincident times and $t\to0$, dominated by the exponential series with total norm budget $O_I(l^3)$. The trace includes at least one uniform sector. Restoring the removed edges in the uniform reference changes $\log Z_{\rm ref}$ by $O_I(N/l)$ by the bond norm bound. Now send $l$ to infinity.
+
+\lead{Required upper bound.} If every pattern in $F$ has at least $M$ unlike edges, we claim
+\begin{equation}
+ Z(F)\le 2^N Z_{\rm ref}\exp\{-\beta M/512+o(N)\}.
+\end{equation}
+A local comparison of probabilities would not suffice for this exponentially rare event. The next page gives the uniform trace estimate.
+\newpage
+\section{9. Bounding collisions in imaginary time}
+Expand about $H_*$. In addition to single hops $t B_e(u)\dd u$ use difference insertions
+\[
+ \tfrac14\big[B_e(u)B_e(v)-B_e(u)^2\big]\dd\nu(u,v).
+\]
+This is an exact identity of ordered series by expanding the reference propagators and canceling the instantaneous counterterms. There is a factorial for each type of insertion. Within an ordered term insert the measured parity pattern at time zero. Every $B_e$ toggles only its endpoints. The same holds for $[H_*,B_e]$. With $n$ insertions, each intermediate sector still has at least $M-12n$ unlike edges. Trace Hölder on the sector propagators, with exponents $\beta$ divided by each time gap, bounds a term by
+\[
+ Z_{\rm ref}e^{-\beta M/512+12\beta n/512}
+ \ \times\ \text{the product of insertion norms}.
+\]
+Indeed each gap uses its own sector projector, and a product inconsistent with those sectors vanishes. There are at most $2^N$ initial patterns. The norm of $[H_*,B_e]$ is bounded by a volume-independent constant by locality.
+
+\lead{Short differences.} Take $\ell=\om^{-1/2}$. Exceptions are single hops and pairs with $|u-v|>\ell$. Their total positive intensity before fixed norm factors is $O_I(N(t+\om^{-1}/\ell))$ by page 3. For other pairs call $u$ the anchor. Connect two anchors when their times differ by at most $2\ell$ and the minimum graph distance of their edges is at most one. For an isolated anchor whose interval meets no nearby exception endpoint, the difference gives a factor $O(\ell)$. Indeed integrate the derivative in the moving second time from $u$ to $v$. It inserts $[H_*,B_e]$ and meets no ordering jumps, since all intervening insertions have disjoint support. Apply this simultaneously to isolated anchors. Their enlarged derivative supports cannot meet another moving endpoint during an overlap. For the exception test it suffices to exclude any endpoint within $2\ell$ and edge distance at most one. Bound every remaining difference by the sum of its two terms.
+
+\lead{Counting.} Absorb all fixed per-insertion costs into $K_I$. Given $r$ exceptions, the integrated singleton budget is at most $K_I(N+r)\ell$. Connected groups of $m\ge2$ have total budget bounded by
+\[
+ 3N\beta\,K_I^m\,m^{m-2}(K_I\ell)^{m-1}/m! .
+\]
+Choose a labeled spanning tree, integrate child anchors in their allowed time windows at a bounded number of edges, and use the marginal of $\nu$. Dropping exclusions between groups gives the exponential of the sum of budgets by labeled partitions. The sum for $m\ge2$ is $O_I(N\ell)$. Summing the exceptions with their factorial and the extra $e^{K_I r\ell}$ costs $\exp[O_I(N(t+\om^{-1}/\ell))]$. This proves (7).
+\newpage
+\section{10. Long domains at a single measurement time}
+Fix one of the six perfect matchings given by an axis and the parity of the initial coordinate in that axis. The event that every edge of this matching has unlike labels requires $M=N/2$. From (7) and the lower bound on page 8 its probability is at most
+\[
+ \exp[N(\log2-\beta/1024+o(1))]\le\exp(-\beta N/2048)
+\]
+eventually along any of our sequences. The spatial chessboard estimate [5] applies to the rectangular $2\times1\times1$ tiles by page 5. Their side counts are powers of two and the event is unchanged by reversing a tile. Thus prescribing disagreement on $k$ matching edges costs at most the full probability to power $2k/N$. This follows by successive Cauchy--Schwarz reflections in the block boundaries, disseminating each tile with the same final exponent. For an arbitrary set $S$ of edges choose its largest matching class. Writing $D$ for the observed disagreement set gives
+\begin{equation}
+ \mathbb P(S\subseteq D)\le e^{-\beta |S|/6144}.
+\end{equation}
+
+\lead{Geometry.} Join lattice edges sharing an elementary square, a graph of degree at most twelve. There are at most $144^m$ connected sets of $m$ edges rooted at one edge, by a tree walk. Each component of $D$ intersects every plaquette boundary evenly. A component with a nonzero winding parity contains at least $L^2$ edges, since all parallel winding lines in that direction must intersect it. A component with zero winding parities is a cut. To see this, integrate its indicator modulo two along paths. Commuting perpendicular steps using plaquettes and canceling backtracks reduces closed paths to fundamental windings, so the label is well defined.
+
+By (8) all components of size $\ge L/8$ together have probability at most $3N\sum_{m\ge L/8}q^m=o(1)$, with $q=144e^{-\beta/6144}$. Otherwise, if $x,y$ differ then one small cut must separate them. It lies in a coordinate box of radius $m+1$ about a root endpoint. The complement is connected, so the box contains at least one of $x,y$. Summing over roots gives
+\[
+ \sup_{x,y}\mathbb P(\sigma_x\ne\sigma_y)
+ \le o(1)+12\sum_{m\ge1}(2m+5)^3 q^m
+ <o(1)+10^{-20}.
+\]
+Here $\sigma_x$ denotes measured parity. At $\beta=2^{19}$ the series is below $6\cdot10^{-32}$ by bounding the ratio by $(9/7)^3 q$.
+
+\lead{Consequence.} Averaging over $x,y$ gives $2\av{w(1-w)}_0\le 10^{-20}+o(1)$. This is a statement about one measurement slice. It does not assume parity conservation during thermal propagation.
+\newpage
+\section{11. A probe that can be removed}
+The probe does not commute with hopping. To control its response let $D_C(X,Y)$ be the Duhamel covariance divided by $\beta$, with real symmetrization. By (6), the symmetrized ordinary covariance minus $D_C$ is positive semidefinite, and on $w$ its diagonal is bounded by $\beta C_w/12$. Uniformly for $0\le C\le10$,
+\[
+ C_w=\av{[w,[H_C,w]]}_C=O_I(N^{-1}).
+\]
+Indeed each commutator on an edge brings $1/N$, only its two endpoints contribute, and an inserted $g X_e$ has uniformly bounded ordered expectations with bounded electron operators by page 3. Consequently for any bounded $B$ commuting with $w$, Cauchy--Schwarz for the difference gives
+\begin{equation}
+ \frac{\dd}{\dd C}\av B_C=-D_C(B,w)
+ =-\av{Bw}_C+\av B_C\av w_C+O_I(\|B\|N^{-1/2}).
+\end{equation}
+This estimate uses a macroscopic average of local operators. A bounded total perturbation alone would not yield the covariance replacement.
+
+\lead{Selecting the even doublet.} Write $f(C)=\av w_C$ and $d(C)=\av{w(1-w)}_C$. Both are bounded between zero and one. From (9),
+\[
+ d'\le d+o(1),\qquad f'=-f(1-f)+d+o(1).
+\]
+Since $f(0)=1/2$, comparison with $l(C)=1/(1+e^C)$ and the Lipschitz constant one of $-f(1-f)$ on $[0,1]$ give
+\[
+ d(C)\le e^{10}10^{-20}+o(1),\qquad
+ |f(C)-l(C)|\le10e^{20}10^{-20}+o(1).
+\]
+Thus $f(10)<10^{-3}$ eventually, and $\int_0^{10}f(C)\dd C<0.7$. Here the bounded interval for $\beta$ makes the finite-size errors uniform.
+
+\lead{Recovering a zero-probe bound.} The square $A$ on page 2 is positive, bounded by $1/4$ and commutes with $w$. Hence $\av{Aw}_C\ge0$. A final application of (9) gives
+\[
+ \av A_{10}\le e^{0.7}\av A_0+o(1).
+\]
+The actual order parameter in the assertion has no added interaction. It remains to bound the left side using the infrared estimate and the energetic advantage of favorable bonds.
+\newpage
+\section{12. Energy and the macroscopic pair bound}
+Put $C=10$ and write $\rho$ for its full Gibbs state. Let $N_b$ count phonons. Completing the square with coefficient $\om-\sqrt{\om}$ for large $\om$ gives
+\[
+ H_C\ge H_*+\sqrt{\om}\,N_b-O(N(t+\om^{-1/2})).
+\]
+Each individual displaced square is positive even though different bond hoppings need not commute. Entropy subadditivity and the free phonon variational principle give
+\[
+ S(\rho)\le N\log4+\beta\sqrt{\om}\av{N_b}_C
+       -3N\log(1-e^{-\beta\sqrt{\om}}).
+\]
+The full free energy is at most $-3N/2+o(N)$ by page 8, the bounded probe and a uniform-sector Néel trial state for (2). Combining the two bounds gives
+$\av{H_*}_C/N\le-3/2+\beta^{-1}\log4+o(1)$. The spin exchange is bounded below by $-9N f(10)/4$ since it needs two odd sites. Therefore
+\[
+ 9b\ge 3/4-\beta^{-1}\log4-9 f(10)/4-o(1),\qquad b_0\ge0.08.
+\]
+
+\lead{Weighted sum.} Write $c_p=\tfrac13\sum_j\cos p_j$. The bond sum rule is $b=N^{-1}\sum_p c_p G^O_p$. Replacing $O$ by $F$ here and at the single zero mode costs $o(1)$ by the real-space estimates. Drop negative weights on the punctured sum and apply page 7. Along any convergent subsequence,
+\[
+ \liminf\av A_{10}\ge b_0-\sqrt{b_0/2}\,K_3-\frac{W_3}{2\beta_0},
+\quad K_3=\int(c_p)_+\sqrt{\frac{1+c_p}{1-c_p}}\,\dd p,\quad
+ W_3=\int E_p^{-1}\dd p .
+\]
+The integrals use normalized measure. On the centered cube $E_p\ge2|p|^2/\pi^2$, hence $W_3\le\sqrt3\pi/4<2$ by the containing ball. Page 15 certifies $K_3<0.38$. The bound increases in $b_0\ge0.08$ and exceeds $0.00399$. By page 11,
+\[
+ \liminf\mathcal P_L\ge 2e^{-0.7}\cdot0.00399>0.003.
+\]
+This sequential estimate proves the claimed fast-frequency regime. Otherwise one could choose successively $L\ge n$, $t\le1/n$, $\om\ge n$, $\beta\in I$ with pair structure factor below $0.003$, contradicting the strict inequality.
+
+\lead{Meaning of the normalization.} The uniform vector in the on-site pair subspace gives a Rayleigh quotient $N\mathcal P_L$ in the two-particle density matrix. The lower bound is therefore macroscopic in the sense of Yang. The same lower bound also forces a nonzero atom in any weak limit of the equal-time pair structure measures, by positivity and the closed-set inequality at zero momentum. It does not supply an electrodynamic response coefficient.
+\newpage
+\section{13. Slow oscillators at the same static coupling}
+We adapt the static-mode separation and determinant expansion in Rens [8] from square tori to the cubic lattice. This part of the argument has a direct antecedent. It works with arbitrary real hopping signs. We give the estimates to specify the change in dimension.
+
+Write $U_0=2g^2/\om=1/2$. The covariance of the hopping fluctuation on each bond has Matsubara coefficients
+\[
+ g^2 D(u)=\frac{U_0}{\beta}\sum_{n\in\mathbb Z}
+ \frac{\om^2 e^{2\pi i n u/\beta}}{(2\pi n/\beta)^2+\om^2}.
+\]
+Condition first on a static Gaussian hopping of variance $U_0/\beta$. The residual covariance has absolute value at most $U_0\beta\om^2/12$. To treat unbounded static hoppings, draw independent reference values $x_e$ from the static law conditioned on $|x_e|\le R$. Independently replace each with a tail draw with the original tail probability. Conditional on the reference, the replacement contributes the factor $1+W_e$ in the ordered series, with
+\[
+ W_e=\int_{|y|>R}\dd\gamma(y)
+ \left[\exp\left((y-x_e)\int_0^\beta B_e(u)\dd u\right)-1\right].
+\]
+Here $\gamma$ denotes the original centered Gaussian. The static free generator uses hopping $t+x_e$ inside our signed convention.
+
+\lead{Coefficient norm.} Expand into individual creation and annihilation fields. Sum absolute coefficients, integrate their times and assign weight $e^{4m}$ to $2m$ legs. Products before ordering concatenate field lists. Even lists commute under graded ordering, and the norm of the coefficient series is submultiplicative. Four monomials per bond and $|y-x_e|\le2|y|$ bound the tail norm by
+\[
+ A_R=\int_{|y|>R} e^{8e^4\beta |y|}\dd\gamma(y).
+\]
+For $A_R<1/2$ use the convergent formal logarithm of $1+W_e$, at cost at most $2A_R$. A residual Wick pair has at most sixteen monomials and costs at most $(2/3)e^8 U_0\beta^3\om^2$. These bounds use coefficientwise envelopes independent of the reference values. With three positively oriented edges per site, total weighted cost per anchor is at most
+\[
+ W=3\left(2A_R+\tfrac23 e^8 U_0\beta^3\om^2\right).
+\]
+All insertion sites lie at most one step from their anchor. Taking the supremum over $\beta\in I$ leaves a Gaussian tail in $R$. Page 14 shows that only a polynomial in $R$ multiplies this budget.
+\newpage
+\section{14. The connected series and a high-temperature check}
+Let $h$ be the reference one-particle generator, $a=(1+24\beta(t+R))^{-1}$ and $D_x$ the diagonal weight $e^{a\,\dist(x,\cdot)}$. The degree-six Schur bound gives $\beta\|D_x h D_x^{-1}-h\|\le 1/2$, also with inverse weights. For the free time covariance $G(u)$ one obtains $\|D_x G(u)D_x^{-1}\|\le5/4$. Indeed $\|G(u)\|\le1$ and the conjugated minus original resolvent at odd frequency $\omega$ has norm at most $2\|D_x hD_x^{-1}-h\|/\omega^2$. The equal-time jump cancels and $\beta^{-1}\sum_\omega\omega^{-2}=\beta/4$. By Cauchy--Schwarz in a weighted row or column, the sum over child anchors at fixed leg offsets and times, with edge weight $e^{a\,\dist/2}$ between anchors, is bounded by
+\[
+ Q=\tfrac54 e^a(1+2/a)^{3/2}.
+\]
+Both offsets together cost at most $e^a$. The remaining torus sum of $e^{-a\,\dist}$ is at most $(1+2/a)^3$.
+
+\lead{Tree bound.} The Brydges--Kennedy forest formula [9] applied to inter-vertex Wick contractions gives trees for the logarithm. Each derivative chooses an unused leg at each end. The residual determinant has modulus at most one. In fact its interpolation entries, minima of edge parameters along paths and zero across components, are a Gram matrix by integration of threshold partitions. Tensoring the one-body space with the Gram vectors realizes the minor as a thermal ordered correlation of norm-one fields, bounded by trace Hölder. This works with fixed coincident-time ordering. The formula itself follows on contraction monomials by sorting independent edge parameters into maximum spanning forests. Each remaining edge is integrated up to the minimum on its tree path.
+
+If $w_m$ is the unweighted per-anchor envelope at $2m$ legs, subtree attachments per parent leg iterate from zero under
+\[
+ B\longmapsto Q\sum_m (2m)w_m e^{2mB}.
+\]
+The parent attachment chooses a child leg. Distributing labeled descendants gives the exponential with its factorial. The interval $[0,1]$ is invariant with slack if $QW<1/4$. Fixing a root also bounds the log per site. Small extra on-site pair sources are allowed by the slack. Rooting at one source and summing the opposite source over its anchor gives a finite absolute weighted sum by the tree path inequality. The mixed log derivative is the desired correlation by charge conservation. Time reversal of the ordered adjoint preserves the integrated coefficients. For fixed reference the relative partition function is real and positive by continuation from zero insertion strength in the convergent log series. Averaging with these positive weights preserves the bound.
+
+Choose $R$ large first and then $\om$ small. At high temperature use zero free hopping, $Q=e$ for fixed offsets with on-site covariance and $W\le3\beta(4e^4 t+16e^8 J)$ by (3). Thus $\beta\le10^{-8}$ suffices for $t\le1$ at any $\om>0$. This last estimate is deliberately loose.
+\newpage
+\section{15. Audit trail and prior work}
+\lead{Integral check.} Use the octant $[0,\pi]^3$ with normalized measure. Divide each axis into $n=64$ intervals. The origin box contributes at most $5/n^2$ by integrating the majorant $\pi\sqrt3/|p|$ over the enclosing octant of radius $\sqrt3\pi/n$. In any other box bound each cosine from above at the left endpoint index $i$ by rounding up to a multiple of $10^{-6}$ the rational
+\[
+ \sum_{j=0}^4\frac{(-1)^j}{(2j)!}\left(\frac{157i}{50n}\right)^{2j}.
+\]
+Monotonicity and the alternating tail give the bound. The integrand increases with the mean cosine. Integer square root with upward rounding gives $K_3\le790387333/2097152000$. The supplied script checks this, the gauge signs, equal-time operator algebra, short crossing signs, a one-bond oscillator sum rule and the scalar margins. A second script tests 1,960 reflected words and the parity-resolved trace of a three-site chain. No finite simulation checks infinite-volume order.
+
+\lead{What needs independent scrutiny.} The proposed advance is the finite-frequency lower bound in (1). The two-time deformation and the sector trace comparison with overlapping insertions are the most consequential steps. The slow side closely follows [8]. The previous instantaneous calculation is available in the \href{https://github.com/ArtificialZeng/PROMETHEUS/tree/main/projects/phys-pair-order-01}{companion project}. No priority claim is made. The conclusion concerns grand canonical half filling on the stated tori. The hopping and frequency windows are existential, and may be very restrictive.
+
+\small
+\lbl{References and comparisons}\par
+[1] J. Sous et al., \href{https://arxiv.org/abs/1805.06109}{Light bipolarons stabilized by Peierls electron-phonon coupling} (2018). C. Zhang et al., \href{https://arxiv.org/abs/2203.07380}{Bipolaronic high-temperature superconductivity} (2023). The present density and flux differ from the dilute proposal.
+
+[2] A. Götz et al., \href{https://arxiv.org/abs/2102.08899}{Valence-bond solid to antiferromagnet transition in the two-dimensional Su--Schrieffer--Heeger model}, especially Eqs. (11)--(12).
+
+[3] A. Götz, M. Hohenadler and F. F. Assaad, \href{https://arxiv.org/abs/2307.07613}{Phases and exotic phase transitions of a two-dimensional Su--Schrieffer--Heeger model}.
+
+[4] A. Jaffe and F. L. Pedrocchi, \href{https://arxiv.org/abs/1305.1792}{Reflection positivity for Majoranas}. A. Jaffe and B. Janssens, \href{https://arxiv.org/abs/1506.04197}{Characterization of reflection positivity}.
+
+[5] M. Biskup, \href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity and phase transitions in lattice spin models}. J. E. Björnberg and D. Ueltschi, \href{https://arxiv.org/abs/2204.12896}{Reflection positivity and infrared bounds for quantum spin systems}.
+
+[6] Y. Goto and T. Koma, \href{https://arxiv.org/abs/2508.12421}{Antiferromagnetic long-range order in a lattice fermion model}. T. Koma, \href{https://arxiv.org/abs/2201.13135}{Nambu--Goldstone modes for superconducting lattice fermions}.
+
+[7] D. Rens, \href{https://supermatics.io/research/pk-holstein-pair-odlro}{Pair order with on-site phonons}, with explicit pair hopping.
+
+[8] D. Rens, \href{https://supermatics.io/research/slow-phonon-pair-suppression.pdf}{Suppression of electronic pair order for slow lattice phonons}, Secs. 3--4. See also \href{https://supermatics.io/research/pure-ssh-pair-correlations}{pair-correlation decay in the pure bond-SSH model}.
+
+[9] D. C. Brydges and T. Kennedy, Mayer expansions and the Hamilton--Jacobi equation, J. Stat. Phys. 48 (1987), 19--49.
+\end{document}

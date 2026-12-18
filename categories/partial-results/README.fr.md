@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Une archive vérifiable de recherche en physique assistée par IA. **98 PDF sont conservés ; 95 entrées canoniques sont indexées.** Trois résultats antérieurs couverts par des conclusions plus générales ou plus fortes restent accessibles comme versions historiques, sans double comptage. « 10 » désigne la collection initiale.
+Une archive vérifiable de recherche en physique assistée par IA. **99 PDF sont conservés ; 96 entrées canoniques sont indexées.** Trois résultats antérieurs couverts par des conclusions plus générales ou plus fortes restent accessibles comme versions historiques, sans double comptage. « 10 » désigne la collection initiale.
 
 Ce sont des manuscrits de recherche nécessitant une vérification humaine de la science, de la priorité et des auteurs. Preuve et réfutation concernent uniquement la portée exacte de la proposition figée. Les résultats partiels et numériques ne résolvent pas entièrement la question initiale. Les contextes IA séparés sont des contrôles internes, pas une évaluation externe ni une acceptation éditoriale. La limitation historique du contrôle de liaison du manuscrit sur la boundariness demeure.
 
@@ -20,7 +20,7 @@ Les énoncés scientifiques et les titres gardent leur langue source. Navigation
 |---|---:|
 | [Preuve](../proofs/README.fr.md) | **32** |
 | [Réfutation](../disproofs/README.fr.md) | **19** |
-| [Résultat partiel](../partial-results/README.fr.md) | **42** |
+| [Résultat partiel](../partial-results/README.fr.md) | **43** |
 | [Résultat numérique](../computational-papers/README.fr.md) | **2** |
 
 Le processus supervisé vérifie les sources primaires, reconstruit indépendamment les équations, reproduit un résultat publié et fait contrôler chaque contribution limitée avant rédaction et validation. Des dossiers courts et des outils partagés réduisent les répétitions. Le cache est une partie de l’entrée ; aucune économie de tokens ou probabilité de succès non mesurée n’est annoncée.
@@ -634,6 +634,20 @@ Le processus supervisé vérifie les sources primaires, reconstruit indépendamm
 | **Contribution proposée** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
 | **Limites / difficultés restantes** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
 | **PDF, sources et reproduction** | [PDF](../../projects/phys-peierls-pi-01/paper.pdf) · [TeX](../../projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](../../projects/phys-peierls-pi-01) · [Replay](../../projects/phys-peierls-pi-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-dynamic-bond-01 · Pair order from dynamical bond phonons</strong> — Résultat partiel · Déplier le tableau de recherche</summary>
+
+| | |
+|---|---|
+| **Contexte / question initiale** | In a cubic π-flux lattice the hopping on each bond is modulated by a quantum oscillator. The microscopic model has no direct electron interaction. The half-filled thermal state sums over fluctuating site parities. |
+| **Question initiale** | non résolue |
+| **Résultat et portée exacte** | For dyadic cubic tori with 4g²/Ω = 1, sufficiently small hopping and β in a fixed compact interval of \[2¹⁹, ∞), the proposed proof bounds the normalized uniform pair structure factor below by 0.003 in the thermodynamic limit at sufficiently large finite Ω. For sufficiently small positive Ω it gives exponential decay of on-site pair correlations. |
+| **Contribution proposée** | A two-time reflection argument and a parity-constrained thermal trace estimate target the fast-phonon lower bound. The slow regime adapts the static-mode expansion of D. Rens to three dimensions. |
+| **Limites / difficultés restantes** | This AI-assisted proof requires independent review. The parameter windows are existential. Phase stiffness, a sharp transition temperature and the zero-flux problem with nonzero hopping remain open. |
+| **PDF, sources et reproduction** | [PDF](../../projects/phys-dynamic-bond-01/paper.pdf) · [TeX](../../projects/phys-dynamic-bond-01/manuscript/main.tex) · [Code / data](../../projects/phys-dynamic-bond-01) · [Replay](../../projects/phys-dynamic-bond-01/README.md) |
 
 </details>
 
