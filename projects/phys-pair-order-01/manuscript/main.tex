@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,xcolor,fancyhdr,booktabs,titlesec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142B43}
+\definecolor{sea}{HTML}{07685F}
+\definecolor{grey}{HTML}{476379}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Identical mobile pairs, opposite thermal order}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}CONDENSED MATTER\quad / \quad QUANTUM LATTICES}
+\fancyhead[R]{\sffamily\small\color{grey}RESEARCH NOTE\quad 18 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{grey}Candidate proof\quad / \quad Independent review invited}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\enspace / \enspace 8}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.085}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{sea}\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\p}{\symbf p}
+\newcommand{\Qc}{\symbf Q}
+\newcommand{\br}{\symbf r}
+\newcommand{\bS}{\symbf S}
+\newcommand{\be}{\symbf\eta}
+\newcommand{\bT}{\symbf T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\lbl}[1]{{\sffamily\bfseries\color{sea}#1}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Identical mobile pairs, opposite thermal order\par}
+{\sffamily\large\color{grey}What can a vacuum bipolaron predict at finite density?\par}
+\medskip
+\lead{Abstract.} Can one infer macroscopic pairing from a tightly bound pair with a large dispersion? We give two local electron Hamiltonians with identical vacuum binding energy, pair wavefunction and dispersing on-site branch. At the same mean density and sufficiently low positive temperature one has pair off-diagonal long-range order (ODLRO). In the other, all eigenvalues of the two-particle density matrix stay bounded as the volume grows. At their symmetric point we find a cusp in the pressure and long-range correlations in both channels in the periodic Gibbs ensemble. The proof combines an edge free-energy estimate, a domain argument and an infrared bound.
+
+\section{1. A test that holds the entire pair branch fixed}
+On a periodic simple cubic lattice with $N=L^3$ sites, $L$ a power of two at least four, take spin-$1/2$ electrons, $J>0$ and dimensionless $a>0$. Write $B_{ij}=\sum_\sigma(c^\dagger_{i\sigma}c_{j\sigma}+\mathrm{h.c.})$ and $\bS_i=\tfrac12 c_i^\dagger\symbf\sigma c_i$. Our Hamiltonian is
+\begin{equation}
+ H_a=-J\sum_{\langle ij\rangle} B_{ij}^2+
+       4J(a-1)\sum_{\langle ij\rangle}\bS_i\cdot\bS_j .
+\end{equation}
+The first term comes from fast independent bond oscillators. Bare single-electron hopping is zero. The tunable direct exchange is an additional interaction. Put $k_B=\hbar=1$ and use unit lattice spacing. In the grand canonical ensemble at zero chemical potential the mean density is one electron per site. Define $P_i^\dagger=c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}$.
+
+\lead{Theorem 1 (candidate).} Fix any $0<a_-<1<a_+<13/3$. Both Hamiltonians have vacuum one-electron energy $-6J$, two-electron binding energy $12J$ and an exact pair branch
+\[
+ E_D(k)=-12J-4J\sum_{\nu=1}^3\cos k_\nu,\qquad m_D^{-1}=4J .
+\]
+At every common sufficiently low positive temperature, along the tori above,
+\[
+\begin{array}{lll}
+ a_- &\displaystyle \liminf_{L\to\infty}N^{-2}\sum_{ij}\av{P_i^\dagger P_j}>0
+     &\text{spin correlations decay exponentially},\\[3pt]
+ a_+ &\displaystyle |\av{P_i^\dagger P_j}|\le C e^{-c\,{\rm dist}(i,j)}
+     &\text{staggered spin order is positive}.
+\end{array}
+\]
+The temperature bound can depend on the contrast. The comparison preserves a branch of the two-electron spectrum, while some other two-electron levels change.
+
+\lead{Scope.} The result concerns equilibrium order at half filling. It leaves the dilute transition temperature, phase stiffness, the Meissner response and finite phonon frequency open. The 2018 optical Peierls chain and this cubic bond model have different oscillator geometries.
+
+{\small\color{grey}AI-assisted research draft. All proofs, attributions and priority claims require independent review.}
+\newpage
+\section{2. From a bond oscillator to two competing spins}
+\lead{Microscopic limit.} Start on a fixed finite lattice with oscillator term
+$\Omega\sum_e b_e^\dagger b_e+g\sum_e B_e(b_e+b_e^\dagger)$ and the same direct exchange. Divide by $\Omega$ and expand about the vacuum with parameter $g/\Omega=\sqrt{J/\Omega}$. The linear term has zero vacuum compression. A one-phonon excursion must return along the same bond and costs $\Omega$, giving $-g^2 B_e^2/\Omega$. This is degenerate perturbation theory with a unit gap after rescaling. The interaction is relatively number-bounded with relative bound zero and odd terms vanish by phonon parity. At fixed volume the remaining low-band error is $O_L(J^2/\Omega)$ for fixed $a$. We take this limit first. Every thermal assertion below concerns (1) directly.
+
+\lead{Local identity.} Let $\epsilon_i=(-1)^{i_1+i_2+i_3}$, $\eta_i^+=\epsilon_iP_i^\dagger$ and $\eta_i^z=(n_i-1)/2$. On each site the odd subspace is a spin doublet and the even subspace an independent pseudospin doublet. The other triple vanishes in each subspace. In these conventions the known bond identity [2] with the constant retained reads
+\[
+ -B_{ij}^2=4(\bS_i\cdot\bS_j+\be_i\cdot\be_j)-1 .
+\]
+For two odd sites $B^2$ is four times the singlet projector. The same is true in the staggered even basis for two even sites. For mixed parities $B^2=1$. This proves the identity and the conservation of every site parity. All terms are even local operators, so the local doublets form an ordinary tensor product. Independent spin and pseudospin rotations preserve the Gibbs trace, in particular $\av{n_i}=1$.
+
+\lead{Two electrons.} The vacuum energy is zero. A single electron touches six mixed bonds. Acting on $P_i^\dagger|0\rangle$, every incident bond gives diagonal $-2J$ and transfer $-2J$ to its neighbor. Fourier transformation gives the stated $E_D$. Two distinct occupied sites are immobile. Their energy is $-12J$ if separated, and for neighbors the two energies are $(-11-3a)J$ and $(-11+a)J$. Thus the lowest level for $a<13/3$ is the uniform on-site pair at $-24J$. Its internal radius is zero. Parts of the exact branch can lie above other levels.
+
+\lead{Thermal reduction.} Subtract the constant $-3NJ$ and divide by $4J\max(1,a)$. Denote the new inverse temperature by $\beta=4J\max(1,a)/T$. In units of the stronger coupling, let $\bT$ be the stronger triple, $\symbf R$ the weaker and $r=\min(a,1/a)$. At equality use either convention. Then
+\begin{equation}
+ \cH=\sum_{\langle ij\rangle}
+ (\bT_i\cdot\bT_j+r\symbf R_i\cdot\symbf R_j).
+\end{equation}
+For each parity pattern there is exactly one spin-$1/2$ per site. Equal labels couple with strength $1$ or $r$, and different labels have no connecting bond. We sum the quantum partition functions over all patterns. Freezing a uniform pattern would discard thermal defects.
+\newpage
+\section{3. A free-energy cost for every missing bond}
+\lead{Lemma 2.} On any finite bipartite graph of maximum degree six, use spin-$1/2$ antiferromagnetic couplings in $[0,1]$ and no field. Write $F=\beta^{-1}\log Z$. For $\beta\ge1$, increasing one coupling from $u$ to $1$ raises $F$ by at least $(1-u)/512$, uniformly in all other couplings. Degree includes the edge in question.
+
+\lead{Proof.} For the edge $ij$ put $A=-\bT_i\cdot\bT_j$ using full two-dimensional spins here. Write $\mu(s)=\av A_s$ for coupling $s$. A rotation by $\pi$ about $z$ on one sublattice makes the off-diagonal Hamiltonian entries nonpositive. Its Gibbs matrix is entrywise nonnegative. The transverse products across $ij$ acquire a minus sign. Rotational invariance then gives $\mu(s)\ge0$, including disconnected endpoints.
+
+With $\delta A=A-\mu$, differentiation gives
+\[
+ F'(s)=\mu(s),\qquad
+ \mu'(s)=\chi=\int_0^\beta\av{\delta A(\tau)\delta A}\,d\tau\ge0 .
+\]
+We use the following elementary form of the Falk--Bruch bound [4]. For centered Hermitian $X$, susceptibility $\chi_X$ as above and $C_X=\av{[X,[\cH,X]]}$,
+\begin{equation}
+ \av{X^2}\le\chi_X/\beta+\tfrac12\sqrt{\chi_X C_X}.
+\end{equation}
+Indeed a transition of energy $\omega>0$ contributes its susceptibility weight times $(\omega/2)\coth(\beta\omega/2)$ to the variance and times $\omega^2$ to $C_X$. Use $\coth y\le 1+1/y$ and Cauchy--Schwarz, taking the continuous value at zero.
+
+The two eigenvalues $3/4,-1/4$ give $A^2=3/16+A/2$. At most eleven terms touch the endpoints, so $C_A\le 4\cdot11(3/4)^3<20$. Whenever $0\le\mu\le1/4$,
+\[
+ 3/16\le 3/16+\mu/2-\mu^2\le\chi+\tfrac12\sqrt{20\chi}.
+\]
+Hence $\chi>1/256$ there. Monotonicity implies $\mu(s)\ge s/256$ throughout $[0,1]$, even if $\mu$ passes $1/4$. Integration proves the lemma.\hfill$\square$
+
+\lead{Consequence for an entire domain.} For a fixed connected set $D$ of $m$ sites, consider the event that it is exactly one component of weak labels. Recolor it strong. Internal edges go from $r$ to $1$ and boundary edges from $0$ to $1$. For fixed $D$ this map is injective. If $e$ and $b$ count internal and boundary edges, then $2e+b=6m$. The probability of this event is therefore at most
+\begin{equation}
+ \exp[-\beta ((1-r)e+b)/512]\le \exp[-3\beta(1-r)m/512].
+\end{equation}
+This compares exact quantum traces on arbitrary domains, including ones with holes.
+\newpage
+\section{4. Eliminating one channel and ordering the other}
+A connected $m$-site set containing a fixed site has a spanning tree with a depth-first walk of length $2m-2$. There are at most $36^{m-1}$ such walks. For $r<1$, (4) bounds the probability of membership in a weak component of size at least $s$ by
+\[
+  \sum_{m\ge s}36^{m-1}\exp[-3\beta(1-r)m/512].
+\]
+This decays exponentially in $s$ for sufficiently large $\beta$. Independent rotations on different components make the conditional weak correlation zero unless its two sites share a weak component. Its size must then exceed their distance. This gives exponential decay and a weak-site fraction $f$ (in expectation) tending to zero uniformly in volume.
+
+\lead{Excluding all pair ODLRO when spin wins.} In the two-particle density matrix, creation on two distinct sites has a particular two-site parity change. Conservation of every parity forbids a matrix element with any other parity change. Each distinct-site block has dimension at most four, with entries bounded by one. The only extensive block consists of on-site pairs. Its absolute row sums are uniformly bounded by exponential decay and polynomial volume growth. Thus its operator norm, and that of the full matrix in an orthonormal antisymmetric basis, is bounded independently of $N$.
+
+\lead{Energy in the stronger channel.} For later use allow an extra nonnegative penalty $h N_w$ for the number of weak sites, and write $f=\av{N_w}/N$. Retain cubic and translation symmetry. Put
+\[
+ b=-\av{T_0^zT_{e_1}^z},\qquad
+ M^2=N^{-2}\av{\big(\textstyle\sum_i\epsilon_i T_i^z\big)^2}.
+\]
+A strong Néel product state has energy $-3N/4$. Entropy is at most $N\log4$. The weak exchange contributes at worst $-9rfN/4$ since each bond has norm at most $3/4$ when both endpoints are weak. Dropping $h N_w\ge0$ therefore gives
+\begin{equation}
+ 9b\ge 3/4-\beta^{-1}\log4-9rf/4 .
+\end{equation}
+
+\lead{Infrared estimate to be proved on page 5.} Let $c_p=\frac13\sum_\nu\cos p_\nu$ and integrate with normalized measure on the Brillouin zone. Then
+\begin{equation}
+ M^2\ge b-\sqrt{b/2}\, K_3-\frac{W_3}{2\beta}-o_L(1),\qquad
+ K_3=\int(-c_p)_+\sqrt{\frac{1-c_p}{1+c_p}}\,dp<0.38 ,
+\end{equation}
+where $W_3=\int [3(1+c_p)]^{-1}\,dp<\infty$. For $f<10^{-3}$ and sufficiently large $\beta$, (5) gives $b>0.08$. The first two terms on the right of (6) then exceed $0.004$. For $\bT=\be$, rotational invariance gives $N^{-2}\sum_{ij}\av{P_i^\dagger P_j}=2M^2$. This proves Theorem 1 subject to (6).
+\newpage
+\section{5. Infrared bound with fluctuating site labels}
+We adapt the reflection-positivity argument [4,5]. Work in the full four-dimensional site space, with $\bT$ acting in one doublet and $\symbf R$ in the other. Let $v_i$ be real. Replace just the $T^z$ bond term by
+\[
+ \tfrac12(T_i^z+T_j^z-\epsilon_i(v_i-v_j))^2
+ -\tfrac12\big((T_i^z)^2+(T_j^z)^2\big).
+\]
+The partition function $Z(v)$ satisfies $Z(v)\le Z(0)$. Here are details to account for the direct sum. Across any bond reflection combine the spatial reflection with antiunitary time reversal on both doublets. It reverses both triples and preserves their projectors. Since $\epsilon$ changes sign, a shifted component $T_i^z-\epsilon_i v_i$ is carried to minus the reflected component with its copied field. Each crossing interaction is thus a negative product of a left operator with its reflected right counterpart, evaluated with their respective fields. The square terms left over are local to each half. All unshifted exchange weights are nonnegative and $h N_w$ reflects into itself.
+
+Expanding the exponential in the crossing terms by ordered Duhamel integrals gives a sum of left traces times conjugated right traces with positive weights. Cauchy--Schwarz bounds $Z(v)^2$ by the product for the two mirror copies of each half. A maximum exists modulo constants since the quadratic gradient cost dominates the linear term on a finite torus. Among maximizers take one minimizing the count of unequal edges. If one such edge crossed a reflection plane, both mirror copies would maximize, yet their average count would decrease. Thus a constant field maximizes.
+
+Write $E_p=\sum_\nu(1-\cos p_\nu)$, $\Qc=(\pi,\pi,\pi)$ and $X_p=N^{-1/2}\sum_j e^{ip\cdot j}T_j^z$. Differentiating twice in $v$ gives a susceptibility bound for $\sum_i\epsilon_i T_i^z(-\Delta v)_i$ by $\sum_{\langle ij\rangle}(v_i-v_j)^2$, where $-\Delta$ has symbol $2E_p$. Taking both real modes gives
+\[
+ \chi_p\le(2E_{p+\Qc})^{-1}\quad(p\ne\Qc),\qquad
+ C_p=\av{[X_p^\dagger,[\cH+h N_w,X_p]]}=4b E_p .
+\]
+Indeed each bond contributes minus its transverse expectation times the squared Fourier difference. The other channel and the penalty commute with $X_p$. Apply (3) to real and imaginary parts and combine by Cauchy--Schwarz. With $G_p=\av{X_p^\dagger X_p}$,
+\[
+ G_p\le(2\beta E_{p+\Qc})^{-1}+\sqrt{b/2}\sqrt{E_p/E_{p+\Qc}} .
+\]
+Finally $b=N^{-1}\sum_p(-c_p)G_p$ and $G_{\Qc}/N=M^2$. Discard negative weights away from $\Qc$. The singularities are bounded by constants times $|p-\Qc|^{-2}$ or $|p-\Qc|^{-1}$, so punctured sums converge by spherical shells. This gives (6). Page 8 bounds the integral by rational arithmetic.
+\newpage
+\section{6. The symmetric bond model at positive temperature}
+\lead{Theorem 3 (candidate).} At $a=1$ and sufficiently low positive temperature the periodic zero-field trace has a strictly positive liminf for both staggered spin and uniform pair structure factors normalized by $N^2$. The thermodynamic pressure has unequal one-sided derivatives in $a$ at $1$. The two positive structure factors in a symmetric trace do not establish coexistence within one pure phase.
+
+\lead{Why the earlier estimate needs help.} In this ensemble either label has mean fraction $1/2$. We first show that almost every pattern at low temperature has one overwhelming majority, with either choice equally likely. Let $F$ be a cut $\delta A$ of the torus graph, and let $D$ be the set of disagreeing edges. On $F\subseteq D$, flip all labels in $A$. Interior couplings are unchanged, and every cut bond gains unit coupling. By Lemma 2 and injectivity,
+\begin{equation}
+ \mathbb P(F\subseteq D)\le e^{-\beta |F|/512}.
+\end{equation}
+
+\lead{Contour count on the torus.} Join two edges when they belong to one elementary square. The degree is at most $12$. Every connected component of $D$ has even intersection with every square boundary, since $D$ does and all marked edges in a square belong to one component. Such an edge set is a cut exactly when its three winding parities vanish. Indeed path integration modulo two defines a site label whenever all closed paths have even sum. Commuting perpendicular steps by square moves and canceling backtracks reduces any closed path to the three fundamental winding loops.
+
+A component with a nonzero winding parity meets every parallel loop in that direction, hence has at least $L^2$ edges. If any exist, their parity vectors sum to zero, so some subcollection of at most four nonzero vectors sums to zero (a minimal dependence in dimension three). Its union is a cut. Connected sets of $m$ edges rooted at one edge number at most $12^{2m}$ by a tree walk. For a collection with total size $m$, choose up to four roots and split $m$ among them. By (7) the probability of any winding component is bounded by
+\[
+ 4(3N)^4\sum_{m\ge L^2}(m+1)^4\,144^m e^{-\beta m/512}=o_L(1)
+\]
+for sufficiently large fixed $\beta$.
+
+In the remaining case every component is a cut. If sites $x,y$ differ, some component separates them. Components of size $m\ge L/8$ cost at most $3N\sum_{m\ge L/8}144^m e^{-\beta m/512}$ in probability. A smaller component lies in a coordinate box of radius $m+1$ about any endpoint of its root. The complement is connected, so at least one of $x,y$ lies inside. There are at most $12(2m+5)^3$ candidate roots. Summing (7) yields
+\[
+ \lim_{\beta\to\infty}\limsup_{L\to\infty}
+ \sup_{x,y}\mathbb P(\sigma_x\ne\sigma_y)=0
+\]
+for the site labels $\sigma$. The polynomial factors are immaterial to convergence.
+\newpage
+\section{7. A vanishing bias and a cusp in the pressure}
+Let $w=N_w/N$ be the random fraction in a selected label. Averaging over the two sites gives $2\mathbb E[w(1-w)]=N^{-2}\sum_{xy}\mathbb P(\sigma_x\ne\sigma_y)$. By page 6, for any fixed small $\delta>0$, at sufficiently large $\beta$ and then sufficiently large $L$, $w$ lies in $[0,\delta]$ or $[1-\delta,1]$ with arbitrarily high probability. Symmetry gives equal weight to these two intervals.
+
+\lead{Selecting a channel without fixing the labels.} Reweight the trace by $e^{-Cw}$, i.e. take $h=C/(\beta N)$ in (2). This is permitted in the infrared bound. Choose $\delta=10^{-4}$ and $C=20$. Once the middle probability is below $10^{-6}$, the reweighted mean obeys
+\[
+ f_C\le\delta+
+ \frac{10^{-6}+e^{-C(1-\delta)}}{(1-10^{-6})e^{-C\delta}/2}<10^{-3}.
+\]
+Consequently the complementary channel has a positive $M^2$ by (5)--(6). The label count commutes with the Hamiltonian and the measured square. For any such positive observable $O$, $\av O_0\ge e^{-C}\av O_C$ since $e^{-C}\le e^{-Cw}\le1$. Hence the original periodic ensemble inherits a nonzero bound. Interchanging the labels proves both assertions on structure factors. The small transfer constant is adequate for existence and gives no useful transition-temperature estimate.
+
+\lead{A thermodynamic singularity.} Use units $4J$ throughout this paragraph, remove the constant, and fix $\beta=4J/T$. Define
+\[
+ p(a)=\lim_{L\to\infty}\frac{1}{\beta N}
+ \log\Tr\exp[-\beta\sum_{\langle ij\rangle}
+ (a\bS_i\cdot\bS_j+\be_i\cdot\be_j)] .
+\]
+This limit exists by cutting into cubes, since each omitted boundary term changes the log partition function by at most $\beta$ times its norm. The pressure is convex. At $a=1$ the two biased Gibbs states have variational pressure deficits at most $C/(\beta N)$ relative to the unbiased trace, by the bounded penalty. Each gives a trial affine lower bound at any other $a$, with slope $-N^{-1}\sum_{\langle ij\rangle}\av{\bS_i\cdot\bS_j}_C$.
+
+For spin selected this slope is $9b>0.72$. For spin suppressed its absolute value is at most $9f_C/4<0.00225$. Taking the volume limit at fixed $a$ before the one-sided derivatives yields
+\[
+ p'_-(1)\le 0.00225<0.72\le p'_+(1).
+\]
+This proves Theorem 3. The cusp is in the exchange parameter at fixed temperature. It is not a jump in temperature or a determination of a critical temperature.
+
+\lead{Physical meaning.} The same $E_D(k)$ persists across this singularity. Pair motion probes even sites. Exchange can instead make odd sites dominate the thermal trace. One-particle propagation between different sites vanishes by local parity in both regimes.
+\newpage
+\section{8. Audit of the constants and relation to prior work}
+\lead{Upper bound for $K_3$.} Shift and reflect the momenta. Integrate $u_+\sqrt{(1+u)/(1-u)}$ over $[0,\pi]^3$ with measure $d^3p/\pi^3$, where $u=\sum_\nu\cos p_\nu/3$. Divide each axis into $n=64$ intervals. For the origin cube use $1-u\ge 2|p|^2/(3\pi^2)$. Integrating $\pi\sqrt3/|p|$ over the containing octant of radius $\sqrt3\pi/n$ contributes at most $3\sqrt3\pi/(4n^2)<5/n^2$.
+
+For every other box with indices $i,j,k$ starting at zero, upper bound each cosine by rounding up to a multiple of $10^{-6}$ the number
+\[
+ \sum_{\ell=0}^4\frac{(-1)^\ell}{(2\ell)!}
+ \left(\frac{157 i}{50 n}\right)^{2\ell}
+\]
+and similarly for $j,k$. Monotonicity and the alternating tail give the upper bound. The integrand is increasing. Rounding its positive value up using integer square root and adding the origin allowance gives $K_3\le790387333/2097152000<0.38$. The supplied \texttt{check.py} performs these rational operations. It also checks the bond algebra, pair dispersion and trace decomposition on four sites, and edge gains for all single-link additions to subgraphs of a six-cycle. Finite tests cannot establish thermodynamic order.
+
+\lead{Where the argument fits.} The strong-coupling light-pair mechanism [1], the symmetry decomposition [2,3], reflection positivity and weighted infrared estimates [4,5], and rigorous finite-temperature pair order for other fermion models [6] predate this note. The proposed contribution is a matched pair spectrum on the stated branch together with opposite thermal conclusions and a pressure cusp at the symmetric coupling. The graph estimate lets us sum the site labels. Related dilute bond-pair estimates [7] concern a different density regime. A literature search does not certify priority.
+
+\small
+\lbl{References}\par
+[1] J. Sous, M. Chakraborty, R. V. Krems and M. Berciu,
+\href{https://doi.org/10.1103/PhysRevLett.121.247001}{Phys. Rev. Lett. 121, 247001 (2018)}.\\
+{}[2] A. Götz, S. Beyl, M. Hohenadler and F. F. Assaad,
+\href{https://arxiv.org/abs/2102.08899}{arXiv:2102.08899}, Eqs. (11)--(12).\\
+{}[3] A. Götz, M. Hohenadler and F. F. Assaad,
+\href{https://arxiv.org/abs/2307.07613}{arXiv:2307.07613}, Sec. II.\\
+{}[4] J. E. Björnberg and D. Ueltschi,
+\href{https://arxiv.org/abs/2204.12896}{Reflection positivity and infrared bounds for quantum spin systems}.\\
+{}[5] Y. Goto and T. Koma, \href{https://arxiv.org/abs/2508.12421}{Antiferromagnetic long-range order in a lattice fermion model}, Sec. 6.\\
+{}[6] T. Koma, \href{https://arxiv.org/abs/2201.13135}{Nambu--Goldstone modes for superconducting lattice fermions}.\\
+{}[7] C. Zhang et al., \href{https://doi.org/10.1103/PhysRevX.13.011010}{Bipolaronic high-temperature superconductivity, Phys. Rev. X 13, 011010 (2023)}.
+
+\lead{Open test.} Nonzero bare hopping changes site parity. Finite-frequency bond phonons retain memory. The domain proof needs a new estimate before either change can be admitted.
+\end{document}

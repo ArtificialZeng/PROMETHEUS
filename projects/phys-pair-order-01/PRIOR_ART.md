@@ -1,0 +1,11 @@
+# Literature boundary, 18 December 2026
+
+The priority search covered bond SSH, spin and pseudospin exchange, thermal site parity, pair hopping, antiferromagnetism, reflection positivity and rigorous ODLRO. It is a targeted search. No claim of first discovery is made.
+
+- [Sous et al. (2018)](https://arxiv.org/abs/1805.06109) established a strong-binding light-pair mechanism in the optical Peierls chain. [Zhang et al. (2023)](https://arxiv.org/abs/2203.07380) study the dilute bond problem. The present half-filled example does not refute either.
+- [Götz et al. (2022)](https://arxiv.org/abs/2102.08899), especially equations 11 and 12, give the instantaneous spin and pseudospin rewriting up to an additive constant. [Götz, Hohenadler and Assaad (2024)](https://arxiv.org/abs/2307.07613) discuss parity and the symmetry between spin, charge and pairing. These ideas predate this work.
+- [Kapcia, Robaszkiewicz and Micnas](https://doi.org/10.1088/0953-8984/24/21/215601) study pair hopping in the atomic limit. [Koma](https://arxiv.org/abs/2201.13135) proves low-temperature order in a different pairing model. A rigorous proof of pair order by itself would have many antecedents.
+- [Björnberg and Ueltschi](https://arxiv.org/abs/2204.12896) review quantum reflection positivity. [Goto and Koma](https://arxiv.org/abs/2508.12421) use a weighted infrared estimate for lattice fermions. The present numerical bound on the integral is deliberately conservative.
+- [Earlier repository work](../phys-bond-ssh-01/README.md) compares a finite even number of particles with separated pairs on an infinite lattice. Here the observable is thermodynamic order at fixed mean density.
+
+The proposed contribution is the simultaneous comparison at a fixed dispersing pair branch, the exclusion of all macroscopic pair eigenvalues on one side, and the exchange cusp at the symmetric point. The most useful prior-art check would look for equivalent direct sums of two spin doublets phrased as annealed dilution or quantum lattice gases. The classical labels commute with the Hamiltonian. Equilibrium sums over their sectors and the result says nothing about the rate at which an isolated experimental system explores them.

@@ -2,14 +2,16 @@
 
 This directory contains portable replay/build entry points and compact validation records. The project directories hold the actual scientific code, data, TeX/Bib, figures and unchanged archived paper PDFs. There is no research orchestrator, browser controller, API credential or news article in this repository.
 
-The unified [portfolio](portfolio.json) contains 96 stored manuscripts and 93 canonical entries across four classes; earlier covered scopes remain linked, with all originals preserved. Start with [verify_portfolio.py](verify_portfolio.py) and [verify_package.py](verify_package.py) for package integrity. Those checks do not prove the physics.
+The unified [portfolio](portfolio.json) contains 98 stored manuscripts and 95 canonical entries across four classes; earlier covered scopes remain linked, with all originals preserved. Start with [verify_portfolio.py](verify_portfolio.py) and [verify_package.py](verify_package.py) for package integrity. Those checks do not prove the physics.
 
 - [Bond-SSH cluster bounds](../projects/phys-bond-ssh-01/README.md) includes the English manuscript and a standalone check. Run `python bond_check.py` in its project directory.
 - [Half-BPS Young-diagram overlaps](../projects/phys-half-bps-01/README.md) includes the English manuscript and a standalone check. Run `python overlap_check.py` in its project directory.
+- [Mobile pairs and thermal order](../projects/phys-pair-order-01/README.md) includes the English manuscript and a standalone check. Run `python check.py` in its project directory.
+- [Optical Peierls dissociation](../projects/phys-peierls-pi-01/README.md) includes the English manuscript and a standalone check. Run `python check.py` in its project directory.
 - The original ten use `reproduce.py` and `build_papers.py` below.
 - The 48 upstream SmallMac packages use [SMALL_MAC.md](SMALL_MAC.md) and their existing per-project guides.
 - The Claude Code package `phys-cc00001-p01` (triangle network, added 2026-11-14) has its own guide, [projects/phys-cc00001-p01/README.md](../projects/phys-cc00001-p01/README.md); `python verify_cert.py certificates/<file>.json` in that folder re-checks each certificate in exact arithmetic with numpy only.
-- The 35 subsequent BigMac packages use [BIG_MAC.md](BIG_MAC.md) and their release-selected per-project guides. There is no claim that the original ten-project runner executes all 96 packages or that one dependency file covers every discipline.
+- The 35 subsequent BigMac packages use [BIG_MAC.md](BIG_MAC.md) and their release-selected per-project guides. There is no claim that the original ten-project runner executes all 98 packages or that one dependency file covers every discipline.
 
 ## Environment for the original ten
 

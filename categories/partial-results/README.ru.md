@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 96 PDF; проиндексированы 93 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
+Проверяемый архив исследований по физике с помощью ИИ. **Сохранены 98 PDF; проиндексированы 95 канонических исследовательских записей.** Три ранних результата, охваченных более общими или сильными утверждениями, сохранены как связанные исторические версии без двойного счёта. «10» — название исходной коллекции.
 
 Это исследовательские черновики, требующие человеческой проверки науки, приоритета и авторства. Доказательства и опровержения относятся только к точной области зафиксированного утверждения. Частичные и вычислительные результаты не означают полного решения исходной задачи. Независимые контексты ИИ — внутренние проверки, а не внешнее рецензирование или принятие журналом. Исторический пробел проверки привязки рукописи о boundariness сохраняется.
 
@@ -20,7 +20,7 @@
 |---|---:|
 | [Доказательство](../proofs/README.ru.md) | **32** |
 | [Опровержение](../disproofs/README.ru.md) | **19** |
-| [Частичный результат](../partial-results/README.ru.md) | **40** |
+| [Частичный результат](../partial-results/README.ru.md) | **42** |
 | [Вычислительный результат](../computational-papers/README.ru.md) | **2** |
 
 Контролируемый процесс проверяет первоисточники, независимо восстанавливает уравнения, воспроизводит опубликованный эталон и передаёт ограниченный результат свежей внутренней проверке перед написанием и выпуском. Короткие пакеты доказательств и общие инструменты уменьшают повторы. Кэш — часть входа; неизмеренная экономия токенов или вероятность успеха не заявляется.
@@ -606,6 +606,34 @@
 | **Предлагаемый вклад** | A reflection-coefficient argument controls the optimizing alphabet. For a fixed change of d boxes on a single side, the proposed first corrections to the log ratio are dρ/M for addition and d/(ρM) for removal, with ρ = L/(L+M). |
 | **Ограничения / нерешённые трудности** | The original rectangle formula is credited to Lin and Zeng. The sign check is specific to arXiv:1705.10776v2. Growing deformations, unrestricted coherent families and finite gauge rank are outside this scope. Independent review and priority checks remain necessary. |
 | **PDF, исходники и воспроизведение** | [PDF](../../projects/phys-half-bps-01/paper.pdf) · [TeX](../../projects/phys-half-bps-01/manuscript/main.tex) · [Code / data](../../projects/phys-half-bps-01) · [Replay](../../projects/phys-half-bps-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-pair-order-01 · Identical mobile pairs, opposite thermal order</strong> — Частичный результат · Развернуть исследовательскую таблицу</summary>
+
+| | |
+|---|---|
+| **Контекст / исходная задача** | An instantaneous cubic bond model permits direct exchange to vary while the on-site pair branch, binding energy, mass and internal wavefunction remain fixed. |
+| **Исходная задача** | не решена |
+| **Результат и точная область утверждения** | At half filling in the grand canonical trace with zero bare hopping, the candidate proof gives pair ODLRO for 0 < a < 1 and a bounded two-particle density matrix in operator norm for 1 < a < 13/3 at sufficiently low positive temperature. At a = 1 it predicts a cusp in the pressure as exchange varies. |
+| **Предлагаемый вклад** | A bond free-energy bound controls thermal domains of either site parity. A weighted infrared bound then detects order in the favored channel. |
+| **Ограничения / нерешённые трудности** | Other two-electron levels vary. This result does not determine the dilute transition temperature, magnetic response, or survival at finite phonon frequency or nonzero bare hopping. Independent review is required. |
+| **PDF, исходники и воспроизведение** | [PDF](../../projects/phys-pair-order-01/paper.pdf) · [TeX](../../projects/phys-pair-order-01/manuscript/main.tex) · [Code / data](../../projects/phys-pair-order-01) · [Replay](../../projects/phys-pair-order-01/README.md) |
+
+</details>
+
+<details>
+<summary><strong>phys-peierls-pi-01 · Dissociation of a Peierls bipolaron at finite momentum</strong> — Частичный результат · Развернуть исследовательскую таблицу</summary>
+
+| | |
+|---|---|
+| **Контекст / исходная задача** | The 2018 optical Peierls chain permits virtual states carrying both a phonon and a doubly occupied site. The two excitation costs compete when U grows with Ω. |
+| **Исходная задача** | не решена |
+| **Результат и точная область утверждения** | For fixed J = g²/Ω, 0 < t/J < 4 and positive κ* as defined on page 1, the candidate threshold is Uc = κ*Ω + O(J). For t/J = √2 and V = 0 the proposed next term gives Uc = Ω + 127J/9 + O(J²/Ω). |
+| **Предлагаемый вклад** | A half-line estimate compares all total momenta. A localized error bound addresses shallow binding beyond the leading effective model. |
+| **Ограничения / нерешённые трудности** | The earlier work already reports a momentum change. This joint limit for two particles does not determine a finite-density phase or an arbitrary-frequency threshold. Independent review is required. |
+| **PDF, исходники и воспроизведение** | [PDF](../../projects/phys-peierls-pi-01/paper.pdf) · [TeX](../../projects/phys-peierls-pi-01/manuscript/main.tex) · [Code / data](../../projects/phys-peierls-pi-01) · [Replay](../../projects/phys-peierls-pi-01/README.md) |
 
 </details>
 
