@@ -12,6 +12,12 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 [Searchable full catalog](catalog.html) · [Semantic comparison and deduplication](SEMANTIC_DEDUPLICATION.md) · [Reproduction guide](reproducibility/README.md)
 
+## Public data study · Quantum echoes
+
+[Two simulations of Willow’s 65-qubit experiment](studies/QuantumEchoes/README.md) track similar fluctuations. On a shared raw scale, at least one of the two specified predictions has a relative error above one third across 50 circuits. The result depends on the settings and a common target. [Proof](studies/QuantumEchoes/proof.md) · [Verification script](studies/QuantumEchoes/verify_qe01_02.py)
+
+This online study is separate from the 96-entry manuscript catalog below.
+
 ## Browse the four result classes
 
 | | Canonical entries |
