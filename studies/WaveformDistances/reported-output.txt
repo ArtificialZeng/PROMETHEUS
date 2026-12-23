@@ -1,0 +1,46 @@
+GW02 LOCKED PAIRED LUMINOSITY-DISTANCE OFFSET AUDIT & HYPOTHESIS TEST
+
+Total transcribed target rows : 618
+Malformed gw_name / calib     : 0 / 0
+Non-positive or non-finite    : 0
+float64 round-trip failures   : 0
+Duplicate (per,gw,cal,code)   : 0
+Cross-period gw_name overlap  : 0
+Multi-calib complete pairs    : 0
+
+O4a (GWTC-4.0, Zenodo 17602505): rows=169, events=85, idx=[2..371] (inc=True), md5_ok=True, codes={0: 85, 1: 84}, calibs={'C00': 169}
+O4b (GWTC-5.0, Zenodo 20348005): rows=208, events=104, idx=[0..372] (inc=True), md5_ok=True, codes={0: 104, 1: 104}, calibs={'C00': 206, 'C01': 2}
+O4c (GWTC-6.0, Zenodo 24406113): rows=241, events=67, idx=[0..344] (inc=True), md5_ok=True, codes={0: 67, 1: 67, 2: 66, 3: 41}, calibs={'C00': 241}
+
+MODE: PRIMARY (Highest Common Calibration Tag)
+Direction locked from O4a: s = +1
+
+[O4a] N=84 pairs | median(d) = +0.001651685266 (+0.165169%) | median(sd) = +0.001651685266 >= 0.01 -> FAIL
+Signs (+/-/0): 43/41/0 | same_as_O4a: 43/84 (single-period right-tail binom p = 4.566012e-01)
+LOO median(d): [+0.149370%, +0.180967%]
+Order-stat CI >=95% (cov=96.25%, ranks 33..52): [-0.580410%, +0.659678%]
+Order-stat CI >=90% (cov=93.70%, ranks 34..51): [-0.491148%, +0.604146%]
+Median anchor(s) : GW230704_021211 (+0.1494%), GW231104_133418 (+0.1810%)
+Top negative     : GW230825_041334 (-14.016%), GW231028_153006 (-9.939%), GW230624_113103 (-8.298%)
+Top positive     : GW230805_034249 (+6.976%), GW230928_215827 (+16.438%), GW231123_135430 (+88.546%)
+[O4b] N=104 pairs | median(d) = +0.023855678154 (+2.385568%) | median(sd) = +0.023855678154 >= 0.01 -> PASS
+Signs (+/-/0): 78/26/0 | same_as_O4a: 78/104 (single-period right-tail binom p = 1.638852e-07)
+LOO median(d): [+2.121495%, +2.649641%]
+Order-stat CI >=95% (cov=96.10%, ranks 42..63): [+1.201620%, +3.077840%]
+Order-stat CI >=90% (cov=90.50%, ranks 44..61): [+1.442601%, +3.015069%]
+Median anchor(s) : GW240414_054515 (+2.1215%), GW241102_144729 (+2.6496%)
+Top negative     : GW241007_082943 (-7.361%), GW240426_031451 (-6.045%), GW241116_151753 (-5.012%)
+Top positive     : GW240930_234614 (+15.211%), GW240920_073424 (+15.758%), GW240519_012815 (+15.878%)
+[O4c] N=67 pairs | median(d) = -0.000510217739 (-0.051022%) | median(s*d) = -0.000510217739 >= 0.01 -> FAIL
+Signs (+/-/0): 33/34/0 | same_as_O4a: 33/67 (single-period right-tail binom p = 5.964027e-01)
+LOO median(d): [-0.072395%, +0.010925%]
+Order-stat CI >=95% (cov=95.02%, ranks 26..42): [-0.614106%, +0.269069%]
+Order-stat CI >=90% (cov=91.36%, ranks 27..41): [-0.612748%, +0.239735%]
+Median anchor(s) : GW250304_062245 (-0.0510%)
+Top negative     : GW250211_043543 (-14.835%), GW250207_115645 (-9.027%), GW250813_021200 (-7.000%)
+Top positive     : GW250702_133200 (+8.677%), GW251018_152547 (+9.976%), GW250711_032725 (+25.165%)
+
+[O4b+O4c Sign Test] k_same = 111 / 171 (zeros excluded = 0) | exact right-tail p = 5.910916243685e-05 <= 0.01 -> PASS
+CONDITION A (All 3 periods median(s*d) >= 0.01) : FAIL
+CONDITION B (O4b+O4c one-sided sign p <= 0.01)  : PASS
+LOCKED VERDICT [PRIMARY (Highest Common Calibration Tag)] : REJECT

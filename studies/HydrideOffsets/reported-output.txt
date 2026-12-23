@@ -1,0 +1,51 @@
+=== LH01 / 01 VERIFICATION REPORT (Source: inline-text:ed_fig2_inline.txt) ===
+
+[Extended Data Fig. 2(a) | Cell 1 | 254 GPa | D4:G239]
+Audit Warm: N=233, tail_blanks=3, T=240.591->309.954 K, med|dT|=0.2980 K, dup_T=0, non_mono_T=0, neg_R=0
+Audit Cool: N=236, tail_blanks=0, T=309.951->240.042 K, med|dT|=0.3000 K, dup_T=0, non_mono_T=0, neg_R=0
+Endpoints (k=5): L_w=0.05867, U_w=2.60418 | L_c=0.0593, U_c=2.61106 | Common=[0.0593, 2.60418] ohm
+f=0.20 | R=0.568276000 ohm | W=[[281.69, 281.981]] (rows [(141, 142)]) | C=[[272.846, 273.148]] (rows [(127, 128)]) | Delta=[[8.542, 9.135]]
+f=0.35 | R=0.950008000 ohm | W=[[283.782, 284.076]] (rows [(148, 149)]) | C=[[277.049, 277.347]] (rows [(113, 114)]) | Delta=[[6.435, 7.027]]
+f=0.50 | R=1.331740000 ohm | W=[[284.978, 285.281]] (rows [(152, 153)]) | C=[[279.749, 280.047]] (rows [(104, 105)]) | Delta=[[4.931, 5.532]]
+f=0.65 | R=1.713472000 ohm | W=[[285.58, 285.882]] (rows [(154, 155)]) | C=[[280.649, 280.949]] (rows [(101, 102)]) | Delta=[[4.631, 5.233]]
+f=0.80 | R=2.095204000 ohm | W=[[287.079, 287.377]] (rows [(159, 160)]) | C=[[282.447, 282.747]] (rows [(95, 96)]) | Delta=[[4.332, 4.93]]
+Result: E* = 1.806000 K (exact 903/500), optimal d* = [[6.736, 6.736]] K -> INCOMPATIBLE (> 1 K)
+Certificate: {"type": "INFEASIBILITY_CERTIFICATE", "witness_high_level_f": 0.2, "witness_high_min_diff_K": 8.542, "witness_low_level_f": 0.8, "witness_low_max_diff_K": 4.93, "certified_lower_bound_K": 1.806, "exact_lower_bound_fraction": "903/500", "strict_excess_over_threshold_K": 0.806, "exact_excess_fraction": "403/500"}
+
+[Extended Data Fig. 2(b) | Cell 3 | 253 GPa | A4:D563]
+Audit Warm: N=560, tail_blanks=0, T=240.06->295.962 K, med|dT|=0.1000 K, dup_T=0, non_mono_T=0, neg_R=0
+Audit Cool: N=124, tail_blanks=436, T=300.044->240.024 K, med|dT|=0.5010 K, dup_T=0, non_mono_T=1, neg_R=0
+Endpoints (k=5): L_w=0.04085, U_w=9.28653 | L_c=0.04181, U_c=9.39935 | Common=[0.04181, 9.28653] ohm
+f=0.20 | R=1.890754000 ohm | W=[[271.365, 271.469]] (rows [(317, 318)]) | C=[[257.529, 258.019]] (rows [(88, 89)]) | Delta=[[13.346, 13.94]]
+f=0.35 | R=3.277462000 ohm | W=[[273.463, 273.568]] (rows [(338, 339)]) | C=[[259.526, 260.019]] (rows [(84, 85)]) | Delta=[[13.444, 14.042]]
+f=0.50 | R=4.664170000 ohm | W=[[275.265, 275.365]] (rows [(356, 357)]) | C=[[261.526, 262.021]] (rows [(80, 81)]) | Delta=[[13.244, 13.839]]
+f=0.65 | R=6.050878000 ohm | W=[[276.863, 276.965]] (rows [(372, 373)]) | C=[[263.029, 263.521]] (rows [(77, 78)]) | Delta=[[13.342, 13.936]]
+f=0.80 | R=7.437586000 ohm | W=[[278.163, 278.266]] (rows [(385, 386)]) | C=[[264.509, 265.028]] (rows [(74, 75)]) | Delta=[[13.135, 13.757]]
+Result: E* = 0.000000 K (exact 0), optimal d* = [[13.444, 13.757]] K -> COMPATIBLE (<= 1 K)
+Certificate: {"type": "FEASIBILITY_CERTIFICATE", "witness_d_K": 13.6005, "feasible_d_interval_at_threshold_K": [[12.444, 14.757]], "level_witnesses": [{"f": 0.2, "T_w_K": 271.365, "T_c_K": 257.7645, "abs_residual_K": 0.0}, {"f": 0.35, "T_w_K": 273.463, "T_c_K": 259.8625, "abs_residual_K": 0.0}, {"f": 0.5, "T_w_K": 275.265, "T_c_K": 261.6645, "abs_residual_K": 0.0}, {"f": 0.65, "T_w_K": 276.863, "T_c_K": 263.2625, "abs_residual_K": 0.0}, {"f": 0.8, "T_w_K": 278.163, "T_c_K": 264.5625, "abs_residual_K": 0.0}]}
+
+[Extended Data Fig. 2(c) | Cell 4 | 224 GPa | M4:P164]
+Audit Warm: N=160, tail_blanks=1, T=230.4804->309.9955 K, med|dT|=0.5004 K, dup_T=0, non_mono_T=0, neg_R=24
+Audit Cool: N=82, tail_blanks=79, T=309.9068->230.0274 K, med|dT|=0.9999 K, dup_T=0, non_mono_T=0, neg_R=10
+Endpoints (k=5): L_w=2.27564e-06, U_w=0.20841 | L_c=1.53527e-06, U_c=0.2034 | Common=[2.27564e-06, 0.2034] ohm
+f=0.20 | R=0.040681821 ohm | W=[[288.4921, 288.9929]] (rows [(120, 121)]) | C=[[262.0644, 263.0633]] (rows [(51, 52)]) | Delta=[[25.4288, 26.9285]]
+f=0.35 | R=0.071191479 ohm | W=[[290.9954, 291.4932]] (rows [(125, 126)]) | C=[[266.0577, 267.0636]] (rows [(47, 48)]) | Delta=[[23.9318, 25.4355]]
+f=0.50 | R=0.101701138 ohm | W=[[291.9944, 292.4944]] (rows [(127, 128)]) | C=[[267.0636, 268.0652]] (rows [(46, 47)]) | Delta=[[23.9292, 25.4308]]
+f=0.65 | R=0.132210796 ohm | W=[[292.9926, 293.4918]] (rows [(129, 130)]) | C=[[270.0385, 271.038]] (rows [(43, 44)]) | Delta=[[21.9546, 23.4533]]
+f=0.80 | R=0.162720455 ohm | W=[[295.496, 295.9722]] (rows [(134, 135)]) | C=[[273.0396, 274.0399]] (rows [(40, 41)]) | Delta=[[21.4561, 22.9326]]
+Result: E* = 1.248100 K (exact 12481/10000), optimal d* = [[24.1807, 24.1807]] K -> INCOMPATIBLE (> 1 K)
+Certificate: {"type": "INFEASIBILITY_CERTIFICATE", "witness_high_level_f": 0.2, "witness_high_min_diff_K": 25.4288, "witness_low_level_f": 0.8, "witness_low_max_diff_K": 22.9326, "certified_lower_bound_K": 1.2481, "exact_lower_bound_fraction": "12481/10000", "strict_excess_over_threshold_K": 0.2481, "exact_excess_fraction": "2481/10000"}
+
+[Extended Data Fig. 2(d) | Cell 5 | 239 GPa | M4:P354]
+Audit Warm: N=351, tail_blanks=0, T=230.0174->300.001 K, med|dT|=0.2001 K, dup_T=0, non_mono_T=0, neg_R=192
+Audit Cool: N=68, tail_blanks=283, T=297.0485->230.0909 K, med|dT|=0.9998 K, dup_T=0, non_mono_T=0, neg_R=20
+Endpoints (k=5): L_w=-3.12479e-05, U_w=0.10826 | L_c=-1.28341e-05, U_c=0.1099 | Common=[-1.28341e-05, 0.10826] ohm
+f=0.20 | R=0.021641733 ohm | W=[[288.9913, 289.2008]] (rows [(299, 300)]) | C=[[267.0642, 268.0621]] (rows [(33, 34)]) | Delta=[[20.9292, 22.1366]]
+f=0.35 | R=0.037882658 ohm | W=[[289.2008, 289.3913]] (rows [(300, 301)]) | C=[[268.0621, 269.0366]] (rows [(32, 33)]) | Delta=[[20.1642, 21.3292]]
+f=0.50 | R=0.054123583 ohm | W=[[289.5918, 289.8022]] (rows [(302, 303)]) | C=[[268.0621, 269.0366]] (rows [(32, 33)]) | Delta=[[20.5552, 21.7401]]
+f=0.65 | R=0.070364508 ohm | W=[[289.8022, 289.9929]] (rows [(303, 304)]) | C=[[269.0366, 270.0725]] (rows [(31, 32)]) | Delta=[[19.7297, 20.9563]]
+f=0.80 | R=0.086605433 ohm | W=[[290.391, 290.5909]] (rows [(306, 307)]) | C=[[269.0366, 270.0725]] (rows [(31, 32)]) | Delta=[[20.3185, 21.5543]]
+Result: E* = 0.000000 K (exact 0), optimal d* = [[20.9292, 20.9563]] K -> COMPATIBLE (<= 1 K)
+Certificate: {"type": "FEASIBILITY_CERTIFICATE", "witness_d_K": 20.94275, "feasible_d_interval_at_threshold_K": [[19.9292, 21.9563]], "level_witnesses": [{"f": 0.2, "T_w_K": 288.9913, "T_c_K": 268.04855, "abs_residual_K": 0.0}, {"f": 0.35, "T_w_K": 289.2008, "T_c_K": 268.25805, "abs_residual_K": 0.0}, {"f": 0.5, "T_w_K": 289.5918, "T_c_K": 268.64905, "abs_residual_K": 0.0}, {"f": 0.65, "T_w_K": 289.97935, "T_c_K": 269.0366, "abs_residual_K": 0.0}, {"f": 0.8, "T_w_K": 290.391, "T_c_K": 269.44825, "abs_residual_K": 0.0}]}
+
+> > > MAIN TEST SUMMARY: 2/4 cells strictly exceed 1 K (undetermined=0) => CLAIM REFUTED (否决待证主张: <=2/4 incompatible)

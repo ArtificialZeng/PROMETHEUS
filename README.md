@@ -12,11 +12,22 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 [Searchable full catalog](catalog.html) · [Semantic comparison and deduplication](SEMANTIC_DEDUPLICATION.md) · [Reproduction guide](reproducibility/README.md)
 
-## Public data study · Quantum echoes
+## Public data studies
+
+These six studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+| Study | Evidence | Finding |
+| --- | --- | --- |
+| [324 parity dwell times](studies/ParityDwell/README.md) | Pooled histogram | The single-rate test crosses the 1% cutoff with 10 s bins. With 20 s bins the decision changes. |
+| [Neutrino mass ordering](studies/NeutrinoPhase/README.md) | Conditional forecast | A hypothetical CP constraint takes two profile gaps above 25. An alternative atmospheric analysis stays below 25. |
+| [255 event pairs](studies/WaveformDistances/README.md) | Negative result | Only O4b reaches a 1% shift in median distance across the two analyses. |
+| [La–Sc–H resistance](studies/HydrideOffsets/README.md) | Negative result | A constant temperature shift misses the 1 K tolerance in two of four cells. The test required three. |
+| [DESI expansion speed](studies/ExpansionSpeed/README.md) | Negative result | No single-group omission gives a lower bound above 1.05. |
+| [Quantum echoes](studies/QuantumEchoes/README.md) | Error bound | See the 50-circuit comparison below. |
+
+### Quantum echoes
 
 [Two simulations of Willow’s 65-qubit experiment](studies/QuantumEchoes/README.md) track similar fluctuations. On a shared raw scale, at least one of the two specified predictions has a relative error above one third across 50 circuits. The result depends on the settings and a common target. [Proof](studies/QuantumEchoes/proof.md) · [Verification script](studies/QuantumEchoes/verify_qe01_02.py)
-
-This online study is separate from the 96-entry manuscript catalog below.
 
 ## Browse the four result classes
 

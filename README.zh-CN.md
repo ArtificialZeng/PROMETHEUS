@@ -12,11 +12,22 @@
 
 [可搜索完整成果总表](catalog.html) · [语义比较与去重记录](SEMANTIC_DEDUPLICATION.md) · [复现指南](reproducibility/README.md)
 
-## 公开数据研究 · 量子回声
+## 公开数据研究
+
+六项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+
+|研究|结论类型|主要结果|
+|---|---|---|
+| [324 段宇称驻留时间](studies/ParityDwell/README.zh-CN.md) | 合并直方图 | 10 秒分组拒绝单一速率，改用 20 秒分组则未跨过 1% 门槛。 |
+| [中微子质量排序](studies/NeutrinoPhase/README.zh-CN.md) | 条件预测 | 加入假想的 CP 约束后，两组拟合差超过 25，另一套大气实验分析未达标。 |
+| [255 对引力波距离](studies/WaveformDistances/README.zh-CN.md) | 阴性结果 | 三期中只有 O4b 的配对差中位数达到 1%。 |
+| [镧钪氢电阻曲线](studies/HydrideOffsets/README.zh-CN.md) | 阴性结果 | 四个单元中两个无法在 1 K 内对齐，少于预设的三个。 |
+| [DESI 宇宙膨胀速度](studies/ExpansionSpeed/README.zh-CN.md) | 阴性结果 | 四种删组检验的速度比下限均未超过 1.05。 |
+| [量子回声](studies/QuantumEchoes/README.zh-CN.md) | 误差下界 | 见下方 50 条电路的比较。 |
+
+### 量子回声
 
 [Willow 的两组经典模拟](studies/QuantumEchoes/README.zh-CN.md)都能跟踪信号起伏。若采用相同原始尺度和同一目标，指定设置中至少一套预测在 50 条电路上的整体相对误差超过三分之一。换用其他设置，结论可能改变。[证明](studies/QuantumEchoes/proof.md) · [核验脚本](studies/QuantumEchoes/verify_qe01_02.py)
-
-此项在线研究单独列出，下方 96 项手稿的统计保持不变。
 
 ## 按四大结果类别浏览
 
