@@ -12,6 +12,12 @@
 
 [可搜索完整成果总表](catalog.html) · [语义比较与去重记录](SEMANTIC_DEDUPLICATION.md) · [复现指南](reproducibility/README.md)
 
+## 公开数据研究 · 量子回声
+
+[Willow 的两组经典模拟](studies/QuantumEchoes/README.zh-CN.md)都能跟踪信号起伏。若采用相同原始尺度和同一目标，指定设置中至少一套预测在 50 条电路上的整体相对误差超过三分之一。换用其他设置，结论可能改变。[证明](studies/QuantumEchoes/proof.md) · [核验脚本](studies/QuantumEchoes/verify_qe01_02.py)
+
+此项在线研究单独列出，下方 96 项手稿的统计保持不变。
+
 ## 按四大结果类别浏览
 
 | | 规范条目 |
