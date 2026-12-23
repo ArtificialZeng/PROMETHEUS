@@ -14,10 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These six studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These seven studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
+| [Annual modulation in three NaI experiments](studies/AnnualModulation/README.md) | Conditional estimate | A shared spectrum gives a reported lower bound near 0.097 counts/(kg day) for the opposite-sign component. The code digest differs from the report. |
 | [324 parity dwell times](studies/ParityDwell/README.md) | Pooled histogram | The single-rate test crosses the 1% cutoff with 10 s bins. With 20 s bins the decision changes. |
 | [Neutrino mass ordering](studies/NeutrinoPhase/README.md) | Conditional forecast | A hypothetical CP constraint takes two profile gaps above 25. An alternative atmospheric analysis stays below 25. |
 | [255 event pairs](studies/WaveformDistances/README.md) | Negative result | Only O4b reaches a 1% shift in median distance across the two analyses. |
