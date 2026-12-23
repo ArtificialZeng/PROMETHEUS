@@ -1,0 +1,134 @@
+Transcribed from the Gemini report. No independent rerun. Labels such as CERTIFIED refer to its own tests.
+The exported source has a different file digest from the one stated in that report. See README.md.
+
+Python: 3.11.8 (stable, redacted, redacted) [Clang 9999.0.0 (c0192a008c4a2b8afdc2b63526c0483632d81c07)]
+NumPy: 2.1.3 | SciPy: 1.13.1
+
+--- [1] RAW FILE & SVG CALIBRATION CHECK ---
+dm01_raw.txt SHA256 : b2ec0be84a7aa580aa287a26d7d5d1b775ed89a45af52bd37cbf524f5fd2e61e (VERIFIED)
+PDF_SHA256          : 4a23ff81a0c56d301a789820f12c12bcf4e104e0e286b8e3a43a44b95bdce1db (VERIFIED)
+FIG2_FRAME          : matrix(0.44106, 0, 0, -0.44106, 54, 210.854)
+Y linear fit        : amp = 4.230870635401e-04 * y_svg + (-7.719465681066e-02)
+Y tick max |resid| : 1.124248e-06 counts/(keV kg day)
+Y OLS vs InvOLS diff: d_slope=4.455e-13, d_intercept=1.024e-10
+X panel D fit       : E = 0.018345189 * x_svg + (-0.768015779), max_tick_resid=7.544e-05 keVee
+X panel A fit       : E = 0.018345295 * x_svg + (-7.398052614), max_tick_resid=6.963e-05 keVee
+X panel C fit       : E = 0.018344976 * x_svg + (-14.027794365), max_tick_resid=8.705e-05 keVee
+Max |amp_dot - amp| : 1.373112e-06 counts/(keV kg day)
+Max |E_err - E_nom| : 1.058859e-04 keVee | Max |E_dot - E_nom| : 4.611929e-05 keVee
+chi2_30,0.95        : 43.7729718257 (sqrt R = 6.6161145566)
+Zero-signal chi2(0) : 338.726726
+
+--- [2] TRANSCRIBED 30-BIN DATA TABLE (counts/(keV kg day)) ---
+Idx | Bin | Range_keVee | E_err | Amp_Mid | Sigma_1sd | Amp_Dot | Dot_Minus_Mid
+00 | D00 | [1.0,1.5] | 1.250077 | +0.025661 | 0.004452 | +0.025661 | +1.028e-07
+01 | D01 | [1.5,2.0] | 1.750010 | +0.019819 | 0.003687 | +0.019820 | +2.628e-07
+02 | D02 | [2.0,2.5] | 2.249943 | +0.018150 | 0.002295 | +0.018151 | +5.759e-07
+03 | D03 | [2.5,3.0] | 2.750039 | +0.018914 | 0.002677 | +0.018916 | +1.134e-06
+04 | D04 | [3.0,3.5] | 3.249972 | +0.016483 | 0.002400 | +0.016482 | -9.854e-07
+05 | D05 | [3.5,4.0] | 3.750068 | +0.011059 | 0.002121 | +0.011057 | -1.373e-06
+06 | D06 | [4.0,4.5] | 4.250001 | +0.011126 | 0.001844 | +0.011127 | +7.232e-07
+07 | D07 | [4.5,5.0] | 4.749935 | +0.004381 | 0.001772 | +0.004381 | -1.199e-07
+08 | D08 | [5.0,5.5] | 5.250030 | +0.005494 | 0.001739 | +0.005494 | -3.293e-07
+09 | D09 | [5.5,6.0] | 5.749964 | +0.007094 | 0.001634 | +0.007093 | -8.623e-07
+10 | D10 | [6.0,6.5] | 6.250059 | +0.000417 | 0.001634 | +0.000417 | +3.880e-07
+11 | D11 | [6.5,7.0] | 6.749993 | +0.001599 | 0.001148 | +0.001600 | +4.015e-07
+12 | A00 | [1.0,2.0] | 1.500064 | -0.006588 | 0.007796 | -0.006589 | -1.102e-06
+13 | A01 | [2.0,3.0] | 2.499936 | -0.001764 | 0.005568 | -0.001763 | +6.081e-07
+14 | A02 | [3.0,4.0] | 3.499971 | +0.005848 | 0.005012 | +0.005847 | -1.264e-06
+15 | A03 | [4.0,5.0] | 4.500006 | +0.003062 | 0.004455 | +0.003063 | +3.453e-07
+16 | A04 | [5.0,6.0] | 5.500041 | -0.003619 | 0.004084 | -0.003619 | -8.166e-07
+17 | A05 | [6.0,7.0] | 6.500075 | -0.002877 | 0.004268 | -0.002877 | -2.262e-07
+18 | C00 | [1.0,1.5] | 1.249970 | -0.014442 | 0.011385 | -0.014441 | +9.533e-07
+19 | C01 | [1.5,2.0] | 1.750059 | -0.011639 | 0.009913 | -0.011639 | +1.821e-07
+20 | C02 | [2.0,2.5] | 2.249987 | +0.024874 | 0.009810 | +0.024875 | +3.373e-07
+21 | C03 | [2.5,3.0] | 2.750077 | +0.001957 | 0.009338 | +0.001957 | +2.166e-07
+22 | C04 | [3.0,3.5] | 3.250004 | +0.008514 | 0.009428 | +0.008514 | -1.694e-07
+23 | C05 | [3.5,4.0] | 3.749932 | -0.002847 | 0.008296 | -0.002846 | +1.980e-07
+24 | C06 | [4.0,4.5] | 4.250022 | +0.001794 | 0.008972 | +0.001794 | -5.874e-07
+25 | C07 | [4.5,5.0] | 4.749949 | +0.003921 | 0.008438 | +0.003921 | +2.779e-07
+26 | C08 | [5.0,5.5] | 5.250039 | +0.006575 | 0.007646 | +0.006575 | -8.663e-08
+27 | C09 | [5.5,6.0] | 5.749967 | -0.001554 | 0.008067 | -0.001554 | -3.252e-07
+28 | C10 | [6.0,6.5] | 6.249894 | -0.008726 | 0.008326 | -0.008725 | +6.729e-07
+29 | C11 | [6.5,7.0] | 6.749984 | -0.000226 | 0.008332 | -0.000225 | +3.159e-07
+
+--- [3] MAIN ANALYSIS: CONTINUOUS DUAL LOWER BOUND & SPARSE PRIMAL SPECTRUM ---
+[GRID-4001] Purely non-negative (mu_- = 0) min chi2 : 49.067202 (> 43.772972, INFEASIBLE)
+[GRID-4001] Unconstrained signed spectrum min chi2  : 0.000000e+00
+[GRID-4001] Grid dual lower bound (0.005 keV step)  : 0.09735992 counts/(kg day)
+[CONTINUOUS-CERTIFIED] Linear combination w^T y     : 5.7179008597 counts/(kg day)
+[CONTINUOUS-CERTIFIED] Statistical margin R||w*s||2 : 5.6207284620 counts/(kg day)
+[CONTINUOUS-CERTIFIED] Lower bound mu_- >=          : 0.09717240 counts/(kg day)
+[CONTINUOUS-CERTIFIED] Envelope on ALL t in [0,20]  : inf g(t) >= -0.9999913394 (>= -1), sup g(t) <= -3.259546e-05 (< 0)
+[CONTINUOUS-CERTIFIED] Analytic error & tail proof  : M2=1424.03, etot2=1.254e-05, T_tail=12.0, tail_ratio=0.2180 (< 1)
+[SPARSE-FEASIBLE] 10-spike total negative mass mu_- : 0.09738127 counts/(kg day)
+[SPARSE-FEASIBLE] 10-spike total positive mass mu_+ : 0.47309882 counts/(kg day)
+[SPARSE-FEASIBLE] chi2 (GL64)                       : 43.7729717758
+[SPARSE-FEASIBLE] chi2 (adaptive quad)              : 43.7729717758 (<= 43.7729718257)
+[SPARSE-FEASIBLE] max |pred_GL64 - pred_quad| : 1.821e-17
+[MAIN BRACKET] Min negative integral in [0.097172, 0.097381] counts/(kg day)
+[VERDICT CHECK] Continuous lower bound / 0.010      : 9.72x threshold
+
+--- [4] CONCRETE 10-SPIKE COMPATIBLE SPECTRUM SUPPORT & WEIGHTS ---
+POS_00 : t =  0.00000000 keVee | weight = +0.2730589147 counts/(kg day)
+POS_01 : t =  0.50385444 keVee | weight = +0.0660981214 counts/(kg day)
+POS_02 : t =  2.15620008 keVee | weight = +0.0575567640 counts/(kg day)
+POS_03 : t =  3.33943159 keVee | weight = +0.0457843573 counts/(kg day)
+POS_04 : t =  4.88291044 keVee | weight = +0.0232653820 counts/(kg day)
+POS_05 : t =  7.19992595 keVee | weight = +0.0073352794 counts/(kg day)
+NEG_00 : t =  1.56169104 keVee | weight = -0.0324681930 counts/(kg day)
+NEG_01 : t =  2.72416172 keVee | weight = -0.0334467931 counts/(kg day)
+NEG_02 : t =  4.03179903 keVee | weight = -0.0205460776 counts/(kg day)
+NEG_03 : t =  5.99493685 keVee | weight = -0.0109202026 counts/(kg day)
+
+--- [5] 30-BIN CERTIFIED DUAL WEIGHTS w_i (keVee) & SPARSE MODEL PREDICTIONS ---
+Idx | Bin | Dual_Weight_w_i | Pred_Sparse | Obs_Amp | Std_Resid
+00 | D00 | -17.2608531757 | +0.028325 | +0.025661 | +0.59836
+01 | D01 | +30.8627062422 | +0.016552 | +0.019819 | -0.88624
+02 | D02 | +45.3061054637 | +0.016292 | +0.018150 | -0.80970
+03 | D03 | +60.1701378755 | +0.015556 | +0.018914 | -1.25452
+04 | D04 | +65.8390492147 | +0.013529 | +0.016483 | -1.23062
+05 | D05 | -0.1827842729 | +0.011066 | +0.011059 | +0.00322
+06 | D06 | +85.5342695688 | +0.008863 | +0.011126 | -1.22775
+07 | D07 | -95.0205062839 | +0.006704 | +0.004381 | +1.31016
+08 | D08 | +37.3734956679 | +0.004610 | +0.005494 | -0.50855
+09 | D09 | +198.0899432081 | +0.002980 | +0.007094 | -2.51839
+10 | D10 | -76.1999205574 | +0.002023 | +0.000417 | +0.98272
+11 | D11 | -0.0300000000 | +0.001590 | +0.001599 | -0.00844
+12 | A00 | -7.3357019131 | -0.003125 | -0.006588 | +0.44421
+13 | A01 | -83.0561128051 | +0.018290 | -0.001764 | +3.60156
+14 | A02 | -37.6573723228 | +0.013214 | +0.005848 | +1.46971
+15 | A03 | -28.0793530867 | +0.007406 | +0.003062 | +0.97493
+16 | A04 | -53.3752024693 | +0.003302 | -0.003619 | +1.69446
+17 | A05 | -22.0269695598 | +0.000260 | -0.002877 | +0.73483
+18 | C00 | -1.2954561509 | -0.013123 | -0.014442 | +0.11587
+19 | C01 | -18.9653887406 | +0.002880 | -0.011639 | +1.46469
+20 | C02 | -0.8170736192 | +0.025484 | +0.024874 | +0.06220
+21 | C03 | -15.9211988944 | +0.012771 | +0.001957 | +1.15809
+22 | C04 | -12.8268468168 | +0.017390 | +0.008514 | +0.94140
+23 | C05 | -25.1704754386 | +0.010648 | -0.002847 | +1.62663
+24 | C06 | -6.3048772974 | +0.005740 | +0.001794 | +0.43979
+25 | C07 | -7.7234848256 | +0.008213 | +0.003921 | +0.50870
+26 | C08 | +1.0923030734 | +0.006089 | +0.006575 | -0.06357
+27 | C09 | -4.6485435011 | +0.000769 | -0.001554 | +0.28791
+28 | C10 | -14.0807886984 | -0.001164 | -0.008726 | +0.90822
+29 | C11 | -1.0080614999 | +0.000353 | -0.000226 | +0.06941
+
+--- [6] READING-ERROR HYPERCUBE CHECK (+/-0.00001 on all 30 centers & stds) ---
+[BOX WORST-CASE] Fixed w_main global lower bound    : 0.06998130 counts/(kg day)
+[BOX WORST-CASE] Minimax w_box global lower bound   : 0.07331096 counts/(kg day) (>> 0.010)
+[BOX WORST-CASE] Adversarial corner sparse feasible : 0.07352229 (quad chi2=43.772972)
+[BOX FAVORABLE]  Tight-error corner lower bound     : 0.12434406 counts/(kg day)
+[BOX FAVORABLE]  Tight-error corner sparse feasible : 0.12975606 (quad chi2=43.772972)
+
+--- [7] DETECTOR RESOLUTION CONTROLS (+/-5% SCALE & TRUE-ENERGY WIDTH sigma(t)) ---
+[RES -5% (0.95x)] Continuous LB = 0.13198392 | Sparse feasible UB = 0.13528303 (quad chi2=43.772972)
+[RES +5% (1.05x)] Continuous LB = 0.06828344 | Sparse feasible UB = 0.06858011 (quad chi2=43.772972)
+[GRID-4001 DIFF RES D=0.95, A=C=1.05] Grid dual LB = 0.12907536 (NNLS chi2=49.6702)
+[GRID-4001 DIFF RES D=1.05, A=C=0.95] Grid dual LB = 0.05673764 (NNLS chi2=48.6008)
+ANAIS true-energy width root sigma_A(t)=0 at t_zero = 0.04479158 keVee (unphysical for t <= t_zero)
+[GRID sigma(t) | t in [0.05, 20] (exclude sigma_A<=0)] Grid LB=0.793487 | Feasible UB=0.802462 (chi2=43.6923, NNLS_chi2=58.44)
+[GRID sigma(t) | t in [0.50, 20] (sub-threshold cut) ] Grid LB=0.795109 | Feasible UB=0.798115 (chi2=43.7482, NNLS_chi2=58.63)
+[GRID sigma(t) | t in [1.00, 20] (calibrated ROI>=1) ] Grid LB=5.142949 | Feasible UB=5.169124 (chi2=43.7271, NNLS_chi2=68.76)
+[GRID sigma(t) | t in [0.00, 20] (ANAIS prop <1 keV) ] Grid LB=0.818354 | Feasible UB=0.820820 (chi2=43.7507, NNLS_chi2=58.51)
+[GRID sigma(t) | t in [0.00, 20] (floor sigma(1.0))  ] Grid LB=0.598099 | Feasible UB=0.601552 (chi2=43.7363, NNLS_chi2=57.25)
