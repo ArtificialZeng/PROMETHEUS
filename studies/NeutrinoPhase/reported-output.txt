@@ -1,0 +1,75 @@
+=== [1] RAW DATA INTEGRITY & PERIODIC SEAM AUDIT ===
+File: nu01_raw.txt
+Canonical payload SHA256: 1f024c8dbef384486f9c6520d384dee6c79576ca38fa0469c0eeabd0ddcc4247 (VERIFIED)
+Block NUFIT_TByes-NO  : rows=73, upstream_sha=ae447139816ed88d27b68620b3a7c576d5ca2ce1a58eb4a5555a72e10bb29e69
+Block NUFIT_TByes-IO  : rows=73, upstream_sha=5c85a0b87b836809d851067732e5e8b88cc153cb0a4c8b5bd120f9de84f6eb27
+Block NUFIT_TBoff-NO  : rows=73, upstream_sha=4d3532a625073b95f6be5538d3894a38cae77e464b88ee957505d6b75413d8ba
+Block NUFIT_TBoff-IO  : rows=73, upstream_sha=a85941762a81c31f80f00cb029d3129209e44f9aeaec81b67111cd4c8a527f9b
+Block BARI_1D_ALL     : rows=90, upstream_sha=e762a7ee3facc0e4750afad1ea5c2af8d831f610aba071cf4036dace22d4b4d1
+NuFIT_TByes : seam_diff_NO=+0.000000e+00, seam_diff_IO=+0.000000e+00, header_offset=14.229130
+Bari_1D_ALL : seam_diff_NO=-2.000000e-05, seam_diff_IO=-1.000000e-05, header_offset=15.339022
+NuFIT_TBoff : seam_diff_NO=+0.000000e+00, seam_diff_IO=+0.000000e+00, header_offset=4.996346
+
+=== [2] MAIN TEST: y = 0, s = sin(10 deg) = 0.173648177667 ===
+
+--- Dataset: NuFIT_TByes ---
+[pwl   ] T_base=14.229130 | T=28.496128 (dT=+14.266998) | NO: 0.385258 (0.354031+0.031226 @ -178.2416 deg) | IO: 28.881385 (25.002000+3.879385 @ -20.0000 deg)
+[spline] T_base=14.227080 | T=28.513901 (dT=+14.286821) | NO: 0.366057 (0.328132+0.037925 @ -178.0621 deg) | IO: 28.879958 (24.865501+4.014458 @ -20.3604 deg)
+[pchip ] T_base=14.229130 | T=28.514140 (dT=+14.285010) | NO: 0.365982 (0.322854+0.043128 @ -177.9334 deg) | IO: 28.880121 (24.870679+4.009442 @ -20.3471 deg)
+[grid  ] T_base=14.229130 | T=28.464921 (dT=+14.235791) | NO_node=0.416464 @ -180.0000 deg | IO_node=28.881385 @ -20.0000 deg
+[PWL branches] NO(br0=7.215664@-7.898d, brPi=0.385258@-178.242d) | IO(br0=28.881385@-20.000d, brPi=29.302964@-161.976d)
+
+--- Dataset: Bari_1D_ALL ---
+[pwl   ] T_base=15.348122 | T=29.019668 (dT=+13.671546) | NO: 1.626660 (1.386347+0.240313 @ 184.8832 deg) | IO: 30.646328 (27.410582+3.235746 @ 198.2016 deg)
+[spline] T_base=15.339549 | T=29.024451 (dT=+13.684901) | NO: 1.619683 (1.393523+0.226160 @ 184.7369 deg) | IO: 30.644134 (27.561406+3.082728 @ 197.7513 deg)
+[pchip ] T_base=15.348122 | T=29.024384 (dT=+13.676262) | NO: 1.619666 (1.393171+0.226495 @ 184.7404 deg) | IO: 30.644050 (27.562553+3.081496 @ 197.7477 deg)
+[grid  ] T_base=15.348122 | T=29.005733 (dT=+13.657611) | NO_node=1.640595 @ 186.0678 deg | IO_node=30.646328 @ 198.2016 deg
+[PWL branches] NO(br0=9.765616@351.911d, brPi=1.626660@184.883d) | IO(br0=31.608587@339.261d, brPi=30.646328@198.202d)
+
+--- Dataset: NuFIT_TBoff ---
+[pwl   ] T_base= 4.996346 | T=15.370087 (dT=+10.373741) | NO: 0.338749 (0.335581+0.003168 @ -179.4400 deg) | IO: 15.708836 (12.989410+2.719426 @ -16.6400 deg)
+[spline] T_base= 4.995492 | T=15.363014 (dT=+10.367522) | NO: 0.328279 (0.318038+0.010242 @ -178.9931 deg) | IO: 15.691293 (12.893937+2.797357 @ -16.8838 deg)
+[pchip ] T_base= 4.996346 | T=15.356301 (dT=+10.359955) | NO: 0.334386 (0.327333+0.007053 @ -179.1644 deg) | IO: 15.690687 (12.885181+2.805506 @ -16.9091 deg)
+[grid  ] T_base= 4.996346 | T=15.389913 (dT=+10.393567) | NO_node=0.341916 @ -180.0000 deg | IO_node=15.731829 @ -15.0000 deg
+[PWL branches] NO(br0=4.626617@-5.000d, brPi=0.338749@-179.440d) | IO(br0=15.708836@-16.640d, brPi=20.230987@-163.518d)
+
+Bari seam/grid sensitivity spread across 6 variants (PWL): 2.699301e-04
+MAIN CLAIM VERDICT: PASS (NuFIT_TByes T=28.496128, Bari_1D_ALL T=29.019668)
+
+=== [3] SECONDARY ANALYSIS A: CRITICAL s > 0 AT FIXED y = 0 ===
+NuFIT_TByes  [PWL]: T(s->0+)=32.688416, T(s->inf)=14.229130, strictly_decreasing=True
+IO branch switch pi->0 at s=0.13300796 (arcsin=7.6434 deg), chi2=30.704448, deg_jump: -168.9194 -> -12.9090
+[pwl   ] s_crit(T=25) = 0.25000853 (arcsin = 14.4780 deg)
+[spline] s_crit(T=25) = 0.25037548 (arcsin = 14.4997 deg)
+[pchip ] s_crit(T=25) = 0.25047523 (arcsin = 14.5056 deg)
+Bari_1D_ALL  [PWL]: T(s->0+)=32.406387, T(s->inf)=15.348122, strictly_decreasing=True
+IO branch switch pi->0 at s=0.24203832 (arcsin=14.0069 deg), chi2=28.080782, deg_jump: 211.3553 -> 323.5950
+[pwl   ] s_crit(T=25) = 0.27772412 (arcsin = 16.1244 deg)
+[spline] s_crit(T=25) = 0.27753560 (arcsin = 16.1132 deg)
+[pchip ] s_crit(T=25) = 0.27753237 (arcsin = 16.1130 deg)
+NuFIT_TBoff  [PWL]: T(s->0+)=18.923214, T(s->inf)=4.996346, strictly_decreasing=True
+[pwl   ] T=25 never reached on s > 0.
+[spline] T=25 never reached on s > 0.
+[pchip ] T=25 never reached on s > 0.
+Discrete-grid artifact check (Bari 90-node lacks pi): T_grid(s=0.03)=31.789602 -> T_grid(s=1e-3)=26.353192
+JOINT MAIN INTERVAL (T>=25 for both main fits, PWL): s in (0, 0.25000853] (arcsin <= 14.4780 deg)
+
+=== [4] SECONDARY ANALYSIS B: ADMISSIBLE y IN [-1, 1] AT s = sin(10 deg) ===
+[pwl   ] NuFIT_TByes: [-0.16724336, +1.0] | Bari_1D_ALL: [-0.27337229, +1.0] | JOINT: [-0.16724336, +1.0] (contains 0: True)
+[spline] NuFIT_TByes: [-0.16675947, +1.0] | Bari_1D_ALL: [-0.27283046, +1.0] | JOINT: [-0.16675947, +1.0] (contains 0: True)
+[pchip ] NuFIT_TByes: [-0.16663632, +1.0] | Bari_1D_ALL: [-0.27280956, +1.0] | JOINT: [-0.16663632, +1.0] (contains 0: True)
+y=-0.167243: NO new fit cost -> NuFIT_TByes=0.208491, Bari_1D_ALL=0.838293
+y=+0.000000: NO new fit cost -> NuFIT_TByes=0.385258, Bari_1D_ALL=1.625330
+y=+0.250000: NO new fit cost -> NuFIT_TByes=1.413794, Bari_1D_ALL=3.368692
+y=+0.500000: NO new fit cost -> NuFIT_TByes=3.325480, Bari_1D_ALL=5.878974
+y=+1.000000: NO new fit cost -> NuFIT_TByes=10.283957, Bari_1D_ALL=13.612851
+
+=== [5] QUANTITATIVE PHYSICAL COUNTEREXAMPLES ===
+CE-5A (L=295km 3nu matter appearance, true NO delta=pi, 10-deg equiv sigma_P=0.003044): NuFIT_TByes T=17.065506 (<25), Bari_1D_ALL T=17.568738 (<25)
+CE-5B (Ordering-blind von Mises 2(1-cos delta)/s^2 at delta=0): NuFIT_TByes T=21.783408 (<25), Bari_1D_ALL T=21.967767 (<25)
+CE-5C (2D octant-phase correlation k_g=k_n=3.0 hidden by 1D marginalization): 2D joint T_NuFIT=22.496128 (<25), 2D joint T_Bari=23.019668 (<25)
+CE-5D (Prior double-counting at s=sin(19 deg)): true independent T=22.030624 (<25) vs double-counted +5.0 prior T=27.030624 (>=25 false pass)
+
+=== [6] AUTOMATED SELF-CHECK SUITE ===
+[SELF-CHECK PASS] Analytical vs segment-Brent max diff = 1.116e-14
+[SELF-CHECK PASS] All 12 automated mathematical, numerical, and physical assertions succeeded.

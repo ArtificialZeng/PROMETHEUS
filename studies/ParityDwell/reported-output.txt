@@ -1,0 +1,48 @@
+=== MT01 / 01 VERIFICATION SUITE CONSOLE LOG ===
+Script SHA256           : ee60b7fb186733d2875a2afa562458a75469cf6005353efa50542d66d1cb2cbb
+Input file              : mt01_raw.txt (16675 bytes)
+Input SHA256 (file)     : de21260a38f548c38920f559b8e595d14f7a6544c0503cd9b1db26c4563bf726
+Input SHA256 (stripped) : cf57851e202c1d03c6a1e267211e94807769fed7cdd962966172c7ca928b5ed2
+Header PDF SHA256       : 6fd9ebba3ef7ff8e502e7278034344c8a738954fb5b655b16e53d45bb1e4fbf5
+Header RGB SHA256       : cc8cf2905553d9261b1908def65878759649e7746dfe0e8b287383b962829a1a
+MASK P / MASK K pixels  : 24788 / 12195
+
+--- GEOMETRIC CALIBRATION & NATIVE BIN DECODING ---
+Y-axis 19-tick exact y0 : [1644.420, 1644.995] px
+Y-axis 19-tick exact S  : [271.830, 272.220] px/decade
+X-axis Edge0 center     : [3439.9550, 3440.0525] px
+Native bin width (px)   : [27.89475, 27.89975] px
+Native bin width (t0=0) : 4.8814 s (Edge20=97.63 s < 100 s; Edge30=146.44 s)
+Nominal 30 visible bins : [81, 49, 38, 15, 22, 14, 18, 15, 8, 5, 10, 5, 3, 4, 5, 1, 2, 5, 0, 6, 2, 3, 1, 2, 0, 2, 3, 1, 2, 1] (sum=323)
+Compatible 324-sum sets : V1=6, V2=15, V3=19, OuterBox=35
+13-bin min counts       : [127, 15, 14, 15, 5, 5, 4, 1, 5, 6, 3, 2, 9]
+13-bin max counts       : [169, 76, 54, 41, 23, 18, 12, 8, 7, 8, 6, 3, 14]
+Equivalence classes     : 663 (A,S) pairs; 17064 (n0,A,S) triples
+
+--- DIRECT REFITTED PARAMETRIC BOOTSTRAPS (B = 200,000 EACH) ---
+Case: Nominal-Proportional (81,49,38,tail=1) -> n13=[132, 54, 37, 31, 13, 14, 7, 5, 6, 6, 5, 3, 11]
+[cont       seed=20260603] tau_hat=28.2520s | D_obs=35.8324 (D_22s=56.8919) | exceed=44/200000 | p=0.000220 +- 0.000033 | 99% CI=[0.000144, 0.000321]
+[geom_right seed=20260603] tau_hat=28.2520s | D_obs=35.8324 (D_22s=56.8919) | exceed=44/200000 | p=0.000220 +- 0.000033 | 99% CI=[0.000144, 0.000321]
+[geom_left  seed=20260604] tau_hat=28.0904s | D_obs=37.5573 (D_22s=57.6242) | exceed=19/200000 | p=0.000095 +- 0.000022 | 99% CI=[0.000048, 0.000167]
+Case: Strict-V1-MinDeviance (81, 50, 38, 0) -> n13=[131, 56, 39, 27, 17, 12, 8, 6, 5, 6, 5, 3, 9]
+[cont       seed=20260603] tau_hat=27.4912s | D_obs=27.0916 (D_22s=43.7461) | exceed=1217/200000 | p=0.006085 +- 0.000174 | 99% CI=[0.005646, 0.006547]
+[geom_right seed=20260603] tau_hat=27.4912s | D_obs=27.0916 (D_22s=43.7461) | exceed=1217/200000 | p=0.006085 +- 0.000174 | 99% CI=[0.005646, 0.006547]
+[geom_left  seed=20260604] tau_hat=27.3303s | D_obs=28.6699 (D_22s=44.4282) | exceed=662/200000 | p=0.003310 +- 0.000128 | 99% CI=[0.002988, 0.003655]
+Case: OuterBox-GlobalMinDev (80, 50, 39, 0) -> n13=[130, 57, 39, 27, 17, 12, 8, 6, 5, 6, 5, 3, 9]
+[cont       seed=20260603] tau_hat=27.5233s | D_obs=26.1444 (D_22s=42.9809) | exceed=1719/200000 | p=0.008595 +- 0.000206 | 99% CI=[0.008073, 0.009141]
+[geom_right seed=20260603] tau_hat=27.5233s | D_obs=26.1444 (D_22s=42.9809) | exceed=1719/200000 | p=0.008595 +- 0.000206 | 99% CI=[0.008073, 0.009141]
+[geom_left  seed=20260604] tau_hat=27.3620s | D_obs=27.6788 (D_22s=43.6128) | exceed=942/200000 | p=0.004710 +- 0.000153 | 99% CI=[0.004325, 0.005119]
+
+--- SIMULTANEOUS 99% FWER CERTIFICATE COVERING ALL RECONSTRUCTIONS & PARTITIONS ---
+Cont & Geom-Right (663 classes, B_mix=600000, M_sup=3.0000): sup p_est=0.008336, simultaneous 99.5% FWER upper=0.009198 [at A=315, S=719, tau=27.5233s, D_min=26.1444, meta=(80, 50, 39, 0)]
+Geom-Left (17064 classes, B_mix=600000, M_sup=3.0060): sup p_est=0.004959, simultaneous 99.5% FWER upper=0.005796 [at key=(130, 315, 719), tau=27.3620s, D_min=27.6788, meta=(80, 50, 39, 0)]
+Combined 99.0% simultaneous FWER upper bound across ALL models & inputs: 0.009198 < 0.01
+
+--- SENSITIVITY & PHYSICAL COUNTEREXAMPLE SUMMARY ---
+Native 31-bin (no rebinning, B=100,000): tau_hat=27.3045s, D_obs=69.2125, p_boot=0.000020
+20s 7-bin min-deviance (B=100,000)     : tau_hat=28.1925s, D_min=13.7591, p_boot=0.020160
+Counterexample 1 (Alternating 2-state Markov, w=0.486): tau_+=11.14s, tau_-=43.28s -> D=3.8662 (chi2_df10 p=0.9532)
+Counterexample 2 (9-trace equal-W Poisson mix, 2 fast + 7 slow)         : tau_f=11.99s, tau_s=46.94s -> D=7.9963 (chi2_df10 p=0.6292)
+
+[SELF-CHECK] ALL ASSERTIONS PASSED.
+[VERDICT] PASS (SINGLE-EXPONENTIAL I.I.D. COMPLETE-INTERVAL HYPOTHESIS REJECTED AT LOCKED THRESHOLD 0.01)

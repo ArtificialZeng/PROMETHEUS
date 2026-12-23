@@ -1,0 +1,113 @@
+======================================================================================
+[1] RAW INPUT HASHES & LOW-Z COVARIANCE MATRIX AUDIT
+
+SHA-256(MEAN_RAW) : 3b83e5ac3a34d857bf3b08379be42b7fea5c4724a578093df19617d2f1518692
+SHA-256(COV_RAW)  : 026c799b3e8897f21c4650efc8178b210045703b260e9441fbbe7ced78adbdd4
+7x7 Low-z SPD     : min_eig=5.78998687e-03, max_eig=1.90485204e-01
+Drop z=0.295 (BGS)        : dim=6, min_eig=1.99436553e-02, max_eig=1.90485204e-01
+Drop z=0.510 (LRG1)       : dim=5, min_eig=5.78998687e-03, max_eig=1.18049954e-01
+Drop z=0.706 (LRG2)       : dim=5, min_eig=5.78998687e-03, max_eig=1.90485204e-01
+Drop z=0.934 (LRG3+ELG1)  : dim=5, min_eig=5.78998687e-03, max_eig=1.90485204e-01
+
+======================================================================================
+[2] LEAVE-ONE-GROUP-OUT HYPOTHESIS TESTS & 95% ONE-SIDED LOWER BOUNDS
+Primary: UI-Omnibus-HW (controls epoch, channel & GM-GLS selection jointly)
+Secondary (conditional): Single-contrast guarded GM-Fieller & Round-1 UI-HW
+
+[ALL_4 (no-drop baseline)] (d=7, m_omni=16, m_R1=11)
+PRIMARY UI-Omnibus-HW : Z_max(1.00)=+4.1883 (crit=2.6157, SVH(0.934))
+Z_max(1.05)=+0.9361 (crit=2.6182, p_HW<=1.00000, SVH(0.934)) => gamma_95=1.023920
+Audit Round-1 UI-HW   : Z_max(1.05)=+0.9361 (crit=2.5220, p_HW<=0.97284, SVH(0.934)) => gamma_95=1.025391
+Secondary GM-Fieller  : Z_GM (1.00)=+3.8503, Z_GM(1.05)=+0.0413 (crit=1.6449, p=0.48352) => gamma_95_cond=1.028628
+
+[Drop z=0.295 (BGS)] (d=6, m_omni=12, m_R1=11)
+PRIMARY UI-Omnibus-HW : Z_max(1.00)=+3.1800 (crit=2.5411, SMH(0.706->0.934))
+Z_max(1.05)=+0.0224 (crit=2.5429, p_HW<=1.00000, SMH(0.706->0.934)) => gamma_95=1.009940
+Audit Round-1 UI-HW   : Z_max(1.05)=+0.0224 (crit=2.5161, p_HW<=1.00000, SMH(0.706->0.934)) => gamma_95=1.010352
+Secondary GM-Fieller  : Z_GM (1.00)=+2.0292, Z_GM(1.05)=-1.9246 (crit=1.6449, p=0.97286) => gamma_95_cond=1.004775
+
+[Drop z=0.510 (LRG1)] (d=5, m_omni=9, m_R1=7)
+PRIMARY UI-Omnibus-HW : Z_max(1.00)=+4.1883 (crit=2.3732, SVH(0.934))
+Z_max(1.05)=+0.9361 (crit=2.3758, p_HW<=0.67493, SVH(0.934)) => gamma_95=1.027647
+Audit Round-1 UI-HW   : Z_max(1.05)=+0.9361 (crit=2.3309, p_HW<=0.61418, SVH(0.934)) => gamma_95=1.028337
+Secondary GM-Fieller  : Z_GM (1.00)=+4.0066, Z_GM(1.05)=+0.3909 (crit=1.6449, p=0.34795) => gamma_95_cond=1.032389
+
+[Drop z=0.706 (LRG2)] (d=5, m_omni=9, m_R1=7)
+PRIMARY UI-Omnibus-HW : Z_max(1.00)=+4.1883 (crit=2.3706, SVH(0.934))
+Z_max(1.05)=+0.9361 (crit=2.3735, p_HW<=0.67384, SVH(0.934)) => gamma_95=1.027685
+Audit Round-1 UI-HW   : Z_max(1.05)=+0.9361 (crit=2.3262, p_HW<=0.60997, SVH(0.934)) => gamma_95=1.028409
+Secondary GM-Fieller  : Z_GM (1.00)=+3.9321, Z_GM(1.05)=+0.3878 (crit=1.6449, p=0.34908) => gamma_95_cond=1.032004
+
+[Drop z=0.934 (LRG3+ELG1)] (d=5, m_omni=9, m_R1=7)
+PRIMARY UI-Omnibus-HW : Z_max(1.00)=+2.0316 (crit=2.3666, GM_GLS_pooled)
+Z_max(1.05)=-0.6953 (crit=2.3694, p_HW<=1.00000, SVH(0.706)) => gamma_95=1.000000
+Audit Round-1 UI-HW   : Z_max(1.05)=-0.6953 (crit=2.3280, p_HW<=1.00000, SVH(0.706)) => gamma_95=1.000000
+Secondary GM-Fieller  : Z_GM (1.00)=+2.0316, Z_GM(1.05)=-0.9944 (crit=1.6449, p=0.83999) => gamma_95_cond=1.006296
+
+======================================================================================
+[3] ROUND-1 DEFECT DEMONSTRATION: UNGUARDED FIELLER DENOMINATOR COUNTEREXAMPLE
+
+Deterministic Point (L_hat=-0.80, U_hat=0.10) with sigma_L=0.2877, sigma_U=0.3070:
+Exact pivotal T_GM(1.05) = -2.0945 <= 1.6449 (accepts gamma=1.05 by >3.7 sigma)")
+denom = U_hat^2 - z95^2*var_U = -0.245031 (< 0 => Round 1 assert crashes!)
+Unasserted Round-1 root  = 1.669839 (> 1.05 => SPURIOUS FALSE REJECTION!)
+Guarded Round-2 bound    = 1.000000 (exact Neyman infimum = 1.000000)
+
+======================================================================================
+[4] CERTIFIED REAL-ANALYTIC C^inf COUNTEREXAMPLES (EXACT BOUND <= 1.049 < 1.05)
+
+[Counterexample 1: Worst-Case Drop z=0.934] Analytic speed-ratio bound <= 1.049000 (grid check=1.049000)
+Analytic ||u''||_inf <= 252872.30, deterministic trapz max|dJ| <= 1.512e-07
+Drop z=0.934: chi2_num=0.782544, err_cert=3.944e-07 => CERTIFIED chi2 <= 0.782545 (d <= 0.8846s < 1.6449s, NP power <= 0.2236)
+
+[Counterexample 2: Universal Single History for ALL_4 & ALL 4 LOO Subsets] Analytic bound <= 1.049000 (grid check=1.049000)
+Analytic ||u''||_inf <= 395500.69, deterministic trapz max|dJ| <= 2.364e-07
+ALL_4 (no-drop baseline)  : chi2 <= 1.725507 (err=1.21e-06), d <= 1.3136s < 1.6449s, max NP power at y_obs <= 0.3702
+Drop z=0.295 (BGS)        : chi2 <= 1.224581 (err=1.04e-06), d <= 1.1066s < 1.6449s, max NP power at y_obs <= 0.2952
+Drop z=0.510 (LRG1)       : chi2 <= 1.393278 (err=8.11e-07), d <= 1.1804s < 1.6449s, max NP power at y_obs <= 0.3212
+Drop z=0.706 (LRG2)       : chi2 <= 1.510734 (err=5.67e-07), d <= 1.2291s < 1.6449s, max NP power at y_obs <= 0.3388
+Drop z=0.934 (LRG3+ELG1)  : chi2 <= 1.047926 (err=1.21e-06), d <= 1.0237s < 1.6449s, max NP power at y_obs <= 0.2672
+
+======================================================================================
+[5] MONTE CARLO COVERAGE & POST-SELECTION AUDIT (N=200,000, SEED=20261223)
+
+--- Audit 5A: Primary UI-Omnibus-HW, Zero-Mean Envelope & Post-Hoc Selection ---
+[ALL_4 (no-drop baseline)]
+UI-Omnibus-HW : bnd_rej=0.01507 (inf_rej=0.01507, cov=0.98493, SE=0.00027), zero_env=0.04393, q95=2.1485<=crit=2.6182
+GM-Fieller    : bnd_rej=0.05003 (cov=0.94997, SE=0.00049) | Post-hoc max(R1_UI,GM) rej=0.05599 (SE=0.00051 > 0.05!)
+[Drop z=0.295 (BGS)]
+UI-Omnibus-HW : bnd_rej=0.02386 (inf_rej=0.02386, cov=0.97615, SE=0.00034), zero_env=0.04496, q95=2.2515<=crit=2.5429
+GM-Fieller    : bnd_rej=0.05103 (cov=0.94897, SE=0.00049) | Post-hoc max(R1_UI,GM) rej=0.06234 (SE=0.00054 > 0.05!)
+[Drop z=0.510 (LRG1)]
+UI-Omnibus-HW : bnd_rej=0.01949 (inf_rej=0.01949, cov=0.98051, SE=0.00031), zero_env=0.04507, q95=1.9827<=crit=2.3758
+GM-Fieller    : bnd_rej=0.04972 (cov=0.95028, SE=0.00049) | Post-hoc max(R1_UI,GM) rej=0.05434 (SE=0.00051 > 0.05!)
+[Drop z=0.706 (LRG2)]
+UI-Omnibus-HW : bnd_rej=0.02048 (inf_rej=0.02048, cov=0.97952, SE=0.00032), zero_env=0.04653, q95=2.0040<=crit=2.3735
+GM-Fieller    : bnd_rej=0.05013 (cov=0.94987, SE=0.00049) | Post-hoc max(R1_UI,GM) rej=0.05575 (SE=0.00051 > 0.05!)
+[Drop z=0.934 (LRG3+ELG1)]
+UI-Omnibus-HW : bnd_rej=0.02125 (inf_rej=0.02125, cov=0.97875, SE=0.00032), zero_env=0.04444, q95=2.0156<=crit=2.3694
+GM-Fieller    : bnd_rej=0.05020 (cov=0.94979, SE=0.00049) | Post-hoc max(R1_UI,GM) rej=0.05563 (SE=0.00051 > 0.05!)
+
+--- Audit 5B: Coverage under Smooth C^inf Universal Counterexample (u_univ in U_0(1.05)) ---
+ALL_4 (no-drop baseline)  : UI-Omnibus-HW rej=0.00345 (empirical coverage=0.99655 >= 0.95)
+Drop z=0.295 (BGS)        : UI-Omnibus-HW rej=0.00081 (empirical coverage=0.99918 >= 0.95)
+Drop z=0.510 (LRG1)       : UI-Omnibus-HW rej=0.00668 (empirical coverage=0.99331 >= 0.95)
+Drop z=0.706 (LRG2)       : UI-Omnibus-HW rej=0.00707 (empirical coverage=0.99293 >= 0.95)
+Drop z=0.934 (LRG3+ELG1)  : UI-Omnibus-HW rej=0.00074 (empirical coverage=0.99926 >= 0.95)
+
+--- Audit 5C: Low-SNR Coasting Null u(tau)=0.08 Audit of Round-1 vs Round-2 Fieller ---
+Coasting null u(tau)=0.08 (Gamma=1.00 <= 1.05, N=200,000):
+Round-1 assert(denom>0) crash rate    : 0.88905 (88.91% crash!)
+Round-1 unasserted root > 1.05 rate   : 0.05867 (> 0.05 coverage violation!)
+Round-2 guarded Neyman bound > 1.05   : 0.04826 (SE=0.00048, coverage=1.0-0.04826=0.95174 >= 0.95)
+
+======================================================================================
+[6] DIAGNOSTIC INVARIANCE & FINAL PRIMARY VERDICT
+
+Stat-only Table IV diagnostic (UI-Omnibus-HW): Drop 0.295=1.011128, Drop 0.934=1.000000 (both << 1.05)
+Primary UI-Omnibus-HW LOO 95% lower bounds : [1.00994, 1.027647, 1.027685, 1.0]
+Worst-case Primary LOO lower bound         : 1.000000 (Drop z=0.934) <= 1.05
+Best-case  Primary LOO lower bound         : 1.027685 (Drop z=0.706) <= 1.05
+Conditional Secondary GM-Fieller worst LOO : 1.004775 (Drop z=0.295) <= 1.05
+FINAL PRIMARY VERDICT                      : THRESHOLD NOT MET
+ALL SELF-CHECKS PASSED IN 137.94 SECONDS.
