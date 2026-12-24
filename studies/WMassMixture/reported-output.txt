@@ -1,0 +1,71 @@
+WM01 STRESS TEST VERIFICATION REPORT
+CDF source: arXiv:2308.09417v1 (SHA256: efc13a495cb322af16e8bec12683c294035837acd51a27c4728434e8fb70ad5f)
+CMS source: arXiv:2412.13872v2 (SHA256: 6d50c3808c7a596d691b7e6dea637f237c50c3937806c2241555af2c00c81deb)
+
+1. SINGLE-SCHEME, PAIRWISE & EXTREME-CORRELATION EVALUATIONS (CMS ORIG)
+Uniform rho = -1:
+CT18 | delta =  70.2 MeV | std = 21.965655 MeV | ratio =  3.195898
+MSHT20 | delta =  63.0 MeV | std = 17.942687 MeV | ratio =  3.511180
+NNPDF3.1 | delta =  74.0 MeV | std = 15.852445 MeV | ratio =  4.668050
+NNPDF4.0 | delta =  86.7 MeV | std = 16.062690 MeV | ratio =  5.397602
+Equal-4 | mean  = 73.47 MeV | std = 20.058461 MeV | ratio =  3.663043 (within=328.4350, between=73.9069)
+Uniform rho = +0:
+CT18 | delta =  70.2 MeV | std = 18.952836 MeV | ratio =  3.703931
+MSHT20 | delta =  63.0 MeV | std = 15.774663 MeV | ratio =  3.993746
+NNPDF3.1 | delta =  74.0 MeV | std = 14.458907 MeV | ratio =  5.117952
+NNPDF4.0 | delta =  86.7 MeV | std = 14.867750 MeV | ratio =  5.831413
+Equal-4 | mean  = 73.47 MeV | std = 18.260528 MeV | ratio =  4.023706 (within=259.5400, between=73.9069)
+Uniform rho = +1:
+CT18 | delta =  70.2 MeV | std = 15.360013 MeV | ratio =  4.570309
+MSHT20 | delta =  63.0 MeV | std = 13.256696 MeV | ratio =  4.752315
+NNPDF3.1 | delta =  74.0 MeV | std = 12.915882 MeV | ratio =  5.729380
+NNPDF4.0 | delta =  86.7 MeV | std = 13.567977 MeV | ratio =  6.390046
+Equal-4 | mean  = 73.47 MeV | std = 16.265051 MeV | ratio =  4.517354 (within=190.6450, between=73.9069)
+Pairwise 50/50 mixtures at rho = (-1, -1, -1, -1):
+50/50 (CT18, MSHT20): mean = 66.60, std = 20.375844, ratio =  3.268576
+50/50 (CT18, NNPDF3.1): mean = 72.10, std = 19.248506, ratio =  3.745745
+50/50 (CT18, NNPDF4.0): mean = 78.45, std = 20.935914, ratio =  3.747149
+50/50 (MSHT20, NNPDF3.1): mean = 68.50, std = 17.800843, ratio =  3.848132
+50/50 (MSHT20, NNPDF4.0): mean = 74.85, std = 20.746024, ratio =  3.607920
+50/50 (NNPDF3.1, NNPDF4.0): mean = 80.35, std = 17.174909, ratio =  4.678336
+Equal-4 over all 16 corners rho in {-1,+1}^4: min = 3.663042664, max = 4.517354495
+
+1. MAIN TEST: EXACT GLOBAL LOWER BOUND ON SIMPLEX x [-1, 1]^4
+Minimizer face       : vertex(CT18), rho* = (-1, -1, -1, -1)
+Optimal weights w*   : ['1', '0', '0', '0'] = [1.0, 0.0, 0.0, 0.0]
+Exact min ratio^2    : 18252/1787 = 10.213766088416
+Exact global min Z   : 3.195898322603 (threshold = 3.000000000000 -> SUPPORTED)
+Convex QP KKT slacks : ['0.000000 (0)', '99.458511 (4443309/44675)', '2747.353800 (122738031/44675)', '1828.688394 (81696654/44675)']
+Interior edge min (MSHT20, NNPDF4.0): w2 = 0.19497339 (1341577/6880821), ratio = 3.391072469
+Interior edge min (NNPDF3.1, NNPDF4.0): w2 = 0.23261264 (302449/1300226), ratio = 4.585387026
+Rational B&B check   : 161 sub-simplices certified Z >= 3.147106151 > 3.0
+Global upper bound Z : 6.390046207 (at NNPDF4.0, rho = +1)
+
+1. SENSITIVITY A: HALF-UNIT LAST-DIGIT ROUNDING (+/- 0.05 MeV ON ALL 24 ENTRIES)
+Worst-case deltas    : [70.1, 62.9, 73.9, 86.6] MeV
+Minimizer face       : vertex(CT18), w* = [1.0, 0.0, 0.0, 0.0]
+Exact rounded min Z^2: 491401/48691 = 10.092234704566
+Exact rounded min Z  : 3.176827773828 (> 3.0 -> STILL SUPPORTED)
+Convex QP KKT slacks : [0.0, 96.870768, 2734.280078, 1844.414776]
+
+1. SENSITIVITY B: CMS SCALED PDF COLUMN REPLACEMENT
+Single CT18     (rho=-1): delta =  70.2 MeV | std = 21.965655 MeV | ratio =  3.195898
+Single MSHT20   (rho=-1): delta =  62.7 MeV | std = 18.539148 MeV | ratio =  3.382032
+Single NNPDF3.1 (rho=-1): delta =  72.0 MeV | std = 17.231657 MeV | ratio =  4.178356
+Single NNPDF4.0 (rho=-1): delta =  84.8 MeV | std = 18.536451 MeV | ratio =  4.574770
+Minimizer face       : edge(CT18,MSHT20), rho* = (-1, -1, -1, -1)
+Optimal weights w*   : ['1178918/1419425', '240507/1419425', '0', '0'] = [0.83056026, 0.16943974, 0.0, 0.0]
+Exact scaled min Z^2 : 2935194975/288432754 = 10.176358039420
+Exact scaled min Z   : 3.190040444794 (> 3.0 -> STILL SUPPORTED)
+Convex QP KKT slacks : [0.0, 0.0, 2056.94318, 879.317389]
+Scaled + +/-0.05 ulp : min Z = 3.170889824121 (> 3.0 -> STILL SUPPORTED)
+
+1. SENSITIVITY C: NON-PDF RESIDUAL CORRELATION THRESHOLD TO FLIP (Z < 3)
+Single CT18    : sigma_rem(CDF)=8.924685, sigma_rem(CMS)=8.879189 MeV -> flip at rho_rem < -0.410567543
+Single MSHT20  : sigma_rem(CDF)=8.751571, sigma_rem(CMS)=9.028289 MeV -> flip at rho_rem < -0.753432589
+Single NNPDF3.1: sigma_rem(CDF)=8.674676, sigma_rem(CMS)=8.944831 MeV -> flip at rho_rem < -2.301380961
+Single NNPDF4.0: sigma_rem(CDF)=8.675828, sigma_rem(CMS)=8.984987 MeV -> flip at rho_rem < -3.702268334
+Global mixture flip (CMS Original): rho_rem < -0.410247335375 (|rho_rem| > 0.410247335375)
+at edge(CT18,MSHT20) weights w = [0.97031737, 0.02968263, 0.0, 0.0], KKT slacks = [0.0, -0.0, 2480.2154, 1825.683]
+Global mixture flip (CMS Scaled)  : rho_rem < -0.380494563940 (|rho_rem| > 0.380494563940)
+at edge(CT18,MSHT20) weights w = [0.7238492, 0.2761508, 0.0, 0.0], KKT slacks = [0.0, 0.0, 1830.1439, 785.7845]
