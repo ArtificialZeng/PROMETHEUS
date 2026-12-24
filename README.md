@@ -14,10 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These eight studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These nine studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
+| [DAMA to ANAIS recoil transfer](studies/RecoilTransfer/README.md) | Conditional estimate | Reported minimum near 6.72 against a 4.6 cutoff. Code digest differs, replication pending. |
 | [W mass and proton structure](studies/WMassMixture/README.md) | Conditional bound | The smallest reported gap is 3.196 combined SDs with uncorrelated residuals. The source digest differs and reproduction is pending. |
 | [Annual modulation in three NaI experiments](studies/AnnualModulation/README.md) | Conditional estimate | A shared spectrum gives a reported lower bound near 0.097 counts/(kg day) for the opposite-sign component. The code digest differs from the report. |
 | [324 parity dwell times](studies/ParityDwell/README.md) | Pooled histogram | The single-rate test crosses the 1% cutoff with 10 s bins. With 20 s bins the decision changes. |
