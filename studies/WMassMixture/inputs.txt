@@ -1,0 +1,19 @@
+BEGIN WM01
+CDF / 2308.09417v1 / PDF SHA256 efc13a495cb322af16e8bec12683c294035837acd51a27c4728434e8fb70ad5f
+Tab 4 first five columns (PDF, D0, CDF, ATLAS, LHCb)
+CT18 14.9 13.4 10.0 12.2
+MSHT20 9.4 8.5 7.8 6.8
+NNPDF3.1 7.7 6.6 7.4 7.0
+NNPDF4.0 8.6 7.7 5.3 4.1
+Tab 13 first columns (PDF, CDF mass ± total)
+CT18 80432.0 ± 16.1
+MSHT20 80424.4 ± 12.2
+NNPDF3.1 80433.3 ± 10.9
+NNPDF4.0 80441.8 ± 11.6
+CMS / 2412.13872v2 / PDF SHA256 6d50c3808c7a596d691b7e6dea637f237c50c3937806c2241555af2c00c81deb
+Tab A.3 PDF scale mW ± total (PDF) then scaled if present; 80 followed by a space is the thousands grouping
+CT18 — 80 361.8 ± 10.0 (4.6)
+MSHT20 1.5 80 361.4 ± 10.0 (4.3) 80 361.7 ± 10.4 (5.1)
+NNPDF3.1 3.0 80 359.3 ± 9.5 (3.2) 80 361.3 ± 10.4 (5.3)
+NNPDF4.0 5.0 80 355.1 ± 9.3 (2.4) 80 357.0 ± 10.8 (6.0)
+END WM01
