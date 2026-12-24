@@ -1,0 +1,116 @@
+Python: 3.11.8 | NumPy: 2.1.3 | SciPy: 1.13.1
+Input file: dm02_raw.txt (869 bytes, SHA256=12ea0d48b7fc56bde5dcf460269c70b2c845b72683cd8e3d6b25b8f50e93c1f1)
+
+--- 1. VECTOR COORDINATE CALIBRATION & DAMA 10-BIN EXTRACTION ---
+Y-axis OLS: val = 4.230870635401e-04 * y_in + (-0.077194656811), max_abs_resid = 1.124e-06 cpd/kg/keVee
+X-axis OLS: keV = 1.834518861721e-02 * x_in + (-0.768015779192), max_abs_resid = 7.544e-05 keVee
+Bin | Path | Window(keVee) | x_bar | x_dot | mid(cpd/kg/keV) | se(cpd/kg/keV) | dot-mid(cpd/kg/keV) | L_2sigma | U_2sigma
+D0 | 555 | 1.0 -  1.5 | 1.25008 | 1.25000 | 0.02566108 | 0.00445152 | +1.028e-07 | 0.01675803 | 0.03456412
+D1 | 556 | 1.5 -  2.0 | 1.75001 | 1.75000 | 0.01981939 | 0.00368712 | +2.628e-07 | 0.01244515 | 0.02719363
+D2 | 557 | 2.0 -  2.5 | 2.24994 | 2.25000 | 0.01815007 | 0.00229508 | +5.759e-07 | 0.01355991 | 0.02274023
+D3 | 558 | 2.5 -  3.0 | 2.75004 | 2.75000 | 0.01891447 | 0.00267728 | +1.134e-06 | 0.01355991 | 0.02426904
+D4 | 559 | 3.0 -  3.5 | 3.24997 | 3.25000 | 0.01648262 | 0.00240000 | -9.854e-07 | 0.01168262 | 0.02128262
+D5 | 560 | 3.5 -  4.0 | 3.75007 | 3.75000 | 0.01105874 | 0.00212084 | -1.373e-06 | 0.00681705 | 0.01530042
+D6 | 561 | 4.0 -  4.5 | 4.25000 | 4.25000 | 0.01112618 | 0.00184356 | +7.232e-07 | 0.00743906 | 0.01481330
+D7 | 562 | 4.5 -  5.0 | 4.74993 | 4.75000 | 0.00438145 | 0.00177237 | -1.199e-07 | 0.00083672 | 0.00792618
+D8 | 563 | 5.0 -  5.5 | 5.25003 | 5.25000 | 0.00549433 | 0.00173864 | -3.293e-07 | 0.00201705 | 0.00897162
+D9 | 564 | 5.5 -  6.0 | 5.74996 | 5.75000 | 0.00709433 | 0.00163372 | -8.623e-07 | 0.00382689 | 0.01036178
+Max |dot - mid| read-off discrepancy: 1.373e-06 cpd/kg/keVee
+Inverse-variance weighted mean (diagnostic only): 1-6 keVee = 0.01075 +/- 0.00068, 2-6 keVee = 0.01006 +/- 0.00070 cpd/kg/keVee
+
+--- 2. QUENCHING & GAUSSIAN PROXY DOMAIN AUDIT ---
+ANAIS sigma_A(tA) = 0 critical visible energy: tA_crit = 0.044792 keVee
+Extrapolated Q_I(E) = 0 algebraic root: E = -52.00 keVnr (strictly positive for all E > 0; Q_I(0) = 0.031515)
+Main support tD in (1, 7): min tA_Na = 0.383207 keVee (sigma_A = 0.153996), min tA_I = 0.424991 keVee (sigma_A = 0.166423)
+Expanded tD in (0.5, 10): min tA_Na = 0.172055 keVee (sigma_A = 0.076793), min tA_I = 0.193790 keVee (sigma_A = 0.086401)
+
+--- 3. MAIN HYPOTHESIS TEST: EXTREMAL SPECTRUM (COUNTEREXAMPLE ATTEMPT) ---
+KKT exact stationarity max residual: 3.553e-14
+Line | Species | E_nr(keVnr) | tD(keVee) | tA(keVee) | Weight(cpd/kg) | KA_1_6(cpd/ton/keV per cpd/kg) | ANAIS_contrib(cpd/ton/keV)
+1 | Na | 5.043771642 | 1.513131492 | 0.619907025 | 0.0406474256 | 8.07017211 | 0.3280317203
+2 | Na | 10.402012775 | 3.120603833 | 1.446477401 | 0.0227403207 | 176.66670479 | 4.0174575310
+3 | Na | 15.974906284 | 4.792471885 | 2.403388848 | 0.0078970241 | 199.44534613 | 1.5750246997
+4 | I | 77.777777778 | 7.000000000 | 6.117471006 | 0.0090103795 | 89.07109128 | 0.8025643309
+Exact Primal Minimum ANAIS (1-6 keVee): P_star = 6.723078281824 cpd/ton/keV
+Exact Unrounded KKT Dual Objective    : D_star = 6.723078281824 cpd/ton/keV (gap = 0.000e+00)
+Primal 10-bin DAMA feasibility max violation: 5.204e-18 cpd/kg/keVee
+Bin | D_pred(cpd/kg/keV) | D_mid(cpd/kg/keV) | Residual(cpd/kg/keV) | NormResid(sigma) | ActiveBound
+D0 | 0.0247496264 | 0.0256610773 | -0.0009114510 | -0.20475040 | interior
+D1 | 0.0271936298 | 0.0198193911 | +0.0073742387 | +2.00000000 | UPPER +2s
+D2 | 0.0195339334 | 0.0181500702 | +0.0013838632 | +0.60296894 | interior
+D3 | 0.0135599064 | 0.0189144730 | -0.0053545666 | -2.00000000 | LOWER -2s
+D4 | 0.0116826226 | 0.0164826228 | -0.0048000002 | -2.00000000 | LOWER -2s
+D5 | 0.0099084374 | 0.0110587352 | -0.0011502978 | -0.54237760 | interior
+D6 | 0.0074390632 | 0.0111261827 | -0.0036871196 | -2.00000000 | LOWER -2s
+D7 | 0.0054507224 | 0.0043814519 | +0.0010692705 | +0.60330145 | interior
+D8 | 0.0043617418 | 0.0054943325 | -0.0011325907 | -0.65142265 | interior
+D9 | 0.0038268852 | 0.0070943324 | -0.0032674472 | -2.00000000 | LOWER -2s
+
+--- 4. CONTINUOUS-INTERVAL DUAL CERTIFICATE & 12-SEGMENT MARGIN AUDIT ---
+DAMA 10-bin constraint self-feasibility: True
+Explicit 10-term Dual Weights lambda_cert (ton/kg):
+lambda_0 =    +0.0000000000
+lambda_1 =    -6.1226462129
+lambda_2 =    +0.0000000000
+lambda_3 =   +90.5936570412
+lambda_4 =  +230.4009917409
+lambda_5 =    +0.0000000000
+lambda_6 =  +184.2639843659
+lambda_7 =    +0.0000000000
+lambda_8 =    +0.0000000000
+lambda_9 =  +417.7513588790
+Certified Continuous Lower Bound B_cert = 6.723070284261 cpd/ton/keV (threshold = 4.600000000000 cpd/ton/keV)
+Strict excess over 4.6 threshold        = +2.123070284261 cpd/ton/keV
+Global minimum interval margin across 24,000 subintervals: 8.09643666e-05 cpd/ton/keV (> 0)
+Segment (tD keVee) | Na E_nr range (keVnr) | I E_nr range (keVnr) | Rigorous min(KA_Na - W) | Rigorous min(KA_I - W)
+1.0 to  1.5 | 3.3333 -  5.0000 | 11.1111 - 16.6667 | 0.00461717 | 1.47079033
+1.5 to  2.0 | 5.0000 -  6.6667 | 16.6667 - 22.2222 | 0.00008468 | 11.81655262
+2.0 to  2.5 | 6.6667 -  8.3333 | 22.2222 - 27.7778 | 4.64066238 | 42.78932026
+2.5 to  3.0 | 8.3333 - 10.0000 | 27.7778 - 33.3333 | 0.22425418 | 21.58313096
+3.0 to  3.5 | 10.0000 - 11.6667 | 33.3333 - 38.8889 | 0.00008096 | 10.72785488
+3.5 to  4.0 | 11.6667 - 13.3333 | 38.8889 - 44.4444 | 1.65927461 | 7.07029076
+4.0 to  4.5 | 13.3333 - 15.0000 | 44.4444 - 50.0000 | 1.20417474 | 2.28120326
+4.5 to  5.0 | 15.0000 - 16.6667 | 50.0000 - 55.5556 | 0.00008356 | 0.52121062
+5.0 to  5.5 | 16.6667 - 18.3333 | 55.5556 - 61.1111 | 0.93756336 | 1.24982660
+5.5 to  6.0 | 18.3333 - 20.0000 | 61.1111 - 66.6667 | 13.24834814 | 12.44192054
+6.0 to  6.5 | 20.0000 - 21.6667 | 66.6667 - 72.2222 | 40.18043576 | 27.24854647
+6.5 to  7.0 | 21.6667 - 23.3333 | 72.2222 - 77.7778 | 75.49904515 | 0.00009241
+Bonus check of SAME lambda_cert on sub-threshold tD in (0.5, 1.0): min_Na = 0.02580626, min_I = 0.02580626 cpd/ton/keV (> 0)
+PRE-FROZEN MAIN VERDICT: CONFIRMED (B_cert > 4.6 cpd/ton/keV and non-empty feasible set)
+
+--- 5. SECONDARY SENSITIVITY TESTS (PRIMAL + RIGOROUS CONTINUOUS DUAL) ---
+Case | DAMA_OK | PrimalMin(cpd/ton/keV) | CertifiedDual(cpd/ton/keV) | MinMargin | >4.6?
+S1a: Read-off & SE each +/-1e-5 (box +/-3e-5) | True | 6.69520522 | 6.69519720 | 8.1046e-05 | YES
+S1b: Box edges directly relaxed +/-1e-5 | True | 6.71378707 | 6.71377904 | 8.0948e-05 | YES
+S2a: Na corner (p0=0.065, p1=0.005) | True | 5.85780890 | 5.85780202 | 8.2100e-05 | YES
+S2b: Na corner (p0=0.065, p1=0.009) | True | 6.47476375 | 6.47475564 | 8.1553e-05 | YES
+S2c: Na corner (p0=0.079, p1=0.005) | True | 6.86447228 | 6.86446432 | 8.1055e-05 | YES
+S2d: Na corner (p0=0.079, p1=0.009) | True | 7.42879370 | 7.42878577 | 7.8857e-05 | YES
+S3 : Iodine constant Q_I = 0.06 | True | 6.74478409 | 6.74477643 | 8.1445e-05 | YES
+S4 : Old ANAIS constant 0.20 / 0.06 | True | 8.83029166 | 8.83028537 | 7.2479e-05 | YES
+S5 : Expanded support tD in (0.5, 10.0) | True | 5.53984099 | 5.53979480 | 8.0231e-05 | YES
+S5a: Lower-only expansion tD in (0.5, 7.0) | True | 6.72307831 | 6.72307028 | 7.7635e-05 | YES
+S5b: Upper-only expansion tD in (1.0, 10.0) | True | 5.53984100 | 5.53979481 | 8.2063e-05 | YES
+S6 : Combined (0.5,10) + Na(0.065,0.005) | True | 4.73759893 | 4.73755302 | 8.2079e-05 | YES
+Conservative S1a bound keeping fixed Main lambda_cert: 6.69519631 cpd/ton/keV (> 4.6)
+Extremal grid lines for S5 Expanded support tD in (0.5, 10.0):
+Na: E_nr=   5.2653 keVnr, tD= 1.5796 keVee, tA= 0.6517 keVee, w=0.03105511 cpd/kg
+Na: E_nr=   5.2665 keVnr, tD= 1.5800 keVee, tA= 0.6519 keVee, w=0.01047392 cpd/kg
+Na: E_nr=  11.3199 keVnr, tD= 3.3960 keVee, tA= 1.5981 keVee, w=0.00293570 cpd/kg
+Na: E_nr=  11.3212 keVnr, tD= 3.3964 keVee, tA= 1.5983 keVee, w=0.02279417 cpd/kg
+I : E_nr= 111.1111 keVnr, tD=10.0000 keVee, tA= 8.8889 keVee, w=0.39464471 cpd/kg
+
+--- 6. RESOLUTION PROXY & PRINTED KERNEL DIAGNOSTICS ---
+Busoni printed sigma(E_ee) kernel on tD in (1, 7) (grid LP): min ANAIS = 6.52702182 cpd/ton/keV
+Width scaling (sigma_D * 0.95, sigma_A * 1.00): min ANAIS = 6.69928248 cpd/ton/keV
+Width scaling (sigma_D * 1.05, sigma_A * 1.00): min ANAIS = 6.72408495 cpd/ton/keV
+Width scaling (sigma_D * 1.00, sigma_A * 0.95): min ANAIS = 6.70650904 cpd/ton/keV
+Width scaling (sigma_D * 1.00, sigma_A * 1.05): min ANAIS = 6.72993340 cpd/ton/keV
+Width scaling (sigma_D * 0.95, sigma_A * 1.05): min ANAIS = 6.70189144 cpd/ton/keV
+Width scaling (sigma_D * 1.05, sigma_A * 0.95): min ANAIS = 6.70920900 cpd/ton/keV
+
+--- 7. THEORETICAL PROJECTION: FUTURE 0.5 keVee THRESHOLD (NOT MEASURED DATA) ---
+Main 4-line extremal spectrum transferred to (0.5, 6.0) keVee: 11.51728174 cpd/ton/keV
+Main 4-line extremal spectrum transferred to (0.5, 1.0) keVee: 59.45931628 cpd/ton/keV
+Re-minimized (0.5, 6.0) keVee over tD in (1.0, 7.0) : Primal = 8.65566911, CertifiedDual = 8.65566281 cpd/ton/keV
+Re-minimized (0.5, 6.0) keVee over tD in (0.5, 10.0): Primal = 7.39819630, CertifiedDual = 7.39814758 cpd/ton/keV
