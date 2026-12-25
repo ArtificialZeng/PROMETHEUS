@@ -1,0 +1,23 @@
+{
+  "molecule": "Formaldehyde (H2CO) \u2014 True On-the-Fly PySCF Singlet SA2-CASSCF(6e,5o)/6-31G*",
+  "n_steps": 36,
+  "dt_fs": 0.5,
+  "t_spawn_fs": 7.0,
+  "min_S1_S0_gap_eV": 0.2951404439305088,
+  "max_nac_norm_bohr_inv": 0.6429717270494641,
+  "max_sigma_01_au": 0.0008342881294977242,
+  "parent_energy_drift_mHa": 1.5435193760993116,
+  "child_energy_drift_mHa": 1.8986579163424722,
+  "aims_max_norm_err": 1.6986412276764895e-14,
+  "final_pop_S0_aims": 0.0016130739897624946,
+  "peak_coh_aims_gated": 0.05329283220389193,
+  "final_coh_aims_gated": 0.004488278548356443,
+  "peak_coh_fssh_overcoherent": 0.07444780755571262,
+  "final_coh_fssh_overcoherent": 0.06064647793684334,
+  "final_nuclear_overlap_abs": 0.11184155974753708,
+  "max_O1s_cross_dipole": 1.1094126324639874e-05,
+  "max_C1s_cross_dipole": 0.000514141323500313,
+  "O1s_coh_to_pop_pct": 0.22490427205602964,
+  "C1s_coh_to_pop_pct": 0.15903473673077329,
+  "runtime_sec": 133.04
+}

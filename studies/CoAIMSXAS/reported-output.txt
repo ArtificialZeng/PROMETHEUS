@@ -1,0 +1,18 @@
+[01/16] PASS | PySCF Pyrazine N 1s odd-parity non-Condon law: E(N1s)=400.84 eV, odd-parity err C0=1.13e-08, C1=1.84e-07
+[02/16] PASS | PySCF H2CO dual-edge opposite parity & gradient contrast: kappa_O1s=-4.63e-05, kappa_C1s=6.27e-04 (err=2.43e-04), |dg_S0|/|dg_S1|=30.6x
+[03/16] PASS | Exact 4D DVR unitarity & basis/timestep convergence: norm_err=3.91e-13, dP_basis=1.61e-03, dP_dt=2.80e-04
+[04/16] PASS | Exact 4D diabatic-adiabatic gauge invariance: max |sigma_tot(diab) - sigma_tot(ad)| = 7.86e-18
+[05/16] PASS | Theorem 2: Exact 4D Berry-phase extinction & parity duality: CI/AC extinction=1.34e+13, Condon 45-deg CI=1.41e-16 vs AC=7.26e-04
+[06/16] PASS | Goldilocks non-monotonic probe window for adiabatic coherence: peak 27.72% at tau_pr=4.0 fs (vs 6.24% at 0.4 fs, 12.22% at 50 fs)
+[07/16] PASS | CoAIMS-XAS 3-tier moving-Gaussian convergence & unitarity: RMSE 0.1677 -> 0.0285 -> 0.0050, norm_err=4.93e-07
+[08/16] PASS | CoAIMS-XAS 4D population accuracy vs MR-FSSH-EDC: CoAIMS=0.00495 vs FSSH-EDC=0.03430 (6.9x improvement)
+[09/16] PASS | CoAIMS-XAS 4D inter-surface coherence accuracy: CoAIMS=1.00% vs FSSH-EDC=12.8% (12.9x), FSSH-Bare=57.1%
+[10/16] PASS | CoAIMS-XAS 2D tr-XAS fidelity vs Incoherent AIMS & MR-FSSH: CoAIMS=1.69% (r=0.99977) vs Inc.AIMS=14.34% (8.5x) & FSSH-EDC=17.09% (10.1x)
+[11/16] PASS | Theorem 3: Dynamical core-hole lineshape distortion & static check: Fair reflection-principle core-hole error=14.06%, analytical static-core match=1.54%
+[12/16] PASS | Theorem 2 inside CoAIMS-XAS (CI vs AC ablation): CoAIMS CI/AC extinction=9.23e+05, AC pop2_RMSE=0.00563
+[13/16] PASS | On-the-fly 12D PySCF SA2-CASSCF H2CO CoAIMS integrity: gap=0.295 eV, NAC=0.643/bohr, drift=1.54/1.90 mHa, norm=1.70e-14
+[14/16] PASS | Theorem 1 in 12D H2CO: overlap decoherence & C/O selectivity: CoAIMS decay=11.9x, FSSH overcoherence=13.5x, C1s/O1s cross-dipole=46.3x
+[15/16] PASS | Real July 2026 LCLS/XFEL validation (Zenodo 21418163): Exp FWHM=0.476 vs Inc.AIMS=0.825 eV, LCLS=1.8sigma (<3) vs SXFEL few-fs=53.1sigma (>5)
+[16/16] PASS | Publication hygiene (4 PDF+PNG figures & zero hardcoded paths): figs_ok=True, hardcoded_paths=0
+
+=== SUMMARY: 16/16 CHECKS PASSED ===

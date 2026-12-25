@@ -1,0 +1,82 @@
+{
+  "zenodo_record": 21418163,
+  "reference": "Gra\u00dfl, Wolf et al., Chem. Sci. (July 2026) \u2014 Acetophenone O K-edge TR-NEXAFS",
+  "exp_noise_sigma_preedge": 0.11940875109793937,
+  "exp_peak_signal_preedge": 1.7815620831080372,
+  "exp_snr_preedge": 14.919861959252847,
+  "exp_0p5ps_preedge": {
+    "E_peak_eV": 527.0029999999999,
+    "height": 1.7815620831080372,
+    "fwhm_eV": 0.4760000000001128,
+    "hwhm_left_eV": 0.2039999999999509,
+    "hwhm_right_eV": 0.2720000000001619,
+    "asymmetry": 0.1428571428575523
+  },
+  "exp_20ps_preedge": {
+    "E_peak_eV": 527.1390000000001,
+    "height": 0.7451081971619304,
+    "fwhm_eV": 0.5440000000000964,
+    "hwhm_left_eV": 0.3400000000001455,
+    "hwhm_right_eV": 0.2039999999999509,
+    "asymmetry": -0.25000000000031347
+  },
+  "incoherent_aims_0p5ps_preedge": {
+    "E_peak_eV": 526.8000000000011,
+    "height": 1.1756003505129828,
+    "fwhm_eV": 0.8250000000005002,
+    "hwhm_left_eV": 0.45000000000027285,
+    "hwhm_right_eV": 0.3750000000002274,
+    "asymmetry": -0.09090909090909091
+  },
+  "exp_gs_main_fwhm_eV": 0.13599999999996726,
+  "exp_preedge_pre_t0_eV": 526.9522703173975,
+  "exp_preedge_ci_dip_eV": 526.8735277634253,
+  "exp_preedge_ci_dip_ps": 0.12399999999999999,
+  "exp_preedge_late_shift_eV": 0.10559498838586023,
+  "pyscf_h2co_dg_S0_O1s_eV_per_ang": 8.166916939329589,
+  "pyscf_h2co_dg_S1_O1s_eV_per_ang": 0.2665955521138068,
+  "pyscf_h2co_dg_S1_C1s_eV_per_ang": 1.2256433985968807,
+  "pyscf_o1s_slope_ratio_S0_to_S1": 30.634108013337066,
+  "facilities": [
+    {
+      "name": "LCLS (Gra\u00dfl+2026 Norrish)",
+      "tau_pr_fs": 50.0,
+      "typical_snr": 14.9,
+      "coh_to_pop_pct": 12.22,
+      "pred_detection_sigma": 1.82,
+      "req_snr_5sigma": 40.9
+    },
+    {
+      "name": "LCLS-II / SXFEL standard fs",
+      "tau_pr_fs": 10.0,
+      "typical_snr": 120.0,
+      "coh_to_pop_pct": 23.08,
+      "pred_detection_sigma": 27.7,
+      "req_snr_5sigma": 21.7
+    },
+    {
+      "name": "Shanghai SXFEL few-fs mode",
+      "tau_pr_fs": 2.0,
+      "typical_snr": 250.0,
+      "coh_to_pop_pct": 21.25,
+      "pred_detection_sigma": 53.11,
+      "req_snr_5sigma": 23.5
+    },
+    {
+      "name": "LCLS-II XLEAP-II attosecond",
+      "tau_pr_fs": 0.5,
+      "typical_snr": 200.0,
+      "coh_to_pop_pct": 7.26,
+      "pred_detection_sigma": 14.53,
+      "req_snr_5sigma": 68.8
+    },
+    {
+      "name": "Berkeley HHG attosecond XUV",
+      "tau_pr_fs": 0.4,
+      "typical_snr": 350.0,
+      "coh_to_pop_pct": 6.28,
+      "pred_detection_sigma": 21.97,
+      "req_snr_5sigma": 79.6
+    }
+  ]
+}
