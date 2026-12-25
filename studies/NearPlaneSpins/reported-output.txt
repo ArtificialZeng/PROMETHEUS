@@ -1,0 +1,78 @@
+=== GW06/01 NEAR-ORBITAL-PLANE SPIN-TILT ASYMMETRY AUDIT ===
+Input file       : bands.txt
+UTF-8 byte count : 40841 (expected 40841) -> OK
+SHA256           : 3e93ab5a2f0e3ed67ea4709d0fc7f00c4e89a8c979744856b3e9abec26ff9791 -> OK
+Row counts       : D=2486, P=2000 -> OK
+
+--- Model D: Default BBH-6 (N = 2486, 95% threshold = 2362 rows) ---
+Feasibility check: nominal_violations=0, non_interior_boxes=0, min_slack(H-A)=0.1700, min_slack(1-H-B)=0.0850, min_slack(1-A-B)=0.2970
+Primary P(A-B >= 0.02) [worst-case bounds]: [2129/2486 (85.6396%), 2174/2486 (87.4497%)] | nominal=2152/2486 (86.5648%)
+Strict  P(A-B >  0.02) [boundary check]   : [2105/2486 (84.6742%), 2152/2486 (86.5648%)] | nominal=2129/2486 (85.6396%)
+Margin vs 95% (2362 rows): lower=-233 rows (-9.3604 pp), upper=-188 rows (-7.5503 pp)
+Zero-cross P(A-B >  0) [strict]           : [2427/2486 (97.6267%), 2456/2486 (98.7932%)] | nominal=2434/2486 (97.9083%)
+Zero-cross P(A-B >= 0) [non-strict]       : [2434/2486 (97.9083%), 2467/2486 (99.2357%)] | nominal=2456/2486 (98.7932%)
+A-B quantiles (Type-7 linear interpolation, pos = p*(N-1)):
+Q_05%: worst-case [+0.005000, +0.007000] (nominal +0.006000) | Type-1 inverse-ECDF [+0.005000, +0.007000] (nominal +0.006000)
+Q_50%: worst-case [+0.045000, +0.047000] (nominal +0.046000) | Type-1 inverse-ECDF [+0.045000, +0.047000] (nominal +0.046000)
+Q_95%: worst-case [+0.091750, +0.093750] (nominal +0.092750) | Type-1 inverse-ECDF [+0.092000, +0.094000] (nominal +0.093000)
+Control P(H > 0.5)                        : [2438/2486 (98.0692%), 2454/2486 (98.7128%)] | nominal=2438/2486 (98.0692%)
+Control H quantiles (Type-7)              : 5%=[0.5105, 0.5115] (nom 0.5110), 50%=[0.5685, 0.5695] (nom 0.5690), 95%=[0.6165, 0.6175] (nom 0.6170)
+Joint P(2H-1 > 0 & A-B >  (2H-1)/2)       : [96/2486 (3.8616%), 161/2486 (6.4763%)] | nominal=105/2486 (4.2237%)
+Joint P(2H-1 > 0 & A-B >= (2H-1)/2)       : [96/2486 (3.8616%), 161/2486 (6.4763%)] | nominal=117/2486 (4.7064%)
+Min 3rd-comp mass w3_min = |A-B| (Type-7) : 5%=[0.005000, 0.007000] (nom 0.006000), 50%=[0.045000, 0.047000] (nom 0.046000), 95%=[0.091750, 0.093750] (nom 0.092750)
+Max 2-class explainable 1-|A-B| (Type-7)  : 5%=[0.906250, 0.908250] (nom 0.907250), 50%=[0.953000, 0.955000] (nom 0.954000), 95%=[0.993000, 0.995000] (nom 0.994000)
+Folded P(|A-B| >= 0.02) [contrast only]   : [2130/2486 (85.6798%), 2175/2486 (87.4899%)] | nominal=2153/2486 (86.6050%)
+Key counterexamples (most negative A-B):
+row  566: A=0.278, B=0.315, H=0.471, A-B in [-0.0380, -0.0360] (nom -0.037), w3_min in [0.0360, 0.0380]
+row  411: A=0.278, B=0.295, H=0.480, A-B in [-0.0180, -0.0160] (nom -0.017), w3_min in [0.0160, 0.0180]
+row  357: A=0.249, B=0.259, H=0.482, A-B in [-0.0110, -0.0090] (nom -0.010), w3_min in [0.0090, 0.0110]
+Guaranteed H > 0.5 & A < B rows: count = 0
+Guaranteed H > 0.5 & nominal A == B rows: count = 5
+row   79: A=0.251, B=0.251, H=0.501, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+row  272: A=0.250, B=0.250, H=0.501, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+row  443: A=0.253, B=0.253, H=0.501, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+Highest-H rows with guaranteed A-B < 0.02 (H > 0.5):
+row 2125: A=0.263, B=0.245, H=0.536, A-B in [+0.0170, +0.0190] (nom +0.018)
+row 1929: A=0.265, B=0.247, H=0.535, A-B in [+0.0170, +0.0190] (nom +0.018)
+row   41: A=0.263, B=0.246, H=0.533, A-B in [+0.0160, +0.0180] (nom +0.017)
+
+--- Model P: PixelPop (N = 2000, 95% threshold = 1900 rows) ---
+Feasibility check: nominal_violations=0, non_interior_boxes=0, min_slack(H-A)=0.1540, min_slack(1-H-B)=0.0430, min_slack(1-A-B)=0.2210
+Primary P(A-B >= 0.02) [worst-case bounds]: [1812/2000 (90.6000%), 1821/2000 (91.0500%)] | nominal=1815/2000 (90.7500%)
+Strict  P(A-B >  0.02) [boundary check]   : [1802/2000 (90.1000%), 1815/2000 (90.7500%)] | nominal=1812/2000 (90.6000%)
+Margin vs 95% (1900 rows): lower=-88 rows (-4.4000 pp), upper=-79 rows (-3.9500 pp)
+Zero-cross P(A-B >  0) [strict]           : [1906/2000 (95.3000%), 1914/2000 (95.7000%)] | nominal=1911/2000 (95.5500%)
+Zero-cross P(A-B >= 0) [non-strict]       : [1911/2000 (95.5500%), 1923/2000 (96.1500%)] | nominal=1914/2000 (95.7000%)
+A-B quantiles (Type-7 linear interpolation, pos = p*(N-1)):
+Q_05%: worst-case [+0.002000, +0.004000] (nominal +0.003000) | Type-1 inverse-ECDF [+0.002000, +0.004000] (nominal +0.003000)
+Q_50%: worst-case [+0.078000, +0.080000] (nominal +0.079000) | Type-1 inverse-ECDF [+0.078000, +0.080000] (nominal +0.079000)
+Q_95%: worst-case [+0.157050, +0.159050] (nominal +0.158050) | Type-1 inverse-ECDF [+0.157000, +0.159000] (nominal +0.158000)
+Control P(H > 0.5)                        : [1997/2000 (99.8500%), 1997/2000 (99.8500%)] | nominal=1997/2000 (99.8500%)
+Control H quantiles (Type-7)              : 5%=[0.5455, 0.5465] (nom 0.5460), 50%=[0.6025, 0.6035] (nom 0.6030), 95%=[0.6575, 0.6585] (nom 0.6580)
+Joint P(2H-1 > 0 & A-B >  (2H-1)/2)       : [440/2000 (22.0000%), 501/2000 (25.0500%)] | nominal=462/2000 (23.1000%)
+Joint P(2H-1 > 0 & A-B >= (2H-1)/2)       : [440/2000 (22.0000%), 501/2000 (25.0500%)] | nominal=478/2000 (23.9000%)
+Min 3rd-comp mass w3_min = |A-B| (Type-7) : 5%=[0.012000, 0.014000] (nom 0.013000), 50%=[0.078000, 0.080000] (nom 0.079000), 95%=[0.157050, 0.159050] (nom 0.158050)
+Max 2-class explainable 1-|A-B| (Type-7)  : 5%=[0.840950, 0.842950] (nom 0.841950), 50%=[0.920000, 0.922000] (nom 0.921000), 95%=[0.986000, 0.988000] (nom 0.987000)
+Folded P(|A-B| >= 0.02) [contrast only]   : [1845/2000 (92.2500%), 1856/2000 (92.8000%)] | nominal=1849/2000 (92.4500%)
+Key counterexamples (most negative A-B):
+row 1689: A=0.297, B=0.384, H=0.567, A-B in [-0.0880, -0.0860] (nom -0.087), w3_min in [0.0860, 0.0880]
+row 1642: A=0.235, B=0.313, H=0.597, A-B in [-0.0790, -0.0770] (nom -0.078), w3_min in [0.0770, 0.0790]
+row 1344: A=0.253, B=0.322, H=0.521, A-B in [-0.0700, -0.0680] (nom -0.069), w3_min in [0.0680, 0.0700]
+Guaranteed H > 0.5 & A < B rows: count = 74
+row 1689: A=0.297, B=0.384, H=0.567, A-B in [-0.0880, -0.0860] (nom -0.087), P++=0.270, P--=0.049
+row 1642: A=0.235, B=0.313, H=0.597, A-B in [-0.0790, -0.0770] (nom -0.078), P++=0.362, P--=0.090
+row 1344: A=0.253, B=0.322, H=0.521, A-B in [-0.0700, -0.0680] (nom -0.069), P++=0.268, P--=0.157
+Guaranteed H > 0.5 & nominal A == B rows: count = 3
+row  736: A=0.326, B=0.326, H=0.572, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+row   33: A=0.317, B=0.317, H=0.557, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+row 1637: A=0.290, B=0.290, H=0.540, A-B in [-0.0010, +0.0010], w3_min in [0.0000, 0.0010]
+Highest-H rows with guaranteed A-B < 0.02 (H > 0.5):
+row 1395: A=0.285, B=0.268, H=0.618, A-B in [+0.0160, +0.0180] (nom +0.017)
+row  856: A=0.303, B=0.295, H=0.616, A-B in [+0.0070, +0.0090] (nom +0.008)
+row 1666: A=0.326, B=0.324, H=0.615, A-B in [+0.0010, +0.0030] (nom +0.002)
+
+=== PRE-REGISTERED HYPOTHESIS VERDICT ===
+Decision                : REFUTED (upper bound < 0.95 in at least one model; BOTH models < 0.95)
+Lowest 0.02 support     : Model D (Default BBH-6), upper bound = 87.4497%
+Closest to 95% (0.02)   : Model P (PixelPop), upper bound = 91.0500%
+Closest to 95% (A-B>0)  : Model P (PixelPop), strict lower bound = 95.3000%

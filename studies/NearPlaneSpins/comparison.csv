@@ -1,0 +1,5 @@
+model,test,draws,low_count,high_count,nominal_count,low_percent,high_percent,nominal_percent
+Default BBH-6,A-B >= 0.02,2486,2129,2174,2152,85.6396,87.4497,86.5648
+Default BBH-6,A-B > 0,2486,2427,2456,2434,97.6267,98.7932,97.9083
+PixelPop,A-B >= 0.02,2000,1812,1821,1815,90.6000,91.0500,90.7500
+PixelPop,A-B > 0,2000,1906,1914,1911,95.3000,95.7000,95.5500
