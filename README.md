@@ -14,10 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These eleven studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twelve studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
+| [Eight paired gravitational-wave alerts](studies/PairedSkyAlerts/README.md) | Cross-event test | At 4 deg², six events improved under all four later maps, below the required seven. At 40 deg², all eight improved. |
 | [Four square degrees after a gravitational wave](studies/AlertSkyCoverage/README.md) | Single-event replay | At fixed area, expected coverage in four later maps was below 0.21% for the 24-second alert and 67.75% to 89.99% for the five-minute alert. |
 | [Spectral identifiability & $G_1$–$G_2$ unfolding in 2D TMDs](studies/NonHermitianUnfolding/README.md) | Analytical theorems, $G_1$–$G_2$ benchmark & paired data | Proves asymmetric peak merging $(\Delta/g_1)^2 = r^3/(2r+1)$, quartic $D_{\mathrm{KL}} = \frac{1}{16}(\Delta/g)^4$ ($N^{-1/4}$ Cramér–Rao bound), and Minimal Triad ($\mathrm{rank}\,J = 1\to 2\to 3$). Conserving Karlsson–Stefanucci $G_1$–$G_2$ passes zero-pump & layer-selection ablations ($t_\perp=0 \to 1.4\times 10^{-26}\%$). Paired real $\mathrm{Au/WSe}_2$ tr-ARPES+FED shows $141\;\mathrm{fs}$ broadening peak vs. $1188\;\mathrm{fs}$ MSD; raw $\mathrm{MoS}_2$ FED shows $9.8\times$ $K/\Gamma$ selectivity; 2D models use parameterized TB vertices. |
 | [DAMA to ANAIS recoil transfer](studies/RecoilTransfer/README.md) | Conditional estimate | Reported minimum near 6.72 against a 4.6 cutoff. Code digest differs, replication pending. |

@@ -1,0 +1,150 @@
+GW04.txt Verification:
+bytes=5394 | lines=80 | single_LF=True
+sha256=1be5f2745d297632f3b66671e76f757ae5444b1a1e9214f9716cd65317b07491
+pi(50d)=3.14159265358979323846264338327950288419716939937510
+N_L12=201326592 | full_sky_deg2=41252.9612494192710312946714661557226
+unit_area_deg2=0.000204905675100382521903985100319761
+groups=16 | units_exact=True | max_mass_sum_diff=1 | density_mono_nom=True | density_mono_worst=True
+Per-Group Self-Checks (units, area_deg2, mass_sum - 10^12, mono):
+(1,A) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:0,XPNR:0,SEOB:0,RIFT:-1) mono=True/True
+(1,B) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:-1,XPNR:1,SEOB:-1,RIFT:0) mono=True/True
+(2,A) rows=5 units=201326592 area=41252.961249 diff=(alert:-1,XPHM:0,XPNR:0,SEOB:0,RIFT:0) mono=True/True
+(2,B) rows=5 units=201326592 area=41252.961249 diff=(alert:-1,XPHM:-1,XPNR:-1,SEOB:0,RIFT:0) mono=True/True
+(3,A) rows=4 units=201326592 area=41252.961249 diff=(alert:0,XPHM:0,XPNR:-1,SEOB:-1,RIFT:0) mono=True/True
+(3,B) rows=5 units=201326592 area=41252.961249 diff=(alert:1,XPHM:-1,XPNR:-1,SEOB:0,RIFT:0) mono=True/True
+(4,A) rows=5 units=201326592 area=41252.961249 diff=(alert:1,XPHM:0,XPNR:0,SEOB:1,RIFT:-1) mono=True/True
+(4,B) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:-1,XPNR:0,SEOB:0,RIFT:0) mono=True/True
+(5,A) rows=5 units=201326592 area=41252.961249 diff=(alert:-1,XPHM:0,XPNR:0,SEOB:0,RIFT:1) mono=True/True
+(5,B) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:-1,XPNR:-1,SEOB:1,RIFT:0) mono=True/True
+(6,A) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:-1,XPNR:1,SEOB:1,RIFT:-1) mono=True/True
+(6,B) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:0,XPNR:0,SEOB:1,RIFT:1) mono=True/True
+(7,A) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:0,XPNR:0,SEOB:0,RIFT:-1) mono=True/True
+(7,B) rows=5 units=201326592 area=41252.961249 diff=(alert:1,XPHM:0,XPNR:-1,SEOB:1,RIFT:0) mono=True/True
+(8,A) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:1,XPNR:-1,SEOB:0,RIFT:-1) mono=True/True
+(8,B) rows=5 units=201326592 area=41252.961249 diff=(alert:0,XPHM:0,XPNR:1,SEOB:0,RIFT:0) mono=True/True
+
+PRIMARY ANALYSIS (FROZEN HYPOTHESIS) | Area = 4 deg^2 | Target L12 units = 19521.177234552
+
+Event 1 | A_crit=(idx 1, u=16384, f=0.191478) | B_crit=(idx 1, u=256, f=0.254599)
+XPHM | A=  0.411263% (0.348010..0.678348) | B=  0.341406% (0.340058..0.345353) | d= -0.069857 pp | arb=A>B
+XPNR | A=  0.376509% (0.318444..0.621687) | B=  0.326536% (0.325259..0.330276) | d= -0.049973 pp | arb=UNDECIDED
+SEOB | A=  0.401014% (0.336652..0.672783) | B=  0.373372% (0.372020..0.377331) | d= -0.027642 pp | arb=UNDECIDED
+RIFT | A=  0.358602% (0.302393..0.595946) | B=  0.319345% (0.318123..0.322923) | d= -0.039256 pp | arb=UNDECIDED
+-> g(1)=-0.069857 pp | worst_unc=(-0.069856537, -0.069856537) | worst_con=(-0.069856537, -0.069856537) | hardest=XPHM | B>A_count=0/4 | minB-minA=-0.039256 pp
+Event 2 | A_crit=(idx 1, u=32768, f=0.095739) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  1.098312% (0.904884..2.925247) | B=  2.293411% (2.293277..2.300581) | d=  1.195100 pp | arb=UNDECIDED
+XPNR | A=  1.220376% (1.010168..3.205799) | B=  1.985020% (1.984905..1.991131) | d=  0.764644 pp | arb=UNDECIDED
+SEOB | A=  1.233030% (1.011483..3.325554) | B=  2.165960% (2.165838..2.172490) | d=  0.932930 pp | arb=UNDECIDED
+RIFT | A=  1.128524% (0.940743..2.902121) | B=  1.755415% (1.755313..1.760871) | d=  0.626891 pp | arb=UNDECIDED
+-> g(2)=0.626891 pp | worst_unc=(0.626891411, 0.626891411) | worst_con=(0.626891411, 0.626891411) | hardest=RIFT | B>A_count=4/4 | minB-minA=0.657103 pp
+Event 3 | A_crit=(idx 0, u=32768, f=0.595739) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  0.416439% (0.000000..0.699028) | B=  2.788868% (2.788675..2.799191) | d=  2.372429 pp | arb=B>A
+XPNR | A=  0.368012% (0.000000..0.617740) | B=  2.853123% (2.852945..2.862614) | d=  2.485111 pp | arb=B>A
+SEOB | A=  0.376909% (0.000000..0.632674) | B=  2.728782% (2.728588..2.739161) | d=  2.351874 pp | arb=B>A
+RIFT | A=  0.486141% (0.000000..0.816030) | B=  2.361536% (2.361376..2.370032) | d=  1.875394 pp | arb=B>A
+-> g(3)=1.875394 pp | worst_unc=(1.875394338, 1.875394339) | worst_con=(1.875394339, 1.875394339) | hardest=RIFT | B>A_count=4/4 | minB-minA=1.993524 pp
+Event 4 | A_crit=(idx 1, u=16384, f=0.191478) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  0.727912% (0.671033..0.968088) | B=  1.271212% (1.271125..1.275866) | d=  0.543300 pp | arb=B>A
+XPNR | A=  0.772515% (0.723017..0.981521) | B=  1.407527% (1.407442..1.412061) | d=  0.635012 pp | arb=B>A
+SEOB | A=  0.859949% (0.778633..1.203307) | B=  1.734061% (1.733963..1.739269) | d=  0.874112 pp | arb=B>A
+RIFT | A=  0.712229% (0.646679..0.989017) | B=  1.302904% (1.302822..1.307254) | d=  0.590675 pp | arb=B>A
+-> g(4)=0.543300 pp | worst_unc=(0.543299929, 0.543299929) | worst_con=(0.543299929, 0.543299929) | hardest=XPHM | B>A_count=4/4 | minB-minA=0.558983 pp
+Event 5 | A_crit=(idx 1, u=16384, f=0.191478) | B_crit=(idx 1, u=256, f=0.254599)
+XPHM | A=  0.144335% (0.118612..0.252947) | B=  0.253447% (0.252623..0.255862) | d=  0.109113 pp | arb=UNDECIDED
+XPNR | A=  0.114054% (0.092152..0.206536) | B=  0.217574% (0.216827..0.219761) | d=  0.103520 pp | arb=B>A
+SEOB | A=  0.167838% (0.140085..0.285028) | B=  0.203205% (0.202467..0.205367) | d=  0.035367 pp | arb=UNDECIDED
+RIFT | A=  0.119274% (0.097006..0.213302) | B=  0.238371% (0.237580..0.240689) | d=  0.119097 pp | arb=B>A
+-> g(5)=0.035367 pp | worst_unc=(0.035367226, 0.035367226) | worst_con=(0.035367226, 0.035367226) | hardest=SEOB | B>A_count=4/4 | minB-minA=0.089152 pp
+Event 6 | A_crit=(idx 1, u=16384, f=0.191478) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  0.696092% (0.590150..1.143438) | B=  0.979459% (0.979400..0.982629) | d=  0.283367 pp | arb=UNDECIDED
+XPNR | A=  1.069273% (0.905087..1.762555) | B=  1.002939% (1.002888..1.005637) | d= -0.066334 pp | arb=UNDECIDED
+SEOB | A=  1.021042% (0.873413..1.644410) | B=  1.068646% (1.068597..1.071290) | d=  0.047604 pp | arb=UNDECIDED
+RIFT | A=  0.574515% (0.489060..0.935347) | B=  0.991116% (0.991065..0.993808) | d=  0.416601 pp | arb=B>A
+-> g(6)=-0.066334 pp | worst_unc=(-0.066334279, -0.066334279) | worst_con=(-0.066334279, -0.066334279) | hardest=XPNR | B>A_count=3/4 | minB-minA=0.404945 pp
+Event 7 | A_crit=(idx 1, u=16384, f=0.191478) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  1.436120% (1.184222..2.499766) | B=  1.744358% (1.744254..1.749923) | d=  0.308238 pp | arb=UNDECIDED
+XPNR | A=  1.368842% (1.111425..2.455794) | B=  1.816456% (1.816351..1.822074) | d=  0.447614 pp | arb=UNDECIDED
+SEOB | A=  1.508084% (1.234869..2.661744) | B=  1.878966% (1.878852..1.885018) | d=  0.370882 pp | arb=UNDECIDED
+RIFT | A=  1.198377% (0.961600..2.198175) | B=  1.648331% (1.648231..1.653641) | d=  0.449954 pp | arb=UNDECIDED
+-> g(7)=0.308238 pp | worst_unc=(0.308237917, 0.308237918) | worst_con=(0.308237917, 0.308237917) | hardest=XPHM | B>A_count=4/4 | minB-minA=0.449954 pp
+Event 8 | A_crit=(idx 1, u=32768, f=0.095739) | B_crit=(idx 1, u=64, f=0.018394)
+XPHM | A=  0.596590% (0.510121..1.413293) | B=  0.966325% (0.966266..0.969469) | d=  0.369735 pp | arb=UNDECIDED
+XPNR | A=  0.625595% (0.537449..1.458141) | B=  0.826500% (0.826448..0.829237) | d=  0.200905 pp | arb=UNDECIDED
+SEOB | A=  0.630967% (0.534681..1.540391) | B=  0.879375% (0.879323..0.882184) | d=  0.248408 pp | arb=UNDECIDED
+RIFT | A=  0.617757% (0.529045..1.455650) | B=  0.773027% (0.772984..0.775325) | d=  0.155270 pp | arb=UNDECIDED
+-> g(8)=0.155270 pp | worst_unc=(0.155269991, 0.155269991) | worst_con=(0.155269991, 0.155269991) | hardest=RIFT | B>A_count=4/4 | minB-minA=0.176437 pp
+
+Summary 4 deg^2: g>0 count nominal=6/8 (worst_low=6/8, worst_high=6/8) | mean8=0.426034 pp | min_g_event=Event 1 (g=-0.069857 pp)
+Leave-one-out 7-event arithmetic means of g(e):
+omit Event 1: mean7=0.496875 pp | worst_round=(0.496875219, 0.496875219)
+omit Event 2: mean7=0.397340 pp | worst_round=(0.397339798, 0.397339798)
+omit Event 3: mean7=0.218982 pp | worst_round=(0.218982237, 0.218982237)
+omit Event 4: mean7=0.409281 pp | worst_round=(0.409281438, 0.409281438)
+omit Event 5: mean7=0.481843 pp | worst_round=(0.481843253, 0.481843253)
+omit Event 6: mean7=0.496372 pp | worst_round=(0.496372039, 0.496372039)
+omit Event 7: mean7=0.442862 pp | worst_round=(0.442861725, 0.442861726)
+omit Event 8: mean7=0.464714 pp | worst_round=(0.464714286, 0.464714287)
+Primary Hypothesis Verdict at 4 deg^2: REFUTED
+
+SENSITIVITY ANALYSIS (PRESET 40 DEG^2) | Area = 40 deg^2 | Target L12 units = 195211.772345515
+
+Event 1 | A_crit=(idx 3, u=32768, f=0.457391) | B_crit=(idx 3, u=256, f=0.545986)
+XPHM | A=  2.866281% (2.668114..3.101370) | B=  3.550129% (3.548264..3.551681) | d=  0.683848 pp | arb=B>A
+XPNR | A=  2.749319% (2.543470..2.993521) | B=  3.306478% (3.304816..3.307860) | d=  0.557159 pp | arb=B>A
+SEOB | A=  2.722847% (2.525908..2.956478) | B=  3.594670% (3.592311..3.596632) | d=  0.871824 pp | arb=B>A
+RIFT | A=  2.618606% (2.411849..2.863885) | B=  3.132741% (3.130820..3.134339) | d=  0.514135 pp | arb=B>A
+-> g(1)=0.514135 pp | worst_unc=(0.514135417, 0.514135417) | worst_con=(0.514135417, 0.514135417) | hardest=RIFT | B>A_count=4/4 | minB-minA=0.514135 pp
+Event 2 | A_crit=(idx 3, u=16384, f=0.914781) | B_crit=(idx 3, u=64, f=0.183943)
+XPHM | A= 13.554874% (12.486863..13.654368) | B= 18.767920% (18.766999..18.772004) | d=  5.213045 pp | arb=B>A
+XPNR | A= 14.827349% (13.385018..14.961713) | B= 17.429366% (17.428638..17.432596) | d=  2.602017 pp | arb=B>A
+SEOB | A= 14.694994% (13.475177..14.808630) | B= 18.430150% (18.429223..18.434261) | d=  3.735156 pp | arb=B>A
+RIFT | A= 12.791749% (11.611854..12.901665) | B= 15.759119% (15.758365..15.762463) | d=  2.967370 pp | arb=B>A
+-> g(2)=2.602017 pp | worst_unc=(2.602017185, 2.602017185) | worst_con=(2.602017185, 2.602017185) | hardest=XPNR | B>A_count=4/4 | minB-minA=2.967370 pp
+Event 3 | A_crit=(idx 2, u=16384, f=0.914781) | B_crit=(idx 3, u=64, f=0.183943)
+XPHM | A=  4.907463% (4.745402..4.922560) | B= 24.541974% (24.540910..24.546696) | d= 19.634511 pp | arb=B>A
+XPNR | A=  4.094382% (3.938666..4.108888) | B= 24.855143% (24.854068..24.859912) | d= 20.760761 pp | arb=B>A
+SEOB | A=  4.434391% (4.271953..4.449524) | B= 25.252795% (25.251495..25.258563) | d= 20.818404 pp | arb=B>A
+RIFT | A=  5.293583% (5.057158..5.315608) | B= 21.851501% (21.850468..21.856082) | d= 16.557918 pp | arb=B>A
+-> g(3)=16.557918 pp | worst_unc=(16.557917740, 16.557917740) | worst_con=(16.557917740, 16.557917740) | hardest=RIFT | B>A_count=4/4 | minB-minA=17.757119 pp
+Event 4 | A_crit=(idx 3, u=49152, f=0.638260) | B_crit=(idx 3, u=256, f=0.545986)
+XPHM | A=  6.063858% (5.095202..6.612852) | B= 11.290436% (11.284958..11.294990) | d=  5.226578 pp | arb=B>A
+XPNR | A=  6.532782% (5.595357..7.064077) | B= 13.055770% (13.048004..13.062228) | d=  6.522988 pp | arb=B>A
+SEOB | A=  7.469242% (6.474783..8.032861) | B= 13.926275% (13.918335..13.932877) | d=  6.457033 pp | arb=B>A
+RIFT | A=  5.965265% (5.073164..6.470871) | B= 11.460222% (11.454326..11.465125) | d=  5.494957 pp | arb=B>A
+-> g(4)=5.226578 pp | worst_unc=(5.226577951, 5.226577952) | worst_con=(5.226577952, 5.226577952) | hardest=XPHM | B>A_count=4/4 | minB-minA=5.325171 pp
+Event 5 | A_crit=(idx 3, u=81920, f=0.182956) | B_crit=(idx 3, u=256, f=0.545986)
+XPHM | A=  1.439453% (1.321808..1.964831) | B=  2.391466% (2.390032..2.392658) | d=  0.952013 pp | arb=B>A
+XPNR | A=  1.194329% (1.103717..1.598983) | B=  2.154413% (2.153157..2.155458) | d=  0.960085 pp | arb=B>A
+SEOB | A=  1.626518% (1.497027..2.204793) | B=  2.048624% (2.047510..2.049550) | d=  0.422106 pp | arb=UNDECIDED
+RIFT | A=  1.278922% (1.173132..1.751356) | B=  2.228519% (2.227143..2.229664) | d=  0.949598 pp | arb=B>A
+-> g(5)=0.422106 pp | worst_unc=(0.422106031, 0.422106031) | worst_con=(0.422106031, 0.422106031) | hardest=SEOB | B>A_count=4/4 | minB-minA=0.854295 pp
+Event 6 | A_crit=(idx 3, u=16384, f=0.914781) | B_crit=(idx 3, u=256, f=0.545986)
+XPHM | A=  7.971879% (6.636551..8.096275) | B=  9.007216% (9.001035..9.012355) | d=  1.035337 pp | arb=B>A
+XPNR | A=  8.309524% (7.350458..8.398868) | B=  9.914677% (9.910498..9.918153) | d=  1.605153 pp | arb=B>A
+SEOB | A=  9.163011% (7.741632..9.295424) | B=  9.772047% (9.764443..9.778369) | d=  0.609035 pp | arb=B>A
+RIFT | A=  6.164548% (5.284225..6.246557) | B=  9.296296% (9.291021..9.300682) | d=  3.131748 pp | arb=B>A
+-> g(6)=0.609035 pp | worst_unc=(0.609035324, 0.609035324) | worst_con=(0.609035324, 0.609035324) | hardest=SEOB | B>A_count=4/4 | minB-minA=2.842667 pp
+Event 7 | A_crit=(idx 3, u=32768, f=0.957391) | B_crit=(idx 3, u=256, f=0.295986)
+XPHM | A=  9.965899% (8.852321..10.015460) | B= 14.422468% (14.417432..14.434444) | d=  4.456568 pp | arb=B>A
+XPNR | A=  9.822532% (8.844449..9.866062) | B= 14.381278% (14.376640..14.392311) | d=  4.558747 pp | arb=B>A
+SEOB | A= 10.346911% (9.278604..10.394457) | B= 15.156749% (15.151742..15.168656) | d=  4.809837 pp | arb=B>A
+RIFT | A=  8.995236% (8.033643..9.038032) | B= 12.855681% (12.851495..12.865636) | d=  3.860445 pp | arb=B>A
+-> g(7)=3.860445 pp | worst_unc=(3.860444935, 3.860444936) | worst_con=(3.860444936, 3.860444936) | hardest=RIFT | B>A_count=4/4 | minB-minA=3.860445 pp
+Event 8 | A_crit=(idx 3, u=16384, f=0.914781) | B_crit=(idx 3, u=256, f=0.545986)
+XPHM | A=  6.965438% (6.602549..6.999244) | B=  8.622132% (8.617088..8.626327) | d=  1.656694 pp | arb=B>A
+XPNR | A=  6.781328% (6.364517..6.820157) | B=  7.747721% (7.741792..7.752652) | d=  0.966393 pp | arb=B>A
+SEOB | A=  6.834990% (6.363990..6.878868) | B=  7.901821% (7.897024..7.905809) | d=  1.066830 pp | arb=B>A
+RIFT | A=  6.408274% (5.977444..6.448409) | B=  7.396160% (7.390994..7.400456) | d=  0.987886 pp | arb=B>A
+-> g(8)=0.966393 pp | worst_unc=(0.966392707, 0.966392708) | worst_con=(0.966392707, 0.966392707) | hardest=XPNR | B>A_count=4/4 | minB-minA=0.987886 pp
+
+Summary 40 deg^2: g>0 count nominal=8/8 (worst_low=8/8, worst_high=8/8) | mean8=3.844828 pp | min_g_event=Event 5 (g=0.422106 pp)
+Leave-one-out 7-event arithmetic means of g(e):
+omit Event 1: mean7=4.320642 pp | worst_round=(4.320641696, 4.320641697)
+omit Event 2: mean7=4.022373 pp | worst_round=(4.022372872, 4.022372873)
+omit Event 3: mean7=2.028673 pp | worst_round=(2.028672793, 2.028672793)
+omit Event 4: mean7=3.647436 pp | worst_round=(3.647435620, 3.647435620)
+omit Event 5: mean7=4.333789 pp | worst_round=(4.333788751, 4.333788752)
+omit Event 6: mean7=4.307085 pp | worst_round=(4.307084566, 4.307084567)
+omit Event 7: mean7=3.842597 pp | worst_round=(3.842597479, 3.842597480)
+omit Event 8: mean7=4.256034 pp | worst_round=(4.256033512, 4.256033512)
+Sensitivity Status at 40 deg^2 (non-adjudicative): PASS (does not override 4 deg^2 REFUTED)
