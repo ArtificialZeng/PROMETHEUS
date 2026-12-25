@@ -1,0 +1,193 @@
+==============================================================================
+GW03 VERIFICATION REPORT: S250830bp / GW250830_102418 EARLY-ALERT COVERAGE
+
+Input file           : GW03.txt
+UTF-8 byte count     : 3745 (expected 3745)
+SHA256 digest        : 593016059b430cfce2c3bf8a841ed4880c09783951d2b4cbdbe5cc2a58cd11bf
+Digest verified      : True
+Decimal precision    : 65 significant digits
+Pi (first 50 digits) : 3.14159265358979323846264338327950288419716939937510
+Order-12 pixel count : 201326592
+Full-sky area (deg^2): 41252.961249419271031294671466155723
+Order-12 unit (deg^2): 0.000204905675100382521903985100319762
+
+[1] STAGE NORMALIZATION AND ALERT DENSITY MONOTONICITY SELF-CHECKS
+Stage A: rows=14, units_sum=201326592, area=41252.961249419271 deg^2, raw_nonincreasing=True, monotonic_within_rounding=True, zero_tail_rounding_ties=[]
+Column sums (x10^12, tol +-7.0): alert=999999999999 (diff -1), XPHM=1000000000000 (diff +0), XPNR=1000000000000 (diff +0), SEOB=1000000000000 (diff +0), RIFT=999999999998 (diff -2)
+Stage B: rows=27, units_sum=201326592, area=41252.961249419271 deg^2, raw_nonincreasing=True, monotonic_within_rounding=True, zero_tail_rounding_ties=[]
+Column sums (x10^12, tol +-13.5): alert=1000000000000 (diff +0), XPHM=999999999999 (diff -1), XPNR=999999999999 (diff -1), SEOB=1000000000001 (diff +1), RIFT=1000000000001 (diff +1)
+Stage C: rows=27, units_sum=201326592, area=41252.961249419271 deg^2, raw_nonincreasing=True, monotonic_within_rounding=True, zero_tail_rounding_ties=[(26, 27)]
+Column sums (x10^12, tol +-13.5): alert=1000000000001 (diff +1), XPHM=999999999999 (diff -1), XPNR=999999999997 (diff -3), SEOB=1000000000002 (diff +2), RIFT=1000000000000 (diff +0)
+
+[2] COMPRESSED TABLE STRUCTURE FOR PRESET BUDGETS
+Stage A: input_rows=14 -> compressed_rows=14
+Row  1 (Src  1.. 1): units=    16384, area=[    0.00000,     3.35717] deg^2 | crosses={1,2,3}
+Row  2 (Src  2.. 2): units=    16384, area=[    3.35717,     6.71435] deg^2 | crosses={4,5,6}
+Row  3 (Src  3.. 3): units=    16384, area=[    6.71435,    10.07152] deg^2 | crosses={8}
+Row  4 (Src  4.. 4): units=    16384, area=[   10.07152,    13.42870] deg^2 | crosses={11}
+Row  5 (Src  5.. 5): units=    16384, area=[   13.42870,    16.78587] deg^2 | crosses={16}
+Row  6 (Src  6.. 6): units=    32768, area=[   16.78587,    23.50022] deg^2 | interior/tail (no preset boundary)
+Row  7 (Src  7.. 7): units=    16384, area=[   23.50022,    26.85740] deg^2 | crosses={24}
+Row  8 (Src  8.. 8): units=    16384, area=[   26.85740,    30.21457] deg^2 | interior/tail (no preset boundary)
+Row  9 (Src  9.. 9): units=    16384, area=[   30.21457,    33.57175] deg^2 | crosses={32}
+Row 10 (Src 10..10): units=   147456, area=[   33.57175,    63.78632] deg^2 | interior/tail (no preset boundary)
+Row 11 (Src 11..11): units=    16384, area=[   63.78632,    67.14349] deg^2 | crosses={64}
+Row 12 (Src 12..12): units=   294912, area=[   67.14349,   127.57263] deg^2 | interior/tail (no preset boundary)
+Row 13 (Src 13..13): units=    16384, area=[  127.57263,   130.92981] deg^2 | crosses={128}
+Row 14 (Src 14..14): units=200687616, area=[  130.92981, 41252.96125] deg^2 | interior/tail (no preset boundary)
+Stage B: input_rows=27 -> compressed_rows=27
+Row  1 (Src  1.. 1): units=     4880, area=[    0.00000,     0.99994] deg^2 | interior/tail (no preset boundary)
+Row  2 (Src  2.. 2): units=        4, area=[    0.99994,     1.00076] deg^2 | crosses={1}
+Row  3 (Src  3.. 3): units=     4876, area=[    1.00076,     1.99988] deg^2 | interior/tail (no preset boundary)
+Row  4 (Src  4.. 4): units=        4, area=[    1.99988,     2.00070] deg^2 | crosses={2}
+Row  5 (Src  5.. 5): units=     4876, area=[    2.00070,     2.99982] deg^2 | interior/tail (no preset boundary)
+Row  6 (Src  6.. 6): units=       16, area=[    2.99982,     3.00310] deg^2 | crosses={3}
+Row  7 (Src  7.. 7): units=     4864, area=[    3.00310,     3.99976] deg^2 | interior/tail (no preset boundary)
+Row  8 (Src  8.. 8): units=       16, area=[    3.99976,     4.00304] deg^2 | crosses={4}
+Row  9 (Src  9.. 9): units=     4864, area=[    4.00304,     4.99970] deg^2 | interior/tail (no preset boundary)
+Row 10 (Src 10..10): units=       16, area=[    4.99970,     5.00298] deg^2 | crosses={5}
+Row 11 (Src 11..11): units=     4864, area=[    5.00298,     5.99964] deg^2 | interior/tail (no preset boundary)
+Row 12 (Src 12..12): units=       16, area=[    5.99964,     6.00292] deg^2 | crosses={6}
+Row 13 (Src 13..13): units=     9744, area=[    6.00292,     7.99952] deg^2 | interior/tail (no preset boundary)
+Row 14 (Src 14..14): units=       16, area=[    7.99952,     8.00280] deg^2 | crosses={8}
+Row 15 (Src 15..15): units=    14592, area=[    8.00280,    10.99278] deg^2 | interior/tail (no preset boundary)
+Row 16 (Src 16..16): units=       64, area=[   10.99278,    11.00589] deg^2 | crosses={11}
+Row 17 (Src 17..17): units=    24368, area=[   11.00589,    15.99904] deg^2 | interior/tail (no preset boundary)
+Row 18 (Src 18..18): units=       64, area=[   15.99904,    16.01215] deg^2 | crosses={16}
+Row 19 (Src 19..19): units=    38976, area=[   16.01215,    23.99855] deg^2 | interior/tail (no preset boundary)
+Row 20 (Src 20..20): units=       64, area=[   23.99855,    24.01167] deg^2 | crosses={24}
+Row 21 (Src 21..21): units=    38976, area=[   24.01167,    31.99807] deg^2 | interior/tail (no preset boundary)
+Row 22 (Src 22..22): units=       64, area=[   31.99807,    32.01118] deg^2 | crosses={32}
+Row 23 (Src 23..23): units=   156096, area=[   32.01118,    63.99614] deg^2 | interior/tail (no preset boundary)
+Row 24 (Src 24..24): units=      256, area=[   63.99614,    64.04860] deg^2 | crosses={64}
+Row 25 (Src 25..25): units=   312064, area=[   64.04860,   127.99228] deg^2 | interior/tail (no preset boundary)
+Row 26 (Src 26..26): units=      256, area=[  127.99228,   128.04474] deg^2 | crosses={128}
+Row 27 (Src 27..27): units=200701696, area=[  128.04474, 41252.96125] deg^2 | interior/tail (no preset boundary)
+Stage C: input_rows=27 -> compressed_rows=27
+Row  1 (Src  1.. 1): units=     4880, area=[    0.00000,     0.99994] deg^2 | interior/tail (no preset boundary)
+Row  2 (Src  2.. 2): units=        4, area=[    0.99994,     1.00076] deg^2 | crosses={1}
+Row  3 (Src  3.. 3): units=     4876, area=[    1.00076,     1.99988] deg^2 | interior/tail (no preset boundary)
+Row  4 (Src  4.. 4): units=        4, area=[    1.99988,     2.00070] deg^2 | crosses={2}
+Row  5 (Src  5.. 5): units=     4876, area=[    2.00070,     2.99982] deg^2 | interior/tail (no preset boundary)
+Row  6 (Src  6.. 6): units=       16, area=[    2.99982,     3.00310] deg^2 | crosses={3}
+Row  7 (Src  7.. 7): units=     4864, area=[    3.00310,     3.99976] deg^2 | interior/tail (no preset boundary)
+Row  8 (Src  8.. 8): units=       16, area=[    3.99976,     4.00304] deg^2 | crosses={4}
+Row  9 (Src  9.. 9): units=     4864, area=[    4.00304,     4.99970] deg^2 | interior/tail (no preset boundary)
+Row 10 (Src 10..10): units=       16, area=[    4.99970,     5.00298] deg^2 | crosses={5}
+Row 11 (Src 11..11): units=     4864, area=[    5.00298,     5.99964] deg^2 | interior/tail (no preset boundary)
+Row 12 (Src 12..12): units=       16, area=[    5.99964,     6.00292] deg^2 | crosses={6}
+Row 13 (Src 13..13): units=     9744, area=[    6.00292,     7.99952] deg^2 | interior/tail (no preset boundary)
+Row 14 (Src 14..14): units=       16, area=[    7.99952,     8.00280] deg^2 | crosses={8}
+Row 15 (Src 15..15): units=    14608, area=[    8.00280,    10.99606] deg^2 | interior/tail (no preset boundary)
+Row 16 (Src 16..16): units=       64, area=[   10.99606,    11.00917] deg^2 | crosses={11}
+Row 17 (Src 17..17): units=    24352, area=[   11.00917,    15.99904] deg^2 | interior/tail (no preset boundary)
+Row 18 (Src 18..18): units=       64, area=[   15.99904,    16.01215] deg^2 | crosses={16}
+Row 19 (Src 19..19): units=    38976, area=[   16.01215,    23.99855] deg^2 | interior/tail (no preset boundary)
+Row 20 (Src 20..20): units=       64, area=[   23.99855,    24.01167] deg^2 | crosses={24}
+Row 21 (Src 21..21): units=    38976, area=[   24.01167,    31.99807] deg^2 | interior/tail (no preset boundary)
+Row 22 (Src 22..22): units=       64, area=[   31.99807,    32.01118] deg^2 | crosses={32}
+Row 23 (Src 23..23): units=   156032, area=[   32.01118,    63.98303] deg^2 | interior/tail (no preset boundary)
+Row 24 (Src 24..24): units=      256, area=[   63.98303,    64.03548] deg^2 | crosses={64}
+Row 25 (Src 25..25): units=   312128, area=[   64.03548,   127.99228] deg^2 | interior/tail (no preset boundary)
+Row 26 (Src 26..26): units=      256, area=[  127.99228,   128.04474] deg^2 | crosses={128}
+Row 27 (Src 27..27): units=200701696, area=[  128.04474, 41252.96125] deg^2 | interior/tail (no preset boundary)
+
+[3] PRIMARY ADJUDICATION AT 4 SQUARE DEGREES (THRESHOLD = 50%)
+Stage A [PRIMARY TEST] | CritRow=2, CritUnits=16384, Band=[3.357175, 6.714349] deg^2, AreaFraction=0.191478102694796
+alert: Expected=19.5858225400% (add_tol +-5.9574e-11%, simplex=[19.5858225400%, 19.5858225401%]) | Conservative=[16.6257699434%, 32.0847313336%]
+XPHM : Expected=0.0362317107% (add_tol +-5.9574e-11%, simplex=[0.0362317107%, 0.0362317108%]) | Conservative=[0.0000000000%, 0.1892211704%]
+XPNR : Expected=0.0077953394% (add_tol +-5.9574e-11%, simplex=[0.0077953394%, 0.0077953394%]) | Conservative=[0.0000000000%, 0.0407113883%]
+SEOB : Expected=0.0000000000% (add_tol +-5.9574e-11%, simplex=[0.0000000000%, 0.0000000001%]) | Conservative=[0.0000000000%, 0.0000000000%]
+RIFT : Expected=0.2093171391% (add_tol +-5.9574e-11%, simplex=[0.2093171390%, 0.2093171391%]) | Conservative=[0.0000520755%, 1.0929449997%]
+Stage B [PRIMARY TEST] | CritRow=8, CritUnits=16, Band=[3.999759, 4.003037] deg^2, AreaFraction=0.073577159470754
+alert: Expected=73.0197083073% (add_tol +-3.5368e-10%, simplex=[73.0197083069%, 73.0197083076%]) | Conservative=[73.0182298809%, 73.0383234316%]
+XPHM : Expected=89.0739410291% (add_tol +-3.5368e-10%, simplex=[89.0739410288%, 89.0739410295%]) | Conservative=[89.0723738991%, 89.0936730366%]
+XPNR : Expected=88.8989789315% (add_tol +-3.5368e-10%, simplex=[88.8989789312%, 88.8989789319%]) | Conservative=[88.8977261390%, 88.9147530606%]
+SEOB : Expected=89.9933159023% (add_tol +-3.5368e-10%, simplex=[89.9933159019%, 89.9933159027%]) | Conservative=[89.9914784084%, 90.0164521083%]
+RIFT : Expected=67.7538847819% (add_tol +-3.5368e-10%, simplex=[67.7538847816%, 67.7538847823%]) | Conservative=[67.7528856206%, 67.7664653964%]
+Stage C [COMPARISON ONLY (NON-ADJUDICATING)] | CritRow=8, CritUnits=16, Band=[3.999759, 4.003037] deg^2, AreaFraction=0.073577159470754
+alert: Expected=91.3587903742% (add_tol +-3.5368e-10%, simplex=[91.3587903739%, 91.3587903746%]) | Conservative=[91.3576909864%, 91.3726329583%]
+XPHM : Expected=88.2211388777% (add_tol +-3.5368e-10%, simplex=[88.2211388774%, 88.2211388781%]) | Conservative=[88.2208725556%, 88.2244921863%]
+XPNR : Expected=88.1303358608% (add_tol +-3.5368e-10%, simplex=[88.1303358604%, 88.1303358611%]) | Conservative=[88.1296981882%, 88.1383649072%]
+SEOB : Expected=89.1690965648% (add_tol +-3.5368e-10%, simplex=[89.1690965644%, 89.1690965651%]) | Conservative=[89.1684668738%, 89.1770251134%]
+RIFT : Expected=67.5085012757% (add_tol +-3.5368e-10%, simplex=[67.5085012754%, 67.5085012761%]) | Conservative=[67.5074398836%, 67.5218654489%]
+
+--- 4 deg^2 Hypothesis Verdict Summary ---
+Stage A all 4 expected < 50% (incl. rounding) : True
+Closest Stage A model to 50% : RIFT at 0.2093171391% (margin below 50%: 49.7906828609%)
+Stage A adversarial upper tie-break + rounding max (RIFT): 1.0929449998% (all < 50%: True)
+Stage B all 4 expected > 50% (incl. rounding) : True
+Closest Stage B model to 50% : RIFT at 67.7538847819% (margin above 50%: 17.7538847819%)
+Stage B adversarial lower tie-break + rounding min (RIFT): 67.7528856202% (all > 50%: True)
+FINAL PRE-FROZEN HYPOTHESIS VERDICT           : CONFIRMED
+ROBUST TO EXTREME TIE-BREAKING + ROUNDING     : True
+
+[4] COVERAGE SUMMARY ACROSS ALL 13 PRESET AREA BUDGETS
+--- Stage A ---
+Budg |Alert_Exp [Alert_Lo, Alert_Hi] | XPHM_Exp | XPNR_Exp | SEOB_Exp | RIFT_Exp | Min4_Exp (Mod) | Max4_Exp (Mod) | [Min4_Lo, Max4_Hi]
+1 | 4.9523% [ 0.0000%,16.6258%] | 0.0000% | 0.0000% | 0.0000% | 0.0000% | 0.0000% (XPHM) | 0.0000% (RIFT) | [ 0.0000%, 0.0001%]
+2 | 9.9046% [ 0.0000%,16.6258%] | 0.0000% | 0.0000% | 0.0000% | 0.0000% | 0.0000% (XPHM) | 0.0000% (RIFT) | [ 0.0000%, 0.0001%]
+3 |14.8569% [ 0.0000%,16.6258%] | 0.0000% | 0.0000% | 0.0000% | 0.0000% | 0.0000% (XPHM) | 0.0000% (RIFT) | [ 0.0000%, 0.0001%]
+4 |19.5858% [16.6258%,32.0847%] | 0.0362% | 0.0078% | 0.0000% | 0.2093% | 0.0000% (SEOB) | 0.2093% (RIFT) | [ 0.0000%, 1.0929%]
+5 |24.1906% [16.6258%,32.0847%] | 0.0926% | 0.0199% | 0.0000% | 0.5349% | 0.0000% (SEOB) | 0.5349% (RIFT) | [ 0.0000%, 1.0929%]
+6 |28.7953% [16.6258%,32.0847%] | 0.1490% | 0.0320% | 0.0000% | 0.8604% | 0.0000% (SEOB) | 0.8604% (RIFT) | [ 0.0000%, 1.0929%]
+8 |37.8591% [32.0847%,47.1631%] | 0.2628% | 0.1169% | 0.0276% | 1.6660% | 0.0276% (SEOB) | 1.6660% (RIFT) | [ 0.0000%, 2.5894%]
+11 |49.6062% [47.1631%,55.9968%] | 14.9300% | 13.8007% | 14.5282% | 14.6825% | 13.8007% (XPNR) | 14.9300% (XPHM) | [ 0.0722%,52.9864%]
+16 |61.6273% [55.9968%,63.3482%] | 52.9864% | 49.2738% | 52.3422% | 46.3156% | 46.3156% (RIFT) | 52.9864% (XPHM) | [46.3154%,52.9864%]
+24 |73.0343% [72.4924%,76.1330%] | 53.3907% | 49.3864% | 52.7116% | 46.6541% | 46.6541% (RIFT) | 53.3907% (XPHM) | [46.6541%,53.3907%]
+32 |80.9363% [79.4582%,82.2375%] | 61.7119% | 58.7409% | 61.7490% | 58.8587% | 58.7409% (XPNR) | 61.7490% (SEOB) | [58.7409%,61.7490%]
+64 |94.3283% [94.3012%,94.7268%] | 98.5140% | 98.2838% | 98.5902% | 95.9758% | 95.9758% (RIFT) | 98.5902% (SEOB) | [95.9758%,98.5902%]
+128 |98.0866% [98.0770%,98.1521%] | 99.7214% | 99.3489% | 99.4592% | 98.8129% | 98.8129% (RIFT) | 99.7214% (XPHM) | [98.8129%,99.7214%]
+--- Stage B ---
+Budg |Alert_Exp [Alert_Lo, Alert_Hi] | XPHM_Exp | XPNR_Exp | SEOB_Exp | RIFT_Exp | Min4_Exp (Mod) | Max4_Exp (Mod) | [Min4_Lo, Max4_Hi]
+1 |32.9548% [32.9532%,32.9741%] | 46.1188% | 46.8331% | 47.1032% | 26.2171% | 26.2171% (RIFT) | 47.1032% (SEOB) | [26.2153%,47.1205%]
+2 |52.9804% [52.9785%,52.9913%] | 69.8538% | 70.5404% | 70.5722% | 44.8073% | 44.8073% (RIFT) | 70.5722% (SEOB) | [44.8062%,70.5802%]
+3 |65.2735% [65.2718%,65.3034%] | 82.3149% | 82.4782% | 83.0617% | 58.1144% | 58.1144% (RIFT) | 83.0617% (SEOB) | [58.1121%,83.1042%]
+4 |73.0197% [73.0182%,73.0383%] | 89.0739% | 88.8990% | 89.9933% | 67.7539% | 67.7539% (RIFT) | 89.9933% (SEOB) | [67.7529%,90.0165%]
+5 |78.0229% [78.0217%,78.0349%] | 93.0069% | 92.9052% | 93.9461% | 75.1426% | 75.1426% (RIFT) | 93.9461% (SEOB) | [75.1411%,93.9621%]
+6 |81.3609% [81.3599%,81.3693%] | 95.0450% | 94.9585% | 95.8529% | 79.8269% | 79.8269% (RIFT) | 95.8529% (SEOB) | [79.8231%,95.8665%]
+8 |86.0202% [86.0192%,86.0255%] | 96.7099% | 96.7722% | 97.2372% | 84.5963% | 84.5963% (RIFT) | 97.2372% (SEOB) | [84.5947%,97.2377%]
+11 |90.5867% [90.5779%,90.5939%] | 97.8660% | 98.0052% | 98.1129% | 88.4670% | 88.4670% (RIFT) | 98.1129% (SEOB) | [88.4668%,98.1129%]
+16 |94.8746% [94.8740%,94.8816%] | 98.9193% | 99.0792% | 98.9094% | 93.0083% | 93.0083% (RIFT) | 99.0792% (XPNR) | [93.0050%,99.0851%]
+24 |97.5722% [97.5719%,97.5744%] | 99.4893% | 99.6829% | 99.3650% | 96.7686% | 96.7686% (RIFT) | 99.6829% (XPNR) | [96.7686%,99.6849%]
+32 |98.6062% [98.6060%,98.6071%] | 99.6675% | 99.8318% | 99.4256% | 98.2673% | 98.2673% (RIFT) | 99.8318% (XPNR) | [98.2673%,99.8319%]
+64 |99.5552% [99.5552%,99.5558%] | 99.7283% | 99.9770% | 99.4780% | 99.5931% | 99.4780% (SEOB) | 99.9770% (XPNR) | [99.4780%,99.9770%]
+128 |99.8705% [99.8705%,99.8706%] | 99.7297% | 99.9999% | 99.4910% | 99.8819% | 99.4910% (SEOB) | 99.9999% (XPNR) | [99.4910%,99.9999%]
+--- Stage C ---
+Budg |Alert_Exp [Alert_Lo, Alert_Hi] | XPHM_Exp | XPNR_Exp | SEOB_Exp | RIFT_Exp | Min4_Exp (Mod) | Max4_Exp (Mod) | [Min4_Lo, Max4_Hi]
+1 |47.7493% [47.7473%,47.7749%] | 43.4620% | 44.1815% | 44.8728% | 26.3543% | 26.3543% (RIFT) | 44.8728% (SEOB) | [26.3529%,44.8911%]
+2 |72.1313% [72.1292%,72.1433%] | 67.2409% | 67.9406% | 68.2571% | 44.3114% | 44.3114% (RIFT) | 68.2571% (SEOB) | [44.3100%,68.2620%]
+3 |84.7788% [84.7771%,84.8067%] | 81.1040% | 81.2087% | 81.8810% | 57.6918% | 57.6918% (RIFT) | 81.8810% (SEOB) | [57.6901%,81.9066%]
+4 |91.3588% [91.3577%,91.3726%] | 88.2211% | 88.1303% | 89.1691% | 67.5085% | 67.5085% (RIFT) | 89.1691% (SEOB) | [67.5074%,89.1770%]
+5 |94.7459% [94.7452%,94.7532%] | 92.5203% | 92.3961% | 93.4560% | 74.9001% | 74.9001% (RIFT) | 93.4560% (SEOB) | [74.8967%,93.4759%]
+6 |96.6456% [96.6451%,96.6498%] | 95.0980% | 94.8359% | 95.8320% | 79.9661% | 79.9661% (RIFT) | 95.8320% (SEOB) | [79.9643%,95.8327%]
+8 |98.4394% [98.4391%,98.4408%] | 97.5739% | 97.1622% | 97.8367% | 86.0639% | 86.0639% (RIFT) | 97.8367% (SEOB) | [86.0636%,97.8386%]
+11 |99.3717% [99.3710%,99.3733%] | 98.7926% | 98.2861% | 98.7727% | 90.7364% | 90.7364% (RIFT) | 98.7926% (XPHM) | [90.7364%,98.7926%]
+16 |99.7489% [99.7489%,99.7494%] | 99.4029% | 99.0774% | 99.2432% | 94.2368% | 94.2368% (RIFT) | 99.4029% (XPHM) | [94.2367%,99.4030%]
+24 |99.9045% [99.9045%,99.9046%] | 99.5283% | 99.5431% | 99.3359% | 95.5675% | 95.5675% (RIFT) | 99.5431% (XPNR) | [95.5675%,99.5435%]
+32 |99.9637% [99.9636%,99.9637%] | 99.5821% | 99.6817% | 99.3568% | 95.9728% | 95.9728% (RIFT) | 99.6817% (XPNR) | [95.9727%,99.6817%]
+64 |99.9999% [99.9999%,99.9999%] | 99.7067% | 99.9049% | 99.4752% | 98.1058% | 98.1058% (RIFT) | 99.9049% (XPNR) | [98.1057%,99.9049%]
+128 |100.0000% [100.0000%,100.0000%] | 99.7359% | 99.9995% | 99.5098% | 99.5593% | 99.5098% (SEOB) | 99.9995% (XPNR) | [99.5098%,99.9995%]
+
+[5] SECONDARY WORST-CASE (MIN OF 4 CATALOG SOLUTIONS) BUDGET INTERVALS
+Stage A:
+Worst-case Expected >= 50% : between 24 and 32 deg^2 (46.6541% at 24 deg^2 -> 58.7409% at 32 deg^2)
+Worst-case Lower    >= 50% : between 24 and 32 deg^2 (46.6541% at 24 deg^2 -> 58.7409% at 32 deg^2)
+Worst-case Upper    >= 50% : between 24 and 32 deg^2 (46.6541% at 24 deg^2 -> 58.7409% at 32 deg^2)
+Worst-case Expected >= 90% : between 32 and 64 deg^2 (58.7409% at 32 deg^2 -> 95.9758% at 64 deg^2)
+Worst-case Lower    >= 90% : between 32 and 64 deg^2 (58.7409% at 32 deg^2 -> 95.9758% at 64 deg^2)
+Worst-case Upper    >= 90% : between 32 and 64 deg^2 (58.7409% at 32 deg^2 -> 95.9766% at 64 deg^2)
+Stage B:
+Worst-case Expected >= 50% : between 2 and 3 deg^2 (44.8073% at 2 deg^2 -> 58.1144% at 3 deg^2)
+Worst-case Lower    >= 50% : between 2 and 3 deg^2 (44.8062% at 2 deg^2 -> 58.1121% at 3 deg^2)
+Worst-case Upper    >= 50% : between 2 and 3 deg^2 (44.8132% at 2 deg^2 -> 58.1531% at 3 deg^2)
+Worst-case Expected >= 90% : between 11 and 16 deg^2 (88.4670% at 11 deg^2 -> 93.0083% at 16 deg^2)
+Worst-case Lower    >= 90% : between 11 and 16 deg^2 (88.4668% at 11 deg^2 -> 93.0050% at 16 deg^2)
+Worst-case Upper    >= 90% : between 11 and 16 deg^2 (88.4672% at 11 deg^2 -> 93.0489% at 16 deg^2)
+Stage C:
+Worst-case Expected >= 50% : between 2 and 3 deg^2 (44.3114% at 2 deg^2 -> 57.6918% at 3 deg^2)
+Worst-case Lower    >= 50% : between 2 and 3 deg^2 (44.3100% at 2 deg^2 -> 57.6901% at 3 deg^2)
+Worst-case Upper    >= 50% : between 2 and 3 deg^2 (44.3194% at 2 deg^2 -> 57.7198% at 3 deg^2)
+Worst-case Expected >= 90% : between 8 and 11 deg^2 (86.0639% at 8 deg^2 -> 90.7364% at 11 deg^2)
+Worst-case Lower    >= 90% : between 8 and 11 deg^2 (86.0636% at 8 deg^2 -> 90.7364% at 11 deg^2)
+Worst-case Upper    >= 90% : between 8 and 11 deg^2 (86.0658% at 8 deg^2 -> 90.7364% at 11 deg^2)
