@@ -1,0 +1,54 @@
+{
+  "reference": "Chang, Coriani, W\u00f6rner et al., Nature Physics 21, 137-145 (2025)",
+  "gas_norm_err": 1.270095140171179e-13,
+  "gas_basis_conv_max_dP": 0.03666706899945929,
+  "ablation_no8b_max_Au": 2.9528588128150364e-28,
+  "gas_beats": {
+    "anti_phase_r": -0.9741207595234419,
+    "peaks_401_fs": [
+      54.0,
+      121.2
+    ],
+    "peaks_3995_fs": [
+      33.6,
+      83.60000000000001,
+      152.8
+    ],
+    "period_401_fs": 67.2,
+    "period_3995_fs": 50.00000000000001,
+    "mod_depth_401": 0.25654161691218574,
+    "mod_depth_3995": 0.44867151514019277
+  },
+  "aq_static_beats": {
+    "anti_phase_r": -0.7973475251313618,
+    "peaks_401_fs": [
+      55.2,
+      120.4
+    ],
+    "peaks_3995_fs": [
+      84.0,
+      144.0
+    ],
+    "period_401_fs": 65.2,
+    "period_3995_fs": 60.0,
+    "mod_depth_401": 0.19012357400108207,
+    "mod_depth_3995": 0.14419332285238037
+  },
+  "aq_dyn_beats": {
+    "anti_phase_r": -0.9907557975928232,
+    "peaks_401_fs": [
+      42.800000000000004
+    ],
+    "peaks_3995_fs": [],
+    "period_401_fs": NaN,
+    "period_3995_fs": NaN,
+    "mod_depth_401": 0.0344098057150048,
+    "mod_depth_3995": 0.0646961683011251
+  },
+  "beat_suppression_ratio_gas_over_aq": 7.455479959316299,
+  "post40fs_coh01_rms_gas": 0.3359073627981508,
+  "post40fs_coh01_rms_aq_dyn": 0.14775161245898183,
+  "post40fs_coh_dephasing_factor": 2.2734598777485693,
+  "M_bath_realizations": 36,
+  "runtime_sec": 99.08
+}
