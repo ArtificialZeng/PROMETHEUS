@@ -20,7 +20,7 @@
 |---|---|---|
 | [八次引力波事件的双初报](studies/PairedSkyAlerts/README.zh-CN.md) | 跨事件检验 | 固定 4 平方度时，六例在四份事后图上均有改善，未达到七例的要求。扩大到 40 平方度，八例均改善。 |
 | [引力波警报的四平方度](studies/AlertSkyCoverage/README.zh-CN.md) | 单个事件回顾 | 在同一面积下，约 24 秒首报对四份事后图的期望覆盖均低于 0.21%，约五分钟的第二张图为 67.75% 至 89.99%。 |
-| [二维 TMD 谱可辨识性与 $G_1$–$G_2$ 能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 解析定理、$G_1$–$G_2$ 基准与配对实验数据 | 证明非对称并峰 $(\Delta/g_1)^2 = r^3/(2r+1)$、四次方 $D_{\mathrm{KL}}=\frac{1}{16}(\Delta/g)^4$（$N^{-1/4}$ 克拉默–拉奥界）与最小三元组（$\mathrm{rank}\,J=1\to 2\to 3$）；严格守恒 Karlsson–Stefanucci $G_1$–$G_2$ 通过零泵浦与层选择消融（$t_\perp=0\to 1.4\times 10^{-26}\%$）；配对真实 $\mathrm{Au/WSe}_2$ tr-ARPES+FED 显示 $141\;\mathrm{fs}$ 展宽峰 vs. $1188\;\mathrm{fs}$ 晶格 MSD；原始 $\mathrm{MoS}_2$ FED 显示 $9.8\times$ $K/\Gamma$ 选择性；二维模型采用参数化紧束缚顶点。 |
+| [二维 TMD 谱可辨识性与 $G_1$–$G_2$ 能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 解析界、收敛 $G_1$–$G_2$ 基准与公开实验数据 | 将 Norman–Ren 非对称并峰条件应用于能带反折叠，推导实轴精确闭式 $D_{\mathrm{KL}}^{\min}(d)=\ln[(1+\sqrt{1+d^2})^2/(4\sqrt{1+d^2})]=\frac{1}{16}d^4+O(d^6)$（修正 $[-6\bar{g},6\bar{g}]$ 窗 $N^{-1/4}$ 统计尺度与 $51.9\%$ MC 功效）及一致的三参数汇总雅可比零空间；完成 Fock 基收敛（$N_{\mathrm{ph}}=160,224$）Peierls–SSH、二维 $\mathrm{WS}_2$ 纯电声 vs. 附加 $g_{ee}$ 敏感性审计及 $\Delta t=0.0625\;\mathrm{fs}$ 解耦 $\Sigma/\Gamma$ 双层消融（$t_\perp=0\to 0\%$，完整 $51.1\%$），并透明报告 GKBA 正定性漂移与实验溯源。 |
 | [DAMA 到 ANAIS 的反冲谱转移](studies/RecoilTransfer/README.zh-CN.md) | 条件估计 | 报告最小值约 6.72，门槛 4.6。源码摘要有差异，待复现。 |
 | [W 玻色子质量与质子结构](studies/WMassMixture/README.zh-CN.md) | 条件界 | 其余跨实验误差不相关时，报告最小差距为 3.196 个合成标准差。源码校验值有差异，待复现。 |
 | [碘化钠年调制](studies/AnnualModulation/README.zh-CN.md) | 有条件的数值估计 | 三组实验共用可见能谱时，报告的反向分量下限为每天每公斤约 0.097 次。源码摘要不符，待独立复核。 |

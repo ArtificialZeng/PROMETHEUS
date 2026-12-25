@@ -21,10 +21,19 @@ import glob
 import json
 import os
 import time
+from pathlib import Path
 import h5py
 import numpy as np
 from scipy.optimize import curve_fit
 from scipy.special import erf
+
+_HERE = Path(__file__).resolve().parent
+if (_HERE.parent / "README.md").is_file():
+    _RAW_ROOT = _HERE.parent / "raw_data"
+    _PROC_ROOT = _HERE.parent / "data"
+else:
+    _RAW_ROOT = _HERE.parents[1] / "data" / "raw"
+    _PROC_ROOT = _HERE.parents[1] / "data" / "processed"
 
 
 def lorentz_bg(x, amp, x0, fwhm, c0, c1):
@@ -77,8 +86,8 @@ def master_2H_MoTe2():
     print("\n" + "="*80)
     print("1. MASTER 2H-MoTe2 5-FLUENCE 4D TOMOGRAPHY (20 GB, CB-LOCKED t0 + K-Gamma CONTROL)")
     print("="*80)
-    base = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/2H_MoTe2/unpacked/Zenodo/Experimental_Data"
-    tbase = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/2H_MoTe2/unpacked/Zenodo/Theory_Data/Fig4"
+    base = str(_RAW_ROOT / "2H_MoTe2/unpacked/Zenodo/Experimental_Data")
+    tbase = str(_RAW_ROOT / "2H_MoTe2/unpacked/Zenodo/Theory_Data/Fig4")
     densities = [2.7e13, 3.7e13, 4.7e13, 6.8e13, 7.8e13]
 
     # Load static_nopump & static_pump to locate EXACT K, Sigma, Gamma valleys using TRUE CB (+0.85..+1.55 eV)!
@@ -285,7 +294,7 @@ def master_1T_TiSe2():
     print("\n" + "="*80)
     print("2. MASTER 1T-TiSe2: CLEAN SHADOW BAND [-0.62,-0.28 eV] + MDC + POLARIZATION CONTROL")
     print("="*80)
-    base = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/1T_TiSe2/unpacked/data for zenodo"
+    base = str(_RAW_ROOT / "1T_TiSe2/unpacked/data for zenodo")
     with h5py.File(f"{base}/data3.h5", "r") as f:
         E_raw = f["E"][:].ravel()
         kx = f["kx"][:].ravel()
@@ -416,7 +425,7 @@ def master_Td_MoTe2():
     print("\n" + "="*80)
     print("3. MASTER Td-MoTe2: 2D BZ COMPLEX SELF-ENERGY + 0.39 THz SHEAR + LIFSHITZ POCKET")
     print("="*80)
-    path = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/Td_MoTe2/201905_MoTe2.nxs"
+    path = str(_RAW_ROOT / "Td_MoTe2/201905_MoTe2.nxs")
     with h5py.File(path, "r") as f:
         I = f["entry/data/Photoemission intensity"][:]  # (96, 100, 50, 50)
         E = f["entry/data/calculated_Energy"][:].ravel()
@@ -505,7 +514,7 @@ def master_MoS2_FED():
     print("\n" + "="*80)
     print("4. MASTER MoS2 FED: NONTHERMAL PHONON ENTROPY, ANISOTROPY & SCREENING ERROR")
     print("="*80)
-    base = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/MoS2_FED/unpacked/nonthermal_phonon_temperature"
+    base = str(_RAW_ROOT / "MoS2_FED/unpacked/nonthermal_phonon_temperature")
     times = [10, 30, 50, 80, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000]
     rows = []
     for t in times:
@@ -552,7 +561,7 @@ def master_Au_WSe2():
     print("\n" + "="*80)
     print("5. MASTER Au/WSe2: METIS 4D INTERFACIAL TRANSFER + PHOIBOS METADATA AUDIT")
     print("="*80)
-    base = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw/Au_WSe2/unpacked/trARPES"
+    base = str(_RAW_ROOT / "Au_WSe2/unpacked/trARPES")
     with h5py.File(f"{base}/trARPES_Metis_002.mpes.nxs", "r") as f:
         I = np.transpose(f["entry/data/data"][:], (3, 2, 0, 1))  # (delay=100, E=200, kx=80, ky=80)
         kx = f["entry/data/kx"][:].ravel()
@@ -616,7 +625,7 @@ if __name__ == "__main__":
         "MoS2_FED": master_MoS2_FED(),
         "Au_WSe2": master_Au_WSe2(),
     }
-    p = "/Users/zeng/Documents/Antigravity/SlevelScience/data/processed/master_5material_tomography.json"
+    p = str(_PROC_ROOT / "master_5material_tomography.json")
     with open(p, "w") as fp:
         json.dump(out, fp)
     print(f"\nMASTER 5-MATERIAL TOMOGRAPHY COMPLETED in {time.time()-t0:.1f}s -> {p}")

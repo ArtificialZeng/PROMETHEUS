@@ -1,31 +1,37 @@
 r"""
-PUBLICATION FIGURE GENERATOR (v2.1 — Visual-QA Polished PRX / Nature Physics Standard):
+PUBLICATION FIGURE GENERATOR (v3 — Converged Benchmarks, Honest Sensitivity & Exact Closed-Form KL):
 Generates 4 high-resolution (300 DPI PNG + vector PDF) multi-panel publication figures
-directly from verified v2 processed JSON outputs — ZERO hardcoded/uncalibrated coordinates,
+directly from verified v3 processed JSON outputs — ZERO hardcoded/uncalibrated coordinates,
 ZERO text/legend overlaps, clean math typography, and strict data provenance labeling.
 """
 
 import json
 import os
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
-PROC_DIR = "/Users/zeng/Documents/Antigravity/SlevelScience/data/processed"
-FIG_DIR = "/Users/zeng/Documents/Antigravity/SlevelScience/results/figures"
+_HERE = Path(__file__).resolve().parent
+if (_HERE.parent / "README.md").is_file():
+    PROC_DIR = str(_HERE.parent / "data")
+    FIG_DIR = str(_HERE.parent / "figures")
+else:
+    PROC_DIR = str(_HERE.parents[1] / "data" / "processed")
+    FIG_DIR = str(_HERE.parents[1] / "results" / "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 9.3,
-    "axes.titlesize": 10.3,
+    "font.size": 9.2,
+    "axes.titlesize": 10.1,
     "axes.titleweight": "bold",
-    "axes.labelsize": 9.6,
-    "xtick.labelsize": 8.6,
-    "ytick.labelsize": 8.6,
-    "legend.fontsize": 7.8,
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 7.5,
     "axes.linewidth": 1.0,
     "lines.linewidth": 1.8,
     "savefig.dpi": 300,
@@ -59,9 +65,9 @@ def make_fig1():
         ws2 = json.load(f)
 
     fig = plt.figure(figsize=(13.8, 9.8))
-    gs = GridSpec(2, 2, figure=fig, wspace=0.28, hspace=0.34)
+    gs = GridSpec(2, 2, figure=fig, wspace=0.28, hspace=0.35)
 
-    # ---- Panel (a): Exact Asymmetric Spectral Observability Phase Diagram ----
+    # ---- Panel (a): Asymmetric Spectral Observability Phase Diagram ----
     ax = fig.add_subplot(gs[0, 0])
     r_vals = np.geomspace(0.25, 6.0, 400)
     gbar_merge = 0.5 * (1.0 + r_vals) * np.sqrt((2.0 * r_vals + 1.0) / (r_vals ** 3))
@@ -72,31 +78,29 @@ def make_fig1():
 
     ax.fill_between(r_vals, 0.0, gbar_merge, color=C_LIGHT_BLUE, alpha=0.52, label="Bimodal (resolved gap)")
     ax.fill_between(r_vals, gbar_merge, 6.8, color=C_LIGHT_RED, alpha=0.35, label="Unimodal (merged peak)")
-    ax.plot(r_vals, gbar_merge, color=C_RED, lw=2.3, label=r"Peak merging: $\bar{g}/\Delta=\frac{1+r}{2}\sqrt{\frac{2r+1}{r^3}}$")
+    ax.plot(r_vals, gbar_merge, color=C_RED, lw=2.3, label=r"Peak merging (Ren 2012): $\bar{g}/\Delta=\frac{1+r}{2}\sqrt{\frac{2r+1}{r^3}}$")
     ax.plot(r_gt1, gbar_ep_gt, "--", color=C_PURPLE, lw=1.9, label=r"Exceptional point: $|g_1-g_2|=2\Delta$")
     ax.plot(r_lt1, gbar_ep_lt, "--", color=C_PURPLE, lw=1.9)
 
     ax.scatter([1.0], [np.sqrt(3)], color=C_RED, edgecolor="white", s=75, zorder=6)
-    ax.annotate(r"Symmetric $r=1$" + "\n" + r"$\bar{g}/\Delta=\sqrt{3}\approx 1.73$",
-                xy=(1.0, np.sqrt(3)), xytext=(0.30, 1.35),
+    ax.annotate(r"Norman (2007) $r=1$" + "\n" + r"$\bar{g}/\Delta=\sqrt{3}\approx 1.73$",
+                xy=(1.0, np.sqrt(3)), xytext=(0.28, 1.35),
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.1),
-                fontsize=7.9, color=C_RED, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=C_RED, alpha=0.88, lw=0.7))
+                fontsize=7.6, color=C_RED, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=C_RED, alpha=0.90, lw=0.7))
 
-    # Overlay dynamical trajectory of 2D WS2 True G1-G2 (A0=0.085) up to t=82 fs (through merging + EP, clear of legend!)
+    # Overlay BOTH pure microscopic e-ph AND +param e-e trajectories for WS2 (A0=0.085)
     run85 = ws2["runs"]["A0_0.085"]["L3_True_G1G2"]
-    r_traj = np.array(run85["r_asym"])
-    gbar_D_traj = 1.0 / np.maximum(np.array(run85["Delta_over_gbar"]), 1e-3)
     t_traj = np.array(run85["t_fs"])
-    m_tr = (t_traj <= 82.0) & (gbar_D_traj <= 3.6)
-    ax.plot(r_traj[m_tr], gbar_D_traj[m_tr], color=C_TEAL, lw=2.4, zorder=5,
-            label=r"2D WS$_2$ True $G_1$–$G_2$ ($A_0=0.085$)")
-    ax.scatter([r_traj[m_tr][0], r_traj[m_tr][-1]], [gbar_D_traj[m_tr][0], gbar_D_traj[m_tr][-1]],
-               color=[C_NAVY, C_TEAL], s=42, zorder=7)
-    ax.annotate(r"$t=0$", xy=(r_traj[m_tr][0], gbar_D_traj[m_tr][0]), xytext=(0.50, 0.25),
-                arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.0), fontsize=7.9, color=C_NAVY, fontweight="bold")
-    ax.annotate(r"$t=82$ fs", xy=(r_traj[m_tr][-1], gbar_D_traj[m_tr][-1]), xytext=(2.25, 2.75),
-                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.0), fontsize=7.9, color=C_TEAL, fontweight="bold")
+    for subk, lbl, col, ls, tmax in [
+        ("ep_only_microscopic", r"WS$_2$ L3 pure $e$-ph ($t\leq 98$ fs)", C_NAVY, "-", 98.0),
+        ("with_param_ee",       r"WS$_2$ L3 $+g_{ee}$ model ($t\leq 82$ fs)", C_TEAL, "--", 82.0),
+    ]:
+        r_tr = np.array(run85[subk]["r_asym"])
+        gb_tr = 1.0 / np.maximum(np.array(run85[subk]["Delta_over_gbar"]), 1e-3)
+        m_tr = (t_traj <= tmax) & (gb_tr <= 3.5)
+        ax.plot(r_tr[m_tr], gb_tr[m_tr], color=col, ls=ls, lw=2.2, zorder=5, label=lbl)
+        ax.scatter([r_tr[m_tr][-1]], [gb_tr[m_tr][-1]], color=col, s=38, zorder=7)
 
     ax.axvline(1.0, color="gray", ls=":", lw=0.9, alpha=0.7)
     ax.set_xscale("log")
@@ -106,17 +110,17 @@ def make_fig1():
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     ax.set_xlabel(r"Shadow-to-main scattering asymmetry $r = g_2 / g_1$")
     ax.set_ylabel(r"Mean dissipation-to-gap ratio $\bar{g} / \Delta_{\mathrm{coh}}$")
-    ax.set_title("(a) Exact Asymmetric Observability Phase Diagram", loc="left")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.3)
+    ax.set_title("(a) Asymmetric Observability Phase Diagram", loc="left")
+    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.0)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (b): Exact Quartic Kullback-Leibler Degeneracy ----
+    # ---- Panel (b): Exact Closed-Form KL Divergence & Corrected [-6g_bar, +6g_bar] Window ----
     ax = fig.add_subplot(gs[0, 1])
     kl = th["kl_cramer_rao"]
     styles = [
-        ("asymmetric_r0p4", r"$r = 0.4$ (main broadened)", C_AMBER, "-."),
-        ("symmetric_r1",    r"$r = 1.0$ (symmetric)", C_NAVY, "-"),
-        ("asymmetric_r2p5", r"$r = 2.5$ (shadow broadened)", C_RED, "-"),
+        ("asymmetric_r0p4", r"$r = 0.4$ ($[-6\bar{g},6\bar{g}]$)", C_AMBER, "-."),
+        ("symmetric_r1",    r"$r = 1.0$ ($[-6\bar{g},6\bar{g}]$)", C_NAVY, "-"),
+        ("asymmetric_r2p5", r"$r = 2.5$ ($[-6\bar{g},6\bar{g}]$)", C_RED, "-"),
     ]
     for key, lbl, col, ls in styles:
         x = np.array(kl[key]["D_over_gbar"])
@@ -124,77 +128,87 @@ def make_fig1():
         exp_val = kl[key]["asymp_exponent"]
         ax.loglog(x, y, ls=ls, color=col, lw=2.0, label=f"{lbl} (slope {exp_val:.2f})")
 
-    x_ref = np.geomspace(0.05, 0.60, 100)
-    ax.loglog(x_ref, (1.0 / 16.0) * (x_ref ** 4), ":", color="black", lw=1.7,
-              label=r"Exact $r=1$ ($\mathbb{R}$) asymptote: $\frac{1}{16}(\Delta/\bar{g})^4$")
+    d_ref = np.geomspace(0.05, 1.45, 160)
+    a_ref = np.sqrt(1.0 + d_ref**2)
+    dkl_exact_R = np.log((1.0 + a_ref)**2 / (4.0 * a_ref))
+    ax.loglog(d_ref, dkl_exact_R, "--", color="black", lw=1.7,
+              label=r"Exact $r=1$ ($\mathbb{R}$): $\ln\frac{(1+\sqrt{1+d^2})^2}{4\sqrt{1+d^2}}$")
+    d_q = np.geomspace(0.05, 0.55, 80)
+    ax.loglog(d_q, (1.0 / 16.0) * (d_q ** 4), ":", color=C_SLATE, lw=1.6,
+              label=r"Leading quartic: $\frac{1}{16}d^4$")
 
     ax.set_xlim(0.05, 1.5)
     ax.set_ylim(1e-7, 2e-1)
-    ax.set_xlabel(r"Hidden gap-to-broadening ratio $\Delta_{\mathrm{coh}} / \bar{g}$")
+    ax.set_xlabel(r"Hidden gap-to-broadening ratio $d = \Delta_{\mathrm{coh}} / \bar{g}$")
     ax.set_ylabel(r"Minimized $D_{\mathrm{KL}}(A_{\mathrm{unfold}}\,\|\,A_{\mathrm{single}})$")
-    ax.set_title(r"(b) Exact Quartic Spectral Degeneracy ($D_{\mathrm{KL}} \propto (\Delta/\bar{g})^4$)", loc="left")
-    ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.6)
+    ax.set_title(r"(b) Exact Closed-Form & Windowed KL Degeneracy ($[-6\bar{g}, 6\bar{g}]$)", loc="left")
+    ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.2)
     ax.grid(True, which="both", alpha=0.22, lw=0.6)
 
-    # ---- Panel (c): Exact 3-sigma Cramér-Rao Unidentifiability Boundary ----
+    # ---- Panel (c): Wilks Statistical Scale (Corrected [-6g_bar, +6g_bar] Window) ----
     ax = fig.add_subplot(gs[1, 0])
     for key, lbl, col, ls in styles:
-        x_N = np.array(kl[key]["N_3sig"])
+        x_N = np.array(kl[key]["N_wilks_9"])
         y_D = np.array(kl[key]["D_over_gbar"])
         ax.loglog(x_N, y_D, ls=ls, color=col, lw=2.1, label=lbl)
 
-    x_N1 = np.array(kl["symmetric_r1"]["N_3sig"])
+    x_N1 = np.array(kl["symmetric_r1"]["N_wilks_9"])
     y_D1 = np.array(kl["symmetric_r1"]["D_over_gbar"])
     ax.fill_between(x_N1, 0.03, y_D1, color=C_LIGHT_RED, alpha=0.35)
-    ax.text(2.0e2, 0.078, "Statistically unidentifiable (<3σ)\nfrom Δ = 0 symmetry restoration",
-            fontsize=8.0, color=C_RED, fontweight="bold")
-    ax.text(2.5e4, 0.44, "Identifiable (>3σ)\nfolding gap", fontsize=8.0, color=C_NAVY, fontweight="bold")
+    mc = th["mc_lrt_power_check"]
+    ax.text(1.7e2, 0.072,
+            f"Weakly identifiable ($2N D_{{\\mathrm{{KL}}}} < 9$)\n"
+            f"MC LRT @ $N=10^3, d={mc['d_test']:.2f}$:\n"
+            f"FPR={mc['emp_fpr']:.4f}, power={100*mc['emp_power']:.1f}%",
+            fontsize=7.3, color=C_RED, fontweight="bold")
+    ax.text(2.5e4, 0.44, "High-power\nidentifiable gap", fontsize=8.0, color=C_NAVY, fontweight="bold")
 
     ax.axvspan(1e3, 1e4, color=C_TEAL, alpha=0.11)
-    ax.text(3.1e3, 1.08, "Typical single-delay\nXUV tr-ARPES EDC", ha="center", fontsize=7.5, color=C_TEAL, fontweight="bold")
+    ax.text(3.1e3, 1.08, "Typical single-delay\nXUV tr-ARPES EDC", ha="center", fontsize=7.4, color=C_TEAL, fontweight="bold")
     for Nc in [1e3, 1e4, 1e5]:
-        d_c = float(np.interp(np.log10(Nc), np.log10(x_N1)[::-1], y_D1[::-1]))
+        d_c = kl["symmetric_r1"]["wilks_scale_benchmarks"][f"N_1e{int(np.log10(Nc))}"]
         ax.scatter([Nc], [d_c], color=C_NAVY, edgecolor="white", s=45, zorder=6)
         ax.annotate(f"{d_c:.2f}", xy=(Nc, d_c), xytext=(Nc * 1.18, d_c * 1.22), fontsize=7.8, color=C_NAVY, fontweight="bold")
 
     ax.set_xlim(1e2, 1e7)
     ax.set_ylim(0.05, 1.65)
     ax.set_xlabel(r"Photoelectron counts per energy distribution curve $N_{\mathrm{counts}}$")
-    ax.set_ylabel(r"$3\sigma$ unidentifiable gap threshold $\Delta_{\mathrm{coh}} / \bar{g}$")
-    ax.set_title(r"(c) Exact Cramér–Rao Bound ($\Delta/\bar{g} \propto N_{\mathrm{counts}}^{-1/4}$)", loc="left")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.5)
+    ax.set_ylabel(r"Wilks scale gap ratio $\Delta_{\mathrm{coh}} / \bar{g}$ ($2 N D_{\mathrm{KL}} = 9$)")
+    ax.set_title(r"(c) Statistical Identifiability Scale ($\Delta/\bar{g} \propto N_{\mathrm{counts}}^{-1/4}$)", loc="left")
+    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.2)
     ax.grid(True, which="both", alpha=0.22, lw=0.6)
 
-    # ---- Panel (d): Concrete Indistinguishable Spectrum & Minimal Triad Jacobian ----
+    # ---- Panel (d): Concrete Degenerate Spectrum & Consistent Theorem 2 ----
     ax = fig.add_subplot(gs[1, 1])
     u = np.linspace(-4.5, 4.5, 500)
     D_demo = 0.40
     A_true = -(1.0 / np.pi) * np.imag((u + 1j) / ((u + 1j)**2 - D_demo**2))
-    g_eff_star = 1.0 + 0.5 * (D_demo ** 2) + 0.015
+    g_eff_star = float(np.sqrt(1.0 + D_demo**2))
     A_null = (g_eff_star / np.pi) / (u**2 + g_eff_star**2)
     diff_10x = 10.0 * (A_true - A_null)
+    dkl_demo = float(np.log((1.0 + g_eff_star)**2 / (4.0 * g_eff_star)))
 
-    ax.plot(u, A_true, color=C_NAVY, lw=2.3, label=r"Gapped ($\Delta/\bar{g} = 0.40$)")
-    ax.plot(u, A_null, "--", color=C_RED, lw=2.0, label=r"Best $\Delta=0$ ($g_{\mathrm{eff}}^*=1.10\bar{g}$)")
+    ax.plot(u, A_true, color=C_NAVY, lw=2.3, label=r"Gapped ($d = \Delta/\bar{g} = 0.40$)")
+    ax.plot(u, A_null, "--", color=C_RED, lw=2.0, label=rf"Exact best $\Delta=0$ ($g^*=\sqrt{{1+d^2}}={g_eff_star:.3f}\bar{{g}}$)")
     ax.plot(u, diff_10x, color=C_TEAL, lw=1.35, alpha=0.92, label=r"$10\times$ residual")
     ax.axhline(0.0, color="gray", lw=0.7, alpha=0.6)
 
     triad_txt = (
-        "Theorem 2: Minimal Observable Triad\n"
-        r"$\theta = (\gamma_{\mathrm{neq}},\, M_{\mathrm{coh}},\, M_{\mathrm{fluc}})$" + "\n"
-        "• tr-ARPES alone: rank = 1/3\n"
-        "• + Bragg: rank = 2/3\n"
-        r"• + Diffuse: rank = 3/3 ($\det J\neq 0$)"
+        "3-Parameter Summary Model (Theorem 2)\n"
+        r"$O_1=\gamma + (M_{\mathrm{coh}}+M_{\mathrm{fluc}})/\gamma$" + "\n"
+        "• $O_1$ alone: rank = 1/3\n"
+        r"• $(O_1,O_2)$: rank = 2/3, $\mathbf{v}_{\mathrm{null}}=(-\frac{\gamma}{\gamma^2-M},0,1)^T$" + "\n"
+        r"• Triad $(O_1,O_2,O_3)$: rank = 3/3 ($\gamma^2>M$)"
     )
-    ax.text(0.025, 0.97, triad_txt, transform=ax.transAxes, va="top", ha="left", fontsize=7.3,
+    ax.text(0.025, 0.97, triad_txt, transform=ax.transAxes, va="top", ha="left", fontsize=7.0,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9FA", edgecolor=C_SLATE, lw=0.85))
 
     ax.set_xlim(-4.5, 4.5)
-    ax.set_ylim(-0.11, 0.52)
+    ax.set_ylim(-0.11, 0.54)
     ax.set_xlabel(r"Dimensionless energy $(\omega - \varepsilon_{\mathbf{k}}) / \bar{g}$")
     ax.set_ylabel(r"Normalized spectral density $\bar{g}\,A(\omega)$")
-    ax.set_title(r"(d) Hidden Gap Degeneracy ($D_{\mathrm{KL}} \approx 1.1\times 10^{-3}$) & Minimal Triad", loc="left")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.3)
+    ax.set_title(rf"(d) Hidden Gap Degeneracy ($D_{{\mathrm{{KL}}}}^{{\min}} = {dkl_demo:.2e}$) & Summary Triad", loc="left")
+    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.0)
     ax.grid(alpha=0.25, lw=0.6)
 
     save_fig(fig, "fig1_spectral_observability_theory")
@@ -208,63 +222,64 @@ def make_fig2():
     c16 = pb["L4_three_tier_comparisons"]["0.16"]
 
     fig = plt.figure(figsize=(13.8, 9.8))
-    gs = GridSpec(2, 2, figure=fig, wspace=0.28, hspace=0.34)
+    gs = GridSpec(2, 2, figure=fig, wspace=0.28, hspace=0.35)
 
-    # ---- Panel (a): 3-Tier Peierls-SSH Dynamics (A0=0.16) ----
+    # ---- Panel (a): Converged 3-Tier Peierls-SSH Dynamics (n_ph=160, A0=0.16) ----
     ax = fig.add_subplot(gs[0, 0])
-    ax.plot(t_fs, np.array(c16["X_exact"]) / c16["X0_exact"], color=C_NAVY, lw=2.1, label=r"Exact: $\langle x_Q\rangle/x_0$")
+    ax.plot(t_fs, np.array(c16["X_exact"]) / c16["X0_exact"], color=C_NAVY, lw=2.1, label=r"Exact ($N_{\mathrm{ph}}=160$): $\langle x_Q\rangle/x_0$")
     ax.plot(t_fs, np.array(c16["Xrms_exact"]) / c16["Xrms0_exact"], color=C_NAVY, ls="--", lw=2.0, label=r"Exact: $\sqrt{\langle x_Q^2\rangle}/x_{\mathrm{rms},0}$")
     ax.plot(t_fs, np.array(c16["X_g1g2"]) / c16["X0_g1g2"], color=C_TEAL, lw=1.9, label=r"True $G_1$–$G_2$: $X_Q/X_0$")
     ax.plot(t_fs, np.array(c16["Xrms_g1g2"]) / c16["Xrms0_g1g2"], color=C_TEAL, ls="--", lw=1.9, label=r"True $G_1$–$G_2$: $\sqrt{X_Q^2+D_{xx}}/x_{\mathrm{rms},0}$")
     ax.plot(t_fs, np.array(c16["X_ehrenfest"]) / c16["X0_ehrenfest"], color=C_RED, lw=1.5, alpha=0.85, label=r"Ehrenfest: $X_Q/X_0$ ($D_{xx}\equiv 0$)")
     ax.axhline(0.0, color="gray", lw=0.8, ls=":")
     ax.axvspan(20, 40, color=C_AMBER, alpha=0.14)
-    ax.text(30, -1.33, "Pump", ha="center", fontsize=7.9, color=C_AMBER, fontweight="bold")
+    ax.text(30, -1.42, "Pump", ha="center", fontsize=7.9, color=C_AMBER, fontweight="bold")
 
     ax.set_xlim(0, 260)
-    ax.set_ylim(-1.46, 2.28)
+    ax.set_ylim(-1.58, 2.38)
     ax.set_xlabel("Time (fs)")
     ax.set_ylabel("Normalized Peierls distortion")
-    ax.set_title(r"(a) 3-Tier Peierls–SSH Dynamics ($L=4,\,U=V=0,\,A_0=0.16$)", loc="left")
-    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.9, columnspacing=1.0)
+    ax.set_title(r"(a) Converged 3-Tier Peierls–SSH ($L=4,\,N_{\mathrm{ph}}=160,\,A_0=0.16$)", loc="left")
+    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.8, columnspacing=0.9)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (b): Exact Nuclear Wavepacket Bifurcation & dt-Convergence ----
+    # ---- Panel (b): Converged Nuclear Wavepacket Bifurcation & Fock-Basis Convergence Inset ----
     ax = fig.add_subplot(gs[0, 1])
     x_ev = np.array(c16["x_evals"])
     dx = np.gradient(x_ev)
+    p220_pct = 100.0 * c16["summary"]["ex_pneg_220"]
     ax.plot(x_ev, np.array(c16["px_snaps"]["0"]) / dx, color=C_SLATE, lw=1.8, label=r"$t = 0$ fs (single well)")
     ax.plot(x_ev, np.array(c16["px_snaps"]["80"]) / dx, color=C_AMBER, lw=1.8, label=r"$t = 80$ fs (spreading)")
     ax.plot(x_ev, np.array(c16["px_snaps"]["140"]) / dx, color=C_TEAL, lw=2.0, label=r"$t = 140$ fs (bifurcating)")
     ax.fill_between(x_ev, 0, np.array(c16["px_snaps"]["220"]) / dx, color=C_NAVY, alpha=0.20)
-    ax.plot(x_ev, np.array(c16["px_snaps"]["220"]) / dx, color=C_NAVY, lw=2.2, label=r"$t = 220$ fs ($P(x<0)=37.1\%$)")
+    ax.plot(x_ev, np.array(c16["px_snaps"]["220"]) / dx, color=C_NAVY, lw=2.2, label=rf"$t = 220$ fs ($P(x<0)={p220_pct:.1f}\%$)")
     ax.axvline(0.0, color=C_RED, ls="--", lw=1.1, alpha=0.8)
 
-    # Clean inset in open upper-left, zero tick collision
-    ax_in = ax.inset_axes([0.10, 0.45, 0.36, 0.35])
-    dts = [0.50, 0.25, 0.125, 0.0625]
-    pnegs = [100.0 * pb["exact_dt_convergence"][f"{d:.4f}"]["P_neg_220fs"] for d in dts]
-    ax_in.plot(dts, pnegs, "o-", color=C_NAVY, ms=4.2, lw=1.5)
-    ax_in.set_xscale("log", base=2)
-    ax_in.invert_xaxis()
-    ax_in.set_xticks(dts)
-    ax_in.set_xticklabels(["0.5", "0.25", "0.125", "0.0625"], fontsize=6.6)
-    ax_in.tick_params(axis="y", labelsize=6.6)
-    ax_in.set_ylim(31.5, 38.8)
-    ax_in.set_xlabel(r"$\Delta t$ (fs)", fontsize=7.0, labelpad=1.5)
-    ax_in.set_ylabel(r"$P(x<0)$ (%)", fontsize=7.0, labelpad=4.0)
-    ax_in.set_title(r"Krylov $\Delta t$ convergence", fontsize=7.2, fontweight="bold", pad=2.5)
+    # Fock-basis convergence inset (n_ph = 56, 80, 112, 160, 224)
+    ax_in = ax.inset_axes([0.11, 0.45, 0.37, 0.35])
+    nphs = [56, 80, 112, 160, 224]
+    r05 = [pb["exact_nph_convergence"]["0.05"][str(n)]["rms_late"] for n in nphs]
+    r16 = [pb["exact_nph_convergence"]["0.16"][str(n)]["rms_late"] for n in nphs]
+    ax_in.plot(nphs, r05, "o-", color=C_TEAL, ms=4.0, lw=1.5, label=r"$A_0=0.05$")
+    ax_in.plot(nphs, r16, "s-", color=C_NAVY, ms=4.0, lw=1.5, label=r"$A_0=0.16$")
+    ax_in.set_xticks([56, 112, 160, 224])
+    ax_in.tick_params(labelsize=6.5)
+    ax_in.set_ylim(0.75, 1.12)
+    ax_in.set_xlabel(r"Fock basis $N_{\mathrm{ph}}$", fontsize=6.9, labelpad=1.5)
+    ax_in.set_ylabel(r"$\mathrm{rms}/\mathrm{rms}_0$", fontsize=6.9, labelpad=2.5)
+    ax_in.set_title("Fock-basis convergence", fontsize=7.1, fontweight="bold", pad=2.5)
+    ax_in.legend(loc="lower right", fontsize=6.0, frameon=True, framealpha=0.9)
     ax_in.grid(alpha=0.25, lw=0.5)
 
-    ax.set_xlim(-5.2, 5.2)
-    ax.set_ylim(0, 1.85)
+    ax.set_xlim(-5.5, 5.5)
+    ax.set_ylim(0, 1.90)
     ax.set_xlabel(r"Nuclear Peierls coordinate $x_Q$")
     ax.set_ylabel(r"Probability density $P(x_Q, t)$")
-    ax.set_title(r"(b) Exact Nuclear Wavepacket Bifurcation ($\Delta t = 0.125$ fs)", loc="left")
-    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=7.0)
+    ax.set_title(r"(b) Converged Wavepacket Bifurcation ($N_{\mathrm{ph}}=160, \Delta t=0.125$ fs)", loc="left")
+    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.9)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (c): Fluence Sweep — Local RMS Survival & Spontaneous Phonon Emission ----
+    # ---- Panel (c): Fluence Sweep — Converged Exact vs G1-G2 vs Ehrenfest ----
     ax = fig.add_subplot(gs[1, 0])
     A_keys = ["0.05", "0.08", "0.12", "0.16", "0.20"]
     A_vals = np.array([float(k) for k in A_keys])
@@ -273,24 +288,24 @@ def make_fig2():
     rms_eh = [pb["L4_three_tier_comparisons"][k]["summary"]["eh_rms_late"] for k in A_keys]
     nph_g2 = [pb["L4_three_tier_comparisons"][k]["summary"]["g2_Nph_late"] for k in A_keys]
 
-    ax.plot(A_vals, rms_ex, "o-", color=C_NAVY, lw=2.3, ms=7, label=r"Exact Krylov $\sqrt{\langle x_Q^2\rangle}/x_{\mathrm{rms},0}$")
+    ax.plot(A_vals, rms_ex, "o-", color=C_NAVY, lw=2.3, ms=7, label=r"Exact ($N_{\mathrm{ph}}=160$) $\sqrt{\langle x_Q^2\rangle}/x_{\mathrm{rms},0}$")
     ax.plot(A_vals, rms_g2, "s--", color=C_TEAL, lw=2.1, ms=6.5, label=r"True $G_1$–$G_2$ $\sqrt{X_Q^2+D_{xx}}/x_{\mathrm{rms},0}$")
     ax.plot(A_vals, rms_eh, "^:", color=C_RED, lw=1.9, ms=6.5, label=r"Ehrenfest $|X_Q|/X_0$ ($N_{\mathrm{ph}}\equiv 0$)")
 
     ax2 = ax.twinx()
-    ax2.bar(A_vals, nph_g2, width=0.014, color=C_AMBER, alpha=0.28, edgecolor=C_AMBER, lw=1.0, label=r"$G_1$–$G_2$ emitted $N_{\mathrm{ph}}$")
+    ax2.bar(A_vals, nph_g2, width=0.014, color=C_AMBER, alpha=0.26, edgecolor=C_AMBER, lw=1.0, label=r"$G_1$–$G_2$ emitted $N_{\mathrm{ph}}$")
     ax2.set_ylabel(r"Emitted incoherent phonons $N_{\mathrm{ph}}$ (late)", color=C_AMBER)
     ax2.tick_params(axis="y", colors=C_AMBER)
-    ax2.set_ylim(0, 11.5)
+    ax2.set_ylim(0, 12.5)
 
     ax.set_xlim(0.035, 0.215)
-    ax.set_ylim(0.32, 1.05)
+    ax.set_ylim(0.32, 1.24)
     ax.set_xlabel(r"Resonant pump amplitude $A_0$")
     ax.set_ylabel(r"Late-time local dimerization ($t \geq 100$ fs)")
     ax.set_title("(c) Local Dimerization Survival vs. Spontaneous Phonon Emission", loc="left")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax.legend(l1 + l2, lb1 + lb2, loc="lower right", frameon=True, framealpha=0.94, fontsize=7.3)
+    ax.legend(l1 + l2, lb1 + lb2, loc="lower right", frameon=True, framealpha=0.94, fontsize=7.0)
     ax.grid(alpha=0.25, lw=0.6)
 
     # ---- Panel (d): O(N_t) Scalability Beyond ED: L=16 Multi-Mode True G1-G2 ----
@@ -299,9 +314,9 @@ def make_fig2():
     mmp = pb["L16_multimode_g1g2"]["pumped"]
     t16 = np.array(mmp["t_fs"])
     ax.plot(t16, np.array(mm0["X_traj"]) / mm0["X0"], "--", color=C_SLATE, lw=1.8,
-            label=r"Zero-pump $A_0=0$ ($\Delta E=1.8\times 10^{-13}$ eV)")
+            label=rf"Zero-pump ($\Delta E={mm0['dE_post_eV']:.1e}$ eV)")
     ax.plot(t16, np.array(mmp["X_traj"]) / mmp["X0"], color=C_NAVY, lw=2.3,
-            label=r"Pumped $X_Q/X_0$ ($\Delta E=1.1\times 10^{-6}$ eV)")
+            label=rf"Pumped ($\Delta E={mmp['dE_post_eV']:.1e}$ eV, $\mathrm{{eig}}\in[{mmp['eig_min']:.2f},{mmp['eig_max']:.2f}]$)")
 
     ax2 = ax.twinx()
     N16 = np.array(mmp["Nph_traj"])
@@ -316,16 +331,16 @@ def make_fig2():
         ax2.plot(t16, N16[:, m_i], color=mode_cols[m_i], lw=1.55, alpha=0.88, label=mode_lbls[m_i])
     ax2.set_ylabel(r"Mode-resolved phonon occupation $N_q(t)$", color=C_TEAL)
     ax2.tick_params(axis="y", colors=C_TEAL)
-    ax2.set_ylim(-5, float(np.max(N16)) * 1.58)
+    ax2.set_ylim(-5, float(np.max(N16)) * 1.62)
 
     ax.set_xlim(0, 200)
-    ax.set_ylim(-1.14, 1.88)
+    ax.set_ylim(-1.14, 1.92)
     ax.set_xlabel("Time (fs)")
     ax.set_ylabel(r"Normalized Peierls order $X_Q(t)/X_0$")
     ax.set_title(rf"(d) $O(N_t)$ Multi-Mode $G_1$–$G_2$ ($L=16$, $\dim>10^{{25}}$, {mmp['wall_s']:.1f} s)", loc="left")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax.legend(l1 + l2, lb1 + lb2, loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.8, columnspacing=0.9)
+    ax.legend(l1 + l2, lb1 + lb2, loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.6, columnspacing=0.8)
     ax.grid(alpha=0.25, lw=0.6)
 
     save_fig(fig, "fig2_true_g1g2_vs_exact_peierls")
@@ -338,9 +353,9 @@ def make_fig3():
         vdw = json.load(f)
 
     fig = plt.figure(figsize=(13.8, 9.8))
-    gs = GridSpec(2, 2, figure=fig, wspace=0.29, hspace=0.34)
+    gs = GridSpec(2, 2, figure=fig, wspace=0.29, hspace=0.35)
 
-    # ---- Panel (a): 2D 1T'->1T WS2 True G1-G2 Dynamics (A0=0.085) + Zero-Pump ----
+    # ---- Panel (a): 2D 1T'->1T WS2 True G1-G2 Dynamics (A0=0.085) — Pure e-ph vs +param e-e ----
     ax = fig.add_subplot(gs[0, 0])
     r1 = ws2["runs"]["A0_0.085"]["L1_Ehrenfest"]
     r2 = ws2["runs"]["A0_0.085"]["L2_ScreenedMF"]
@@ -348,129 +363,132 @@ def make_fig3():
     t_w = np.array(r3["t_fs"])
 
     ax.axhline(1.0, color=C_SLATE, ls=":", lw=1.3, label=r"Zero-pump $G_1$–$G_2$ ($|\Delta X/X_0|\leq 3.3\times 10^{-4}$)")
-    ax.plot(t_w, r1["X_norm"], color=C_AMBER, lw=1.8, label="L1: Adiabatic Ehrenfest")
-    ax.plot(t_w, r2["X_norm"], color=C_PURPLE, ls="--", lw=1.9, label=r"L2: Screened MF (no $G_2$)")
+    ax.plot(t_w, r1["X_norm"], color=C_AMBER, lw=1.7, label="L1: Adiabatic Ehrenfest")
+    ax.plot(t_w, r2["X_norm"], color=C_PURPLE, ls="--", lw=1.8, label=r"L2: Screened MF (no $G_2$)")
     ax.plot(t_w, r3["X_norm"], color=C_NAVY, lw=2.3, label=r"L3: True $G_1$–$G_2$ (72 $q$-modes)")
     ax.axhline(0.5, color="gray", ls="-.", lw=0.8, alpha=0.55)
 
     ax2 = ax.twinx()
-    ax2.plot(t_w, r3["g1_meV"], color=C_TEAL, lw=1.6, alpha=0.88, label=r"Main branch $g_1(t)$ (meV)")
-    ax2.plot(t_w, r3["g2_meV"], color=C_RED, lw=1.8, alpha=0.92, label=r"Shadow branch $g_2(t)$ (meV)")
-    ax2.set_ylabel("Microscopic self-energy HWHM (meV)", color=C_RED)
+    ax2.plot(t_w, r3["ep_only_microscopic"]["g2_meV"], color=C_TEAL, lw=1.8, alpha=0.92, label=r"Pure $e$-ph shadow $g_2(t)$")
+    ax2.plot(t_w, r3["with_param_ee"]["g2_meV"], color=C_RED, ls="--", lw=1.8, alpha=0.92, label=r"$+g_{ee}$ model shadow $g_2(t)$")
+    ax2.set_ylabel("Shadow-branch HWHM $g_2(t)$ (meV)", color=C_RED)
     ax2.tick_params(axis="y", colors=C_RED)
     ax2.set_ylim(-15, 395)
 
     s3 = r3["summary"]
-    ax.axvline(s3["t_merge_fs"], color=C_RED, ls="--", lw=1.2, alpha=0.8)
-    ax.axvline(s3["t_lat50_fs"], color=C_NAVY, ls=":", lw=1.2, alpha=0.8)
-    ax.text(s3["t_merge_fs"] - 5, -0.96, r"$t_{\mathrm{merge}}$" + f"\n{s3['t_merge_fs']:.0f} fs",
-            ha="right", fontsize=7.4, color=C_RED, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=C_RED, alpha=0.94, lw=0.65))
-    ax.text(s3["t_lat50_fs"] + 5, -0.96, r"$t_{\mathrm{lat50}}$" + f"\n{s3['t_lat50_fs']:.0f} fs",
-            ha="left", fontsize=7.4, color=C_NAVY, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=C_NAVY, alpha=0.94, lw=0.65))
+    ax.axvline(s3["t_merge_with_ee_fs"], color=C_RED, ls="--", lw=1.1, alpha=0.8)
+    ax.axvline(s3["t_lat50_fs"], color=C_NAVY, ls=":", lw=1.2, alpha=0.85)
+    ax.axvline(s3["t_merge_ep_only_fs"], color=C_TEAL, ls="-.", lw=1.2, alpha=0.85)
+    # Place boxes on ax2 (drawn on top of twinx curves) with clean open y-positions!
+    ax2.text(s3["t_merge_with_ee_fs"] - 4, 15, r"$t_{\mathrm{m}}^{+ee}$" + f"\n{s3['t_merge_with_ee_fs']:.0f} fs",
+             ha="right", va="bottom", fontsize=7.0, color=C_RED, fontweight="bold", zorder=12,
+             bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_RED, alpha=0.96, lw=0.65))
+    ax2.text(s3["t_merge_ep_only_fs"] + 6, 152, r"$t_{\mathrm{m}}^{e\mathrm{-ph}}$" + f"\n{s3['t_merge_ep_only_fs']:.0f} fs",
+             ha="left", va="bottom", fontsize=7.0, color=C_TEAL, fontweight="bold", zorder=12,
+             bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_TEAL, alpha=0.96, lw=0.65))
+    ax2.text(s3["t_lat50_fs"] + 2, 100, r"$t_{\mathrm{lat50}}$=" + f"{s3['t_lat50_fs']:.0f} fs",
+             ha="center", va="bottom", fontsize=6.9, color=C_NAVY, fontweight="bold", zorder=12,
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor=C_NAVY, alpha=0.96, lw=0.65))
 
     ax.set_xlim(0, 260)
-    ax.set_ylim(-1.14, 1.78)
+    ax.set_ylim(-1.18, 1.82)
     ax.set_xlabel("Time (fs)")
     ax.set_ylabel(r"Normalized Peierls order $X_Q(t)/X_0$")
-    ax.set_title(r"(a) 2D Monolayer $1T'\to 1T$ WS$_2$ True $G_1$–$G_2$ ($A_0=0.085$)", loc="left")
+    ax.set_title(r"(a) 2D $1T'\to 1T$ WS$_2$ True $G_1$–$G_2$ ($A_0=0.085$, $g_{ee}$ Sensitivity)", loc="left")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
     ax.legend(l1 + l2, lb1 + lb2, loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.6, columnspacing=0.8)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (b): Complete Four-Boundary Observability Timestamp Hierarchy ----
+    # ---- Panel (b): Explicit Pure e-ph vs +param e-e Merging-Time Sensitivity ----
     ax = fig.add_subplot(gs[0, 1])
     A_keys = ["A0_0.045", "A0_0.065", "A0_0.085", "A0_0.110"]
     A_num = np.array([0.045, 0.065, 0.085, 0.110])
     def get_ts(lvl_name, field):
         return [ws2["runs"][k][lvl_name]["summary"][field] for k in A_keys]
 
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_contrast50_fs"), "v:", color=C_AMBER, lw=1.7, ms=6.5, label=r"L3: $t_{\mathrm{C50}}$ (50% dip contrast)")
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_merge_fs"), "o-", color=C_RED, lw=2.3, ms=6.8, label=r"L3: $t_{\mathrm{merge}}$ (exact asymmetric merge)")
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_CR_1e3_fs"), "s--", color=C_TEAL, lw=1.9, ms=5.8, label=r"L3: $t_{\mathrm{CR}}(N=10^3)$ ($3\sigma$ limit)")
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_lat50_fs"), "D-", color=C_NAVY, lw=2.3, ms=6.6, label=r"L3: $t_{\mathrm{lat50}}$ ($X_Q/X_0 = 0.5$)")
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_CR_1e4_fs"), "^--", color="#2980B9", lw=1.6, ms=5.6, label=r"L3: $t_{\mathrm{CR}}(N=10^4)$")
-    ax.plot(A_num, get_ts("L3_True_G1G2", "t_EP_fs"), "P-.", color=C_PURPLE, lw=1.9, ms=6.8, label=r"L3: $t_{\mathrm{EP}}$ ($|g_2-g_1|=2\Delta$)")
-    ax.plot(A_num, get_ts("L2_ScreenedMF", "t_merge_fs"), "x:", color=C_SLATE, lw=1.6, ms=6.8, label=r"L2 (no $G_2$): $t_{\mathrm{merge}}$ (lags $t_{\mathrm{lat50}}$)")
+    t_m_ee = get_ts("L3_True_G1G2", "t_merge_with_ee_fs")
+    t_lat  = get_ts("L3_True_G1G2", "t_lat50_fs")
+    t_m_ep = get_ts("L3_True_G1G2", "t_merge_ep_only_fs")
+    t_ep   = get_ts("L3_True_G1G2", "t_EP_with_ee_fs")
+    t_l2m  = get_ts("L2_ScreenedMF", "t_merge_ep_only_fs")
 
-    ax.fill_between(A_num, get_ts("L3_True_G1G2", "t_merge_fs"), get_ts("L3_True_G1G2", "t_lat50_fs"),
-                    color=C_LIGHT_RED, alpha=0.42)
-    ax.annotate(r"Unimodal while $X_Q > 0.5 X_0$",
-                xy=(0.080, 66.0), xytext=(0.043, 33.0),
-                arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.1),
-                fontsize=7.6, color=C_RED, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=C_RED, alpha=0.94, lw=0.75))
+    ax.plot(A_num, t_m_ep, "s-", color=C_TEAL, lw=2.3, ms=6.6, label=r"L3 pure $e$-ph: $t_{\mathrm{merge}} > t_{\mathrm{lat50}}$")
+    ax.plot(A_num, t_l2m,  "x:", color=C_SLATE, lw=1.6, ms=6.5, label=r"L2 (no $G_2$): $t_{\mathrm{merge}}$")
+    ax.plot(A_num, t_ep,   "P-.", color=C_PURPLE, lw=1.8, ms=6.5, label=r"L3 ($+g_{ee}$): $t_{\mathrm{EP}}$")
+    ax.plot(A_num, t_lat,  "D-", color=C_NAVY, lw=2.4, ms=6.6, label=r"L3 lattice decay: $t_{\mathrm{lat50}}$ ($X_Q=0.5X_0$)")
+    ax.plot(A_num, t_m_ee, "o--", color=C_RED, lw=2.2, ms=6.6, label=r"L3 ($+g_{ee}$ model): $t_{\mathrm{merge}} < t_{\mathrm{lat50}}$")
+
+    ax.fill_between(A_num, t_m_ee, t_lat, color=C_LIGHT_RED, alpha=0.32)
+    ax.fill_between(A_num, t_lat, t_m_ep, color=C_LIGHT_BLUE, alpha=0.34)
+    ax.text(0.068, 114.5, r"Pure $e$-ph lags $t_{\mathrm{lat50}}$", fontsize=7.4, color=C_TEAL, fontweight="bold")
+    ax.text(0.052, 54.0,  r"$+g_{ee}$ precedes $t_{\mathrm{lat50}}$", fontsize=7.4, color=C_RED, fontweight="bold")
 
     ax.set_xlim(0.040, 0.115)
-    ax.set_ylim(26, 152)
+    ax.set_ylim(38, 158)
     ax.set_xlabel(r"Pump vector potential $A_0$")
     ax.set_ylabel("Threshold crossing time (fs)")
-    ax.set_title("(b) Metric-Resolved Observability Hierarchy vs. Lattice Decay", loc="left")
+    ax.set_title("(b) Merging Precedence Depends on $e$–$e$ Scattering Channel", loc="left")
     ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=6.9)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (c): Layer-Selection-Rule-Exact Type-II MoS2/WS2 5-Way Ablation ----
+    # ---- Panel (c): Converged (dt=0.0625 fs) Decoupled Type-II MoS2/WS2 Ablations ----
     ax = fig.add_subplot(gs[1, 0])
     t_v = np.array(vdw["level3_full_g1g2"]["t_fs"])
-    ax.plot(t_v, 100.0 * np.array(vdw["level3_full_g1g2"]["ct_frac"]), color=C_NAVY, lw=2.3,
-            label=rf"Full $\Sigma$ + True $G_1$–$G_2$ ({vdw['level3_full_g1g2']['summary']['ct_late_pct']:.1f}%)")
-    ax.plot(t_v, 100.0 * np.array(vdw["level1_ehrenfest"]["ct_frac"]), "--", color=C_AMBER, lw=2.0,
-            label=rf"Ehrenfest (no $G_2$: {vdw['level1_ehrenfest']['summary']['ct_late_pct']:.1f}%)")
-    ax.plot(t_v, 100.0 * np.array(vdw["ablation_no_Sigma"]["ct_frac"]), "-.", color=C_TEAL, lw=2.0,
-            label=rf"Ablation: No $\Sigma$ boost ({vdw['ablation_no_Sigma']['summary']['ct_late_pct']:.2f}%)")
-    ax.plot(t_v, 100.0 * np.array(vdw["ablation_tperp0"]["ct_frac"]), color=C_RED, lw=2.2,
-            label=r"Ablation: $t_\perp=0$ ($1.4\times 10^{-26}\%$)")
-    ax.plot(t_v, 100.0 * np.array(vdw["zero_pump_g1g2"]["ct_frac"]), ":", color=C_SLATE, lw=1.6,
-            label=r"Zero-pump $E_0=0$ ($\Delta E=8.9\times 10^{-16}$ eV)")
+    curves_v = [
+        ("level3_full_g1g2",        rf"Full $\Sigma+\Gamma$ $G_1$–$G_2$ ({vdw['level3_full_g1g2']['summary']['ct_late_pct']:.1f}%)", C_NAVY, "-", 2.3),
+        ("ablation_no_Gamma_only",  rf"No $\Gamma$ boost ($\Sigma$ only: {vdw['ablation_no_Gamma_only']['summary']['ct_late_pct']:.1f}%)", C_PURPLE, "--", 1.9),
+        ("level1_ehrenfest",        rf"Ehrenfest (no $G_2$: {vdw['level1_ehrenfest']['summary']['ct_late_pct']:.1f}%)", C_AMBER, "--", 1.8),
+        ("ablation_no_Sigma_only",  rf"No $\Sigma$ boost ($\Gamma$ only: {vdw['ablation_no_Sigma_only']['summary']['ct_late_pct']:.1f}%)", C_TEAL, "-.", 2.0),
+        ("ablation_no_Sigma_Gamma", rf"No $\Sigma$ & no $\Gamma$ ({vdw['ablation_no_Sigma_Gamma']['summary']['ct_late_pct']:.2f}%)", C_SLATE, ":", 1.7),
+        ("ablation_tperp0",         r"Ablation $t_\perp=0$ ($0.00\%$)", C_RED, "-", 2.0),
+    ]
+    for k, lbl, col, ls, lw in curves_v:
+        ax.plot(t_v, 100.0 * np.array(vdw[k]["ct_frac"]), color=col, ls=ls, lw=lw, label=lbl)
 
     ax.set_xlim(0, 400)
-    ax.set_ylim(-3, 72)
+    ax.set_ylim(-3, 92)
     ax.set_xlabel("Time (fs)")
     ax.set_ylabel(r"Interlayer electron transfer to MoS$_2$ (%)")
-    ax.set_title(r"(c) Type-II MoS$_2$/WS$_2$ Layer-Exact True $G_1$–$G_2$ Ablations", loc="left")
-    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.9, columnspacing=0.9)
+    ax.set_title(r"(c) Converged ($\Delta t=0.0625$ fs) Decoupled MoS$_2$/WS$_2$ Ablations", loc="left")
+    ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=6.7, columnspacing=0.8)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (d): Quantitative Ablation Summary & Donor Valence Broadening ----
+    # ---- Panel (d): Quantitative 7-Case Decoupled Ablation Summary ----
     ax = fig.add_subplot(gs[1, 1])
-    cats = [
-        "Zero-pump\n($E_0=0$)",
-        "Ablation\n($t_\\perp=0$)",
-        "Ablation\n(No $\\Sigma$)",
-        "Ehrenfest\n(No $G_2$)",
-        "Full $\\Sigma$ +\nTrue $G_1$–$G_2$",
+    cats = ["$E_0=0$", "$t_\\perp=0$", "No $\\Sigma,\\Gamma$", "No $\\Sigma$\n($\\Gamma$ only)", "Ehren.\n(no $G_2$)", "No $\\Gamma$\n($\\Sigma$ only)", "Full\n$G_1$–$G_2$"]
+    keys_v = [
+        "zero_pump_g1g2", "ablation_tperp0", "ablation_no_Sigma_Gamma",
+        "ablation_no_Sigma_only", "level1_ehrenfest", "ablation_no_Gamma_only", "level3_full_g1g2",
     ]
-    keys_v = ["zero_pump_g1g2", "ablation_tperp0", "ablation_no_Sigma", "level1_ehrenfest", "level3_full_g1g2"]
     ct_vals = [vdw[k]["summary"]["ct_late_pct"] for k in keys_v]
     dg_vals = [vdw[k]["summary"]["dGamma_late_meV"] for k in keys_v]
     x_pos = np.arange(len(cats))
-    w_bar = 0.36
+    w_bar = 0.38
 
     b1 = ax.bar(x_pos - w_bar/2, ct_vals, width=w_bar, color=C_NAVY, alpha=0.88, label="Late CT fraction (%)")
     ax2 = ax.twinx()
     b2 = ax2.bar(x_pos + w_bar/2, dg_vals, width=w_bar, color=C_RED, alpha=0.78, label=r"Donor VB $\Delta\Gamma$ (meV)")
 
     for rect, val in zip(b1, ct_vals):
-        txt = "0.00%" if val < 1e-6 else f"{val:.1f}%"
-        ax.text(rect.get_x() + rect.get_width()/2, val + 1.0, txt, ha="center", va="bottom", fontsize=7.5, color=C_NAVY, fontweight="bold")
+        txt = "0" if val < 1e-4 else f"{val:.1f}"
+        ax.text(rect.get_x() + rect.get_width()/2, val + 1.2, txt, ha="center", va="bottom", fontsize=6.9, color=C_NAVY, fontweight="bold")
     for rect, val in zip(b2, dg_vals):
         txt = "0" if abs(val) < 0.05 else f"+{val:.0f}"
-        ax2.text(rect.get_x() + rect.get_width()/2, val + 1.5, txt, ha="center", va="bottom", fontsize=7.5, color=C_RED, fontweight="bold")
+        ax2.text(rect.get_x() + rect.get_width()/2, val + 1.5, txt, ha="center", va="bottom", fontsize=6.9, color=C_RED, fontweight="bold")
 
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(cats, fontsize=8.0)
-    ax.set_ylim(0, 44)
-    ax2.set_ylim(0, 66)
+    ax.set_xticklabels(cats, fontsize=7.3)
+    ax.set_ylim(0, 64)
+    ax2.set_ylim(0, 86)
     ax.set_ylabel("Late-time charge transfer (%)", color=C_NAVY)
     ax2.set_ylabel(r"Donor WS$_2$ valence broadening $\Delta\Gamma$ (meV)", color=C_RED)
     ax.tick_params(axis="y", colors=C_NAVY)
     ax2.tick_params(axis="y", colors=C_RED)
-    ax.set_title(r"(d) $\Sigma$-Valley Necessity & Strict Layer Selection Rule Audit", loc="left")
+    ax.set_title(r"(d) Decoupled $\Sigma$ vs. $\Gamma$ Synergy ($\Delta t=0.0625$ fs)", loc="left")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax.legend(l1 + l2, lb1 + lb2, loc="upper left", frameon=True, framealpha=0.94, fontsize=7.6)
+    ax.legend(l1 + l2, lb1 + lb2, loc="upper left", frameon=True, framealpha=0.94, fontsize=7.2)
     ax.grid(axis="y", alpha=0.25, lw=0.6)
 
     save_fig(fig, "fig3_ws2_and_vdw_true_g1g2")
@@ -483,7 +501,7 @@ def make_fig4():
     fig = plt.figure(figsize=(13.8, 9.8))
     gs = GridSpec(2, 2, figure=fig, wspace=0.30, hspace=0.35)
 
-    # ---- Panel (a): PAIRED REAL tr-ARPES + REAL FED on SAME Au/WSe2 Sample ----
+    # ---- Panel (a): Au/WSe2 tr-ARPES (bulk) + FED (thin freestanding flake) ----
     ax = fig.add_subplot(gs[0, 0])
     aw = exp["Au_WSe2_paired_trARPES_FED"]
     t_ar = np.array(aw["arpes"]["delay_ps"])
@@ -496,39 +514,39 @@ def make_fig4():
 
     m_ar = (t_ar >= -0.25) & (t_ar <= 2.0)
     m_fx = (t_ax >= -0.25) & (t_ax <= 2.0)
-    ax.plot(t_ar[m_ar], dG_G[m_ar], "o-", color=C_RED, ms=3.4, lw=1.8, label=r"Real tr-ARPES: $\Delta\Gamma_\Gamma(t)$ (peak 141 fs)")
-    ax.plot(t_ar[m_ar], dG_K[m_ar], "s-", color=C_AMBER, ms=2.9, lw=1.4, alpha=0.85, label=r"Real tr-ARPES: $\Delta\Gamma_{K_1}(t)$ (+23.5 meV)")
+    ax.plot(t_ar[m_ar], dG_G[m_ar], "o-", color=C_RED, ms=3.4, lw=1.8, label=r"tr-ARPES (bulk): $\Delta\Gamma_\Gamma$ (peak 141 fs)")
+    ax.plot(t_ar[m_ar], dG_K[m_ar], "s-", color=C_AMBER, ms=2.9, lw=1.4, alpha=0.85, label=r"tr-ARPES (bulk): $\Delta\Gamma_{K_1}$ (+23.5 meV)")
     ax.axhline(0, color="gray", lw=0.7, ls=":")
 
     ax2 = ax.twinx()
     ax2.plot(t_ax[m_fx], 100.0 * msd_ax[m_fx], "D-", color=C_NAVY, ms=4.0, lw=2.1,
-             label=rf"Real FED: WSe$_2$ MSD ($\tau = {aw['fed']['fit_ax']['tau_ps']*1000:.0f}$ fs)")
+             label=rf"FED (flake, ~300 fs res.): WSe$_2$ MSD ($\tau={aw['fed']['fit_ax']['tau_ps']*1000:.0f}$ fs)")
     m_au = (t_4d >= -0.25) & (t_4d <= 2.0)
     dT_norm = 100.0 * (T_Au[m_au] - 295.0) / (np.max(T_Au) - 295.0)
-    ax2.plot(t_4d[m_au], dT_norm, "^--", color=C_TEAL, ms=3.4, lw=1.6, label=r"Real FED: Au $\Delta T_{\mathrm{lat}}$ (% of 75 ps peak)")
+    ax2.plot(t_4d[m_au], dT_norm, "^--", color=C_TEAL, ms=3.4, lw=1.6, label=r"FED (flake): Au $\Delta T_{\mathrm{lat}}$ (% of 75 ps peak)")
 
     ax.axvline(0.141, color=C_RED, ls="--", lw=1.1, alpha=0.7)
-    ax.annotate(r"$t = 141$ fs:" + "\n" + r"tr-ARPES $\Delta\Gamma$ peaks," + "\nFED MSD = 11.8%",
-                xy=(0.141, 139.8), xytext=(0.35, 114),
+    ax.annotate(r"$t = 141$ fs:" + "\n" + r"tr-ARPES $\Delta\Gamma$ peaks," + "\nFED MSD = 11.8% (interp.)",
+                xy=(0.141, 139.8), xytext=(0.35, 110),
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.1),
-                fontsize=7.4, color=C_RED, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=C_RED, alpha=0.92, lw=0.75))
+                fontsize=7.2, color=C_RED, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor=C_RED, alpha=0.92, lw=0.75))
 
     ax.set_xlim(-0.25, 2.0)
-    ax.set_ylim(-20, 205)
-    ax2.set_ylim(-15, 165)
+    ax.set_ylim(-20, 212)
+    ax2.set_ylim(-15, 170)
     ax.set_xlabel("Pump-probe delay (ps)")
-    ax.set_ylabel(r"Real tr-ARPES linewidth change $\Delta\Gamma$ (meV)", color=C_RED)
-    ax2.set_ylabel("Real FED normalized lattice response (%)", color=C_NAVY)
+    ax.set_ylabel(r"tr-ARPES linewidth change $\Delta\Gamma$ (meV)", color=C_RED)
+    ax2.set_ylabel("FED normalized lattice response (%)", color=C_NAVY)
     ax.tick_params(axis="y", colors=C_RED)
     ax2.tick_params(axis="y", colors=C_NAVY)
-    ax.set_title(r"(a) Paired Real tr-ARPES + Real FED on Au/WSe$_2$ (zenodo.7441232)", loc="left")
+    ax.set_title(r"(a) Au/WSe$_2$ tr-ARPES (Bulk) vs. FED (Thin Flake, zenodo.7441232)", loc="left")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax.legend(l1 + l2, lb1 + lb2, loc="upper right", frameon=True, framealpha=0.94, fontsize=6.9)
+    ax.legend(l1 + l2, lb1 + lb2, loc="upper right", frameon=True, framealpha=0.94, fontsize=6.6)
     ax.grid(alpha=0.25, lw=0.6)
 
-    # ---- Panel (b): REAL Experimental MoS2 FED (measurement_1.hdf5) ----
+    # ---- Panel (b): REAL Experimental MoS2 FED (measurement_1.hdf5) with chi2/nu ----
     ax = fig.add_subplot(gs[0, 1])
     mf = exp["MoS2_real_FED_vs_TDBE"]["real_experiment_measurement_1_hdf5"]
     t_m = np.array(mf["delay_ps"])
@@ -545,9 +563,10 @@ def make_fig4():
         y = np.array(diff[k]["data"])
         ye = np.array(diff[k]["error"])
         norm = max(float(np.nanmax(y[m_t])), 1e-6)
+        chi_r = diff[k]["red_chi2"]
         ax.errorbar(t_m[m_t], y[m_t] / norm, yerr=ye[m_t] / norm, fmt=mk + "-", color=col,
                     ms=3.4, lw=1.4, elinewidth=0.8, capsize=1.5, alpha=0.9,
-                    label=f"{lbl} ($\\tau={diff[k]['tau_ps']:.2f}\\pm{diff[k]['tau_err_ps']:.2f}$ ps)")
+                    label=f"{lbl} ($\\tau={diff[k]['tau_ps']:.2f}$ ps, $\\chi^2/\\nu={chi_r:.2f}$)")
 
     dw = np.array(mf["debye_waller_neg_ln_I"])
     dw_norm = dw / max(float(np.max(dw[m_t])), 1e-6)
@@ -555,12 +574,12 @@ def make_fig4():
             label=f"Bragg DW $-\\ln(I/I_0)$ ($\\tau={mf['debye_waller_tau_ps']:.2f}\\pm{mf['debye_waller_tau_err_ps']:.2f}$ ps)")
 
     ax.set_xlim(-1.0, 15.0)
-    ax.set_ylim(-0.14, 1.22)
+    ax.set_ylim(-0.14, 1.24)
     ax.set_xlabel("Pump-probe delay (ps)")
     ax.set_ylabel("Normalized real FED signal (measurement_1.hdf5)")
     ax.set_title(r"(b) Real Exp. MoS$_2$ FED: $q$-Selective Diffuse vs. Bragg (zenodo.14971881)", loc="left")
-    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=7.0,
-              title="Raw experiment (distinct from TDBE sim.)", title_fontsize=7.0)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=6.7,
+              title="Raw experiment (distinct from TDBE sim.)", title_fontsize=6.8)
     ax.grid(alpha=0.25, lw=0.6)
 
     # ---- Panel (c): 2H-MoTe2 Honest Power-Law Audit (0.4-1.5 ps) ----
@@ -583,13 +602,13 @@ def make_fig4():
     nc = w1["n_cross_1e13cm2"]
     ax.axvline(nc, color=C_TEAL, ls=":", lw=1.4)
     ax.text(nc + 0.14, 34.5, f"Crossover\n$n_c = {nc:.2f}\\times 10^{{13}}$ cm$^{{-2}}$",
-            fontsize=7.7, color=C_TEAL, fontweight="bold")
+            fontsize=7.6, color=C_TEAL, fontweight="bold")
 
     ax.text(0.03, 0.96,
             "Honest Fit Diagnostics (0.4–1.5 ps):\n"
             + rf"• Raw diff: $z={w1['z_diff_stat']:.2f}\sigma$ | PDG-inflated: $z={w1['z_diff_pdg_inflated']:.2f}\sigma$" + "\n"
             + rf"• $\pm 10\%$ fluence MC: $P(p_\Gamma > p_E) = {100*w1['mc_10pct_fluence_sys']['frac_positive']:.1f}\%$",
-            transform=ax.transAxes, va="top", fontsize=7.3,
+            transform=ax.transAxes, va="top", fontsize=7.2,
             bbox=dict(boxstyle="round,pad=0.33", facecolor="#F8F9FA", edgecolor=C_SLATE, lw=0.8))
 
     ax.set_xlim(2.2, 8.6)
@@ -597,7 +616,7 @@ def make_fig4():
     ax.set_xlabel(r"Photoexcited carrier density $n_{\mathrm{ex}}$ ($10^{13}\,\mathrm{cm}^{-2}$)")
     ax.set_ylabel(r"Deep $\Gamma_v$ spectral change (meV)")
     ax.set_title(r"(c) 2H-MoTe$_2$ Density Scaling & Fit Diagnostics (zenodo.15791674)", loc="left")
-    ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.0)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=6.9)
     ax.grid(alpha=0.25, lw=0.6)
 
     # ---- Panel (d): Time-Window-Resolved D(n, t) = Delta_Gamma / |Delta_E| ----
@@ -618,7 +637,7 @@ def make_fig4():
                     color=col, ms=6.0, lw=1.9, capsize=3.0, label=f"{lbl} ($\\rho_S={rho_s:.2f}${chi_str})")
 
     ax.axhline(1.0, color="black", ls="--", lw=1.2, alpha=0.8)
-    ax.text(2.35, 1.05, r"$\mathcal{D} = \Delta\Gamma / |\Delta E| = 1$ crossover", fontsize=7.7, fontweight="bold")
+    ax.text(2.35, 1.05, r"$\mathcal{D} = \Delta\Gamma / |\Delta E| = 1$ crossover", fontsize=7.6, fontweight="bold")
     ax.axhspan(1.0, 2.85, color=C_LIGHT_RED, alpha=0.22)
 
     ax.set_xlim(2.2, 8.5)
@@ -626,19 +645,19 @@ def make_fig4():
     ax.set_xlabel(r"Photoexcited carrier density $n_{\mathrm{ex}}$ ($10^{13}\,\mathrm{cm}^{-2}$)")
     ax.set_ylabel(r"Dissipative ratio $\mathcal{D}(n, t) = \Delta\Gamma / |\Delta E|$")
     ax.set_title(r"(d) Time-Window Dependence of $\mathcal{D}(n, t)$ in 2H-MoTe$_2$", loc="left")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=7.1)
+    ax.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=7.0)
     ax.grid(alpha=0.25, lw=0.6)
 
     save_fig(fig, "fig4_experimental_joint_trarpes_fed")
 
 
 def main():
-    print("Generating v2.1 Visual-QA-polished PRX/Nature-Physics publication figures...")
+    print("Generating v3 converged & reviewer-audited publication figures...")
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
-    print("All 4 v2.1 figures generated successfully!")
+    print("All 4 v3 figures generated successfully!")
 
 
 if __name__ == "__main__":

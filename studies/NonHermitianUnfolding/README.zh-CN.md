@@ -2,36 +2,39 @@
 
 [English](README.md) · [中文](README.zh-CN.md)
 
-**证据类型：** 精确解析与信息论定理、严格守恒的时间线性 $G_1$–$G_2$ 量子动力学基准、配对多探针公开实验档案分析  
+**证据类型：** 精确解析与统计可辨识性界、Fock 基与时间步长收敛的 $G_1$–$G_2$ 量子动力学基准、严格溯源的公开多探针实验档案分析  
 **手稿：** [RevTeX 4.2 期刊排版 PDF (`manuscript.pdf`)](manuscript.pdf) · [LaTeX 源码 (`manuscript.tex`)](manuscript.tex) · [Markdown (`manuscript.md`)](manuscript.md)  
-**自动化核验：** `python3 src/verify_study.py`（12/12 项独立符号证明、守恒律、消融实验与实验数据核验，完整输出见 [`reported-output.txt`](reported-output.txt)）
+**自动化核验：** `python3 src/verify_study.py`（14/14 项独立符号证明、收敛性、正定性审计、解耦消融、实验数据与路径可移植性核验，完整输出见 [`reported-output.txt`](reported-output.txt)）
 
 ---
 
-## 核心成果（v2 升级版）
+## 核心成果（v3 收敛与独立审查修正版）
 
-1. **非平衡谱可观测性与可辨识性精确理论（定理 1A、1B 与 2）：**
-   - 针对耦合原胞能带 $\mathbf{k}$（散射半宽 $g_1$）与折叠影子带 $\mathbf{k}+\mathbf{Q}$（半宽 $g_2 = r g_1$）的展开 Dyson 格林函数，严格证明了非对称双峰合并条件 $(\Delta_{\mathrm{coh}}/g_1)^2 = r^3/(2r+1)$：对称极限 $r=1$ 精确还原 $g = \sqrt{3}\,\Delta_{\mathrm{coh}}$，而影子带散射增强（$r>1$）使双峰合并严格提前于 $\sqrt{3}\,\Delta_{\mathrm{coh}}$ 且早于非厄米奇异点 $|g_1-g_2|=2\Delta_{\mathrm{coh}}$。
-   - 严格证明对称性破缺谱与最优单洛伦兹拟合之间的最小 KL 散度呈四次方简并：$D_{\mathrm{KL}} = \frac{1}{16}(\Delta_{\mathrm{coh}}/g)^4$（实轴 $\mathbb{R}$ 精确解；有限窗口 $[-6\bar{g},6\bar{g}]$ 为 $0.0451(\Delta_{\mathrm{coh}}/\bar{g})^{3.95}$），导出缓慢的 $N_{\mathrm{counts}}^{-1/4}$ 克拉默–拉奥 $3\sigma$ 不可辨识下界：在典型单延迟 XUV tr-ARPES 计数（$N=10^3$/EDC）下，高达 $\Delta_{\mathrm{coh}}/\bar{g}=0.591$（$r=1$）或 $0.670$（$r=2.5$）的残留能隙在 $3\sigma$ 水平上与 $\Delta_{\mathrm{coh}}=0$ 不可区分。
-   - 雅可比矩阵秩证明：唯一反演电子散射率 $\gamma_{\mathrm{neq}}$、长程相干序 $M_{\mathrm{coh}}$ 与局域无序涨落 $M_{\mathrm{fluc}}$ 需要**最小观测量三元组**（tr-ARPES + 超晶格布拉格衍射 + 动量分辨漫散射，$\mathrm{rank}\,J = 1/3 \to 2/3 \to 3/3$）。
+1. **非平衡谱可观测性与精确闭式 KL 简并理论：**
+   - 将铜氧化物赝能隙文献已建立的非对称并峰条件 $(\Delta_{\mathrm{coh}}/g_1)^2 = r^3/(2r+1)$（Norman *et al.* [*PRB* **76**, 174501 (2007)] 给出 $r=1$ 对称极限 $g=\sqrt{3}\Delta$；Ren *et al.* [*Sci. Rep.* **2**, 248 (2012)] 式 (8)、(11) 给出一般非对称极限）应用于非平衡能带反折叠，并与非厄米奇异点 $|g_1-g_2|=2\Delta_{\mathrm{coh}}$ 直接比较：当影子带散射更强（$r>1$）时，谱峰合并严格早于 $\sqrt{3}\,\Delta_{\mathrm{coh}}$ 且早于奇异点。
+   - 推导实轴 $\mathbb{R}$ 上精确闭式最小 KL 散度（最优单洛伦兹半宽 $g_{\mathrm{eff}}^* = g\sqrt{1+d^2}$，$d=\Delta_{\mathrm{coh}}/g$）：
+     $$D_{\mathrm{KL}}^{\min}(d) = \ln\!\frac{(1+\sqrt{1+d^2})^2}{4\sqrt{1+d^2}} = \frac{d^4}{16} - \frac{d^6}{16} + \mathcal{O}(d^8),$$
+     经自适应数值积分验证相对误差 $<6\times 10^{-11}$。在修正后的对称均值窗口 $[-6\bar{g}, +6\bar{g}]$ 上，对于单条能谱计数 $N=10^3$，Wilks 似然比尺度 $2 N D_{\mathrm{KL}}=9$ 对应 $\Delta_{\mathrm{coh}}/\bar{g} = 0.537$（$r=0.4$）、$0.591$（$r=1.0$）和 $0.589$（$r=2.5$）；40,000 次蒙特卡洛检验确认 $\alpha=0.00135$ 时检出功效为 $51.9\%$（体现 $\Delta=0$ 边界处的非正则似然特性，Self & Liang 1987）。
+   - 在代码与正文严格统一的三参数等效线宽汇总模型 $O_1=\gamma+(M_{\mathrm{coh}}+M_{\mathrm{fluc}})/\gamma$、$O_2=c_B M_{\mathrm{coh}}$、$O_3=c_D M_{\mathrm{fluc}}$ 下，验证 $(O_1,O_2)$ 的精确零空间向量为 $(-\gamma/(\gamma^2-M),0,1)^T$，加入漫散射 $O_3$ 后在 $\gamma^2>M_{\mathrm{coh}}+M_{\mathrm{fluc}}$ 分支上恢复局部可逆性。
 
-2. **严格守恒的时间线性 Karlsson–Stefanucci $G_1$–$G_2$ 量子动力学与三层基准：**
-   - **Peierls–SSH 三层基准（$L=4, U=V=0$）：** 在同一哈密顿量上直接对比精确 Krylov（验证 $\Delta t = 0.50 \to 0.0625\;\mathrm{fs}$ 收敛）、真实守恒 $G_1$–$G_2$（零泵浦 $|\Delta X|=7.55\times 10^{-12}$、$|\Delta E|=1.60\times 10^{-14}\;\mathrm{eV}$、无截断下严格满足 $\mathrm{eig}(\rho)\in[0,1]$、泵浦后能量守恒 $\le 1.4\times 10^{-6}\;\mathrm{eV}$）及绝热 Ehrenfest。真实 $G_1$–$G_2$ 通过自发声子发射准确复现局域均方根畸变残留（$A_0=0.05$ 为 $0.802$ vs. 精确 $0.801$；$A_0=0.16$ 为 $0.862$ vs. 精确 $0.857$），并线性扩展至 $L=16$（4 动量声子模，希尔伯特空间 $>10^{25}$，耗时 $2.4\;\mathrm{s}$）；精确 Krylov 则进一步揭示高斯声子闭合无法描述的非高斯核波包双峰分叉（$P(x_Q<0)=37.1\%$–$57.3\%$）。
-   - **二维单层 $1T'\to 1T$ $\mathrm{WS}_2$（72 动量声子模）：** 通过严格零泵浦平衡态核验（$|\Delta X/X_0| \le 3.3\times 10^{-4}$、$|\Delta E|=3.8\times 10^{-7}\;\mathrm{eV}$），独立报告全部六个判据时间戳（不混淆对比度、并峰、统计界与 EP）：$t_{\mathrm{C50}} < t_{\mathrm{merge}} < t_{\mathrm{CR}}(10^3) \le t_{\mathrm{lat50}} < t_{\mathrm{CR}}(10^4) \le t_{\mathrm{EP}}$。
-   - **II 型 $\mathrm{MoS}_2/\mathrm{WS}_2$ 严格层选择定则五重消融（96 层内声子模）：** 严格层对角声子算符 $\hat{P}_W, \hat{P}_M$ 满足 $t_\perp=0 \implies 1.36\times 10^{-26}\%$（精确机器零）；去除 $\Sigma$ 谷杂化增强后转移骤降至 $2.34\%$；Ehrenfest 停滞在 $10.23\%$（$\Delta\Gamma=0$）；完整 $\Sigma$ 谷杂化 + 真实 $G_1$–$G_2$ 实现 $32.08\%$（峰值 $48.24\%$、价带展宽 $+49.6\;\mathrm{meV}$、$\Delta E_{\mathrm{post}}=6.8\times 10^{-9}\;\mathrm{eV}$）。
+2. **Fock 基与时间步长完全收敛的 $G_1$–$G_2$ 基准及正定性透明审计：**
+   - **Peierls–SSH 三层基准（$L=4, U=V=0$）：** 利用精确 9 维不变电子子空间（算符泄漏 $7.3\times 10^{-15}$），在 $N_{\mathrm{ph}}=56, 80, 112, 160, 224$ 上完成 Fock 基收敛（修正 $N_{\mathrm{ph}}=56$ 欠收敛：$A_0=0.05$ 时 $\mathrm{rms}/\mathrm{rms}_0$ 收敛至 $0.8360/0.8361$；$A_0=0.16$ 时 $E_{\mathrm{abs}}=3.593/3.563\;\mathrm{eV}$、$\langle x_Q\rangle/x_0=-0.096/-0.104$、$\mathrm{rms}/\mathrm{rms}_0=1.059/1.052$）。收敛后，守恒 $G_1$–$G_2$ 在 $A_0=0.08$–$0.20$ 准确跟踪吸收能量与平均序参量坍缩，同时如实反映高斯声子闭合对强非高斯双势阱均方根展宽的低估（$0.862$ vs. $1.059$）。
+   - **二维单层 $1T'\to 1T$ $\mathrm{WS}_2$（72 动量声子模）：** 通过严格零泵浦平衡态核验（$|\Delta X/X_0|\le 3.3\times 10^{-4}$）。在同一动力学轨迹上严格分离**纯微观电声自能**（$t_{\mathrm{merge}}=131.5$–$86.8\;\mathrm{fs} > t_{\mathrm{lat50}}=95.2$–$70.0\;\mathrm{fs}$）与**附加参数化非对称电电散射**（$t_{\mathrm{merge}}=86.8$–$47.6\;\mathrm{fs} < t_{\mathrm{lat50}}$），透明证明仅靠纯电声核不会出现早于晶格半衰的并峰。
+   - **$\Delta t=0.0625\;\mathrm{fs}$ 收敛且解耦的 $\mathrm{MoS}_2/\mathrm{WS}_2$ 双层消融（96 层内声子模）：** 时间步长收敛（$\Delta t=0.25\to 0.125\to 0.0625\;\mathrm{fs}$）将晚时转移率收敛至 $32.08\%\to 50.21\%\to 51.06\%$（峰值 $67.75\%$，$\tau_{50}=142.0\;\mathrm{fs}$）。七组解耦消融证明 $t_\perp=0 \implies 0.00\%$（机器零）、去除 $\Sigma$ 与 $\Gamma$ $\implies 2.15\%$、仅去 $\Sigma$ $\implies 6.55\%$、Ehrenfest $\implies 11.27\%$、仅去 $\Gamma$ $\implies 15.89\%$、完整 $\Sigma+\Gamma$ $G_1$–$G_2 \implies 51.06\%$，揭示 $\Sigma$ 导带与 $\Gamma$ 价带的协同增强机制。
+   - **GKBA 密度矩阵正定性透明审计：** 无人工截断下如实记录全部模型的本征值范围：$L=4$ $[0,1]$、$L=16$ $[-0.057, 1.057]$、二维 $\mathrm{WS}_2$ $[-0.090, 1.082]$、$\mathrm{MoS}_2/\mathrm{WS}_2$ $[-0.041, 1.040]$。
 
-3. **配对多探针公开实验数据对照（严格区分原始实验与模拟数据）：**
-   - **同一 $\mathrm{Au/WSe}_2$ 异质结的配对真实 tr-ARPES + 真实 FED（`10.5281/zenodo.7441232`）：** tr-ARPES 价带展宽在 $t=141\;\mathrm{fs}$ 达峰（$+139.8\;\mathrm{meV}$），此时同一体系 FED 测得的 $\mathrm{WSe}_2$ 原子均方位移仅达平台值的 $11.8\%$（$\tau_{\mathrm{MSD}}=1188\pm 32\;\mathrm{fs}$），在单一材料上直接证实电子展宽与晶格无序化的量级时间分离。
-   - **真实实验 $2H\text{-MoS}_2$ FED（`measurement_1.hdf5`, `10.5281/zenodo.14971881`）：** 严格区分原始实验与配套 TDBE 模拟。原始漫散射表明布里渊区边界 $K/M$ 声子上升（$0.44/0.47\;\mathrm{ps}$）比近 $\Gamma$ 声子（$4.29\;\mathrm{ps}$）快 $9.8\times$，而原始布拉格峰德拜–瓦勒衰减（$2.06\;\mathrm{ps}$）滞后 $4.7\times$。
-   - **五通量 $2H\text{-MoTe}_2$ tr-ARPES 统计与时间窗审计（`10.5281/zenodo.15791674`）：** 如实报告单项幂律拟合的约化 $\chi^2/\nu$（$4.66$ 与 $3.14$）及延迟时间窗依赖性，同时确认比值 $\mathcal{D}(n,t)=\Delta\Gamma/|\Delta E|$ 呈稳健单调增长（$0.0$–$4.0\;\mathrm{ps}$ 内 Spearman $\rho_S=1.00$，$0.4$–$1.5\;\mathrm{ps}$ 约化 $\chi^2/\nu=1.02$，PDG 误差放大后差异显著性 $2.91\sigma$，$\pm 10\%$ 通量标定蒙特卡洛中 $100\%$ 保持 $p_\Gamma > p_E$）。
+3. **严格溯源的多探针公开实验档案核验：**
+   - **$\mathrm{Au/WSe}_2$（`10.5281/zenodo.7441232`）：** 明确区分样品来源——块体 $\mathrm{Au/WSe}_2$ tr-ARPES（$\Delta\Gamma_\Gamma$ 在 $141\;\mathrm{fs}$ 达 $+139.8\;\mathrm{meV}$ 峰）与薄片自支撑 $\mathrm{Au/WSe}_2$ FED（时间分辨率约 $300\;\mathrm{fs}$，$\tau_{\mathrm{MSD}}=1188\pm 32\;\mathrm{fs}$，$141\;\mathrm{fs}$ 插值对应平台 $11.8\%$）。
+   - **原始实验 $2H\text{-MoS}_2$ FED（`measurement_1.hdf5`, `10.5281/zenodo.14971881`）：** 严格区分于配套 TDBE 模拟，并完整报告单指数拟合约化卡方：$\tau_K=0.44\;\mathrm{ps}$（$\chi^2/\nu=3.33$）、$\tau_M=0.47\;\mathrm{ps}$（$2.08$）、$\tau_\Lambda=0.93\;\mathrm{ps}$（$0.60$）、$\tau_\Gamma=4.29\;\mathrm{ps}$（$0.35$）及布拉格德拜–瓦勒 $\tau_{\mathrm{DW}}=2.06\pm 0.16\;\mathrm{ps}$。
+   - **五通量块体 $2H\text{-MoTe}_2$ tr-ARPES（`10.5281/zenodo.15791674`）：** 如实报告单项幂律高 $\chi^2/\nu$ 与时间窗演化，同时确认比值 $\mathcal{D}(n,t)=\Delta\Gamma/|\Delta E|$ 的单调增长（$\chi^2/\nu=1.02$、$\rho_S=1.00$、$z_{\mathrm{PDG}}=2.91\sigma$、$\pm 10\%$ 通量抖动蒙特卡洛 $100\%$ 保号）。
 
 ---
 
 ## 适用边界与局限
 
-- 二维 $\mathrm{WS}_2$ 与 $\mathrm{MoS}_2/\mathrm{WS}_2$ 模拟采用基于第一性原理参数化的紧束缚模型与简化电声耦合顶点，尚未接入完整 DFT + Wannier90 + cDFPT 第一性原理电声矩阵元 $g_{mn\nu}(\mathbf{k},\mathbf{q})$。
-- 高斯型 $G_1$–$G_2$ 闭合能够捕捉非相干声子涨落 $D_{xx}(t)$ 与自发发射，但无法描述双势阱中的非高斯核波包分裂（已由 $L=4$ 精确 Krylov 基准明确界定）。
-- $2H\text{-MoTe}_2$ 的密度标度具有明显的时间窗依赖且单项幂律存在系统散差，不将其外推为跨材料精确普适幂指数定律。
+- 强驱动多模 GKBA $G_1$–$G_2$ 在无截断下存在最高约 $9\%$ 的密度矩阵本征值越界，属于强耦合 GKBA 近似的已知 $N$-可表示性局限。
+- 二维 $\mathrm{WS}_2$ 早于晶格半衰的并峰依赖强非对称电电散射，而非纯电声自能独立预测，有待接入微观 $GW$/二阶玻恩电电自能核进一步检验。
+- 二维模型采用参数化紧束缚哈密顿量，尚未接入 DFT + Wannier90 + cDFPT 第一性原理电声矩阵元；定理 2 仅限定于三参数等效线宽汇总模型。
 
 ---
 
