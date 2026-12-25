@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img">
+<title>靠近轨道平面时，黑洞偏向顺行的证据有多强？</title><desc>两套模型对顺行占比更高的支持都超过 95%，对多出至少两个百分点的支持都未达到 95%。</desc>
+<rect width="1000" height="520" rx="14" fill="#f7fafc"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="32" y="34" text-anchor="start" font-weight="700" font-size="15" fill="#006863">GWTC-6.0    /    近轨道平面的自旋倾角</text>
+<text x="32" y="75" text-anchor="start" font-weight="700" font-size="30" fill="#132e46">靠近轨道平面时，黑洞偏向顺行的证据有多强？</text>
+<text x="32" y="106" text-anchor="start" font-weight="400" font-size="18" fill="#40586a">横轴表示满足条件的种群后验样本占比。横条表示舍入可能造成的变化范围。</text>
+<path d="M380.0 156 L380.0 420" stroke="#c7d6df" stroke-width="1" stroke-dasharray="none" fill="none" />
+<text x="380.0" y="448" text-anchor="middle" font-weight="400" font-size="17" fill="#40586a">80%</text>
+<path d="M516.5 156 L516.5 420" stroke="#c7d6df" stroke-width="1" stroke-dasharray="none" fill="none" />
+<text x="516.5" y="448" text-anchor="middle" font-weight="400" font-size="17" fill="#40586a">85%</text>
+<path d="M653.0 156 L653.0 420" stroke="#c7d6df" stroke-width="1" stroke-dasharray="none" fill="none" />
+<text x="653.0" y="448" text-anchor="middle" font-weight="400" font-size="17" fill="#40586a">90%</text>
+<path d="M789.5 156 L789.5 420" stroke="#9c4007" stroke-width="2" stroke-dasharray="5 4" fill="none" />
+<text x="789.5" y="448" text-anchor="middle" font-weight="600" font-size="17" fill="#9c4007">95%</text>
+<path d="M926.0 156 L926.0 420" stroke="#c7d6df" stroke-width="1" stroke-dasharray="none" fill="none" />
+<text x="926.0" y="448" text-anchor="middle" font-weight="400" font-size="17" fill="#40586a">100%</text>
+<text x="789.5" y="144" text-anchor="middle" font-weight="700" font-size="16" fill="#9c4007">95% 门槛</text>
+<text x="32" y="165" text-anchor="start" font-weight="700" font-size="20" fill="#3049ad">顺行占比至少高两个百分点</text>
+<text x="32" y="211" text-anchor="start" font-weight="500" font-size="18" fill="#132e46">Default BBH-6</text>
+<path d="M380 205 L926 205" stroke="#d7e2e8" stroke-width="1" stroke-dasharray="none" fill="none" />
+<path d="M533.96 205 L583.38 205" stroke="#3049ad" stroke-width="9" stroke-dasharray="none" fill="none" />
+<path d="M533.96 197 L533.96 213" stroke="#3049ad" stroke-width="2" stroke-dasharray="none" fill="none" />
+<path d="M583.38 197 L583.38 213" stroke="#3049ad" stroke-width="2" stroke-dasharray="none" fill="none" />
+<text x="345" y="211" text-anchor="end" font-weight="600" font-size="17" fill="#3049ad">85.64–87.45%</text>
+<text x="32" y="259" text-anchor="start" font-weight="500" font-size="18" fill="#132e46">PixelPop</text>
+<path d="M380 253 L926 253" stroke="#d7e2e8" stroke-width="1" stroke-dasharray="none" fill="none" />
+<path d="M669.38 253 L681.66 253" stroke="#3049ad" stroke-width="9" stroke-dasharray="none" fill="none" />
+<path d="M669.38 245 L669.38 261" stroke="#3049ad" stroke-width="2" stroke-dasharray="none" fill="none" />
+<path d="M681.66 245 L681.66 261" stroke="#3049ad" stroke-width="2" stroke-dasharray="none" fill="none" />
+<text x="345" y="259" text-anchor="end" font-weight="600" font-size="17" fill="#3049ad">90.60–91.05%</text>
+<text x="32" y="310" text-anchor="start" font-weight="700" font-size="20" fill="#006863">顺行占比更高</text>
+<text x="32" y="356" text-anchor="start" font-weight="500" font-size="18" fill="#132e46">Default BBH-6</text>
+<path d="M380 350 L926 350" stroke="#d7e2e8" stroke-width="1" stroke-dasharray="none" fill="none" />
+<path d="M861.21 350 L893.05 350" stroke="#006863" stroke-width="9" stroke-dasharray="none" fill="none" />
+<path d="M861.21 342 L861.21 358" stroke="#006863" stroke-width="2" stroke-dasharray="none" fill="none" />
+<path d="M893.05 342 L893.05 358" stroke="#006863" stroke-width="2" stroke-dasharray="none" fill="none" />
+<text x="345" y="356" text-anchor="end" font-weight="600" font-size="17" fill="#006863">97.63–98.79%</text>
+<text x="32" y="404" text-anchor="start" font-weight="500" font-size="18" fill="#132e46">PixelPop</text>
+<path d="M380 398 L926 398" stroke="#d7e2e8" stroke-width="1" stroke-dasharray="none" fill="none" />
+<path d="M797.69 398 L808.61 398" stroke="#006863" stroke-width="9" stroke-dasharray="none" fill="none" />
+<path d="M797.69 390 L797.69 406" stroke="#006863" stroke-width="2" stroke-dasharray="none" fill="none" />
+<path d="M808.61 390 L808.61 406" stroke="#006863" stroke-width="2" stroke-dasharray="none" fill="none" />
+<text x="345" y="404" text-anchor="end" font-weight="600" font-size="17" fill="#006863">95.30–95.70%</text>
+<text x="32" y="491" text-anchor="start" font-weight="400" font-size="17" fill="#40586a">比较倾角 60° 至 90° 和 90° 至 120° 的黑洞，倾角相对于轨道角动量方向。</text>
+</g></svg>

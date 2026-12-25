@@ -21,6 +21,8 @@ The denominator in each cell includes only samples with negative χₑff at that
 
 **Similar percentages can hide changes within samples.** In the main fit for GW250813, 2,363 samples moved from two negative projections to opposite signs, while 2,043 moved in the other direction. This comparison uses the 19,693 samples with negative effective spin at both stages. The extrapolation follows [a model of spin evolution](https://arxiv.org/abs/2107.11902). It gives no independent observation of the binary at birth.
 
+The [companion population study](../NearPlaneSpins/README.md) examines the preference for prograde spin near the orbital plane across the catalog.
+
 ## How strong is the evidence?
 
 For independent isotropic spin directions with continuous nonzero magnitudes, half the draws with negative effective spin already have opposite signs by symmetry. A simultaneous sign reversal preserves the opposite-sign category and reverses the weighted average. The reported shares fall below this reference value. Clearing one third shows that the alternative retains substantial probability. It gives no positive evidence for that configuration over this prior. At infinite separation the same 50% is a comparison benchmark, as the evolution can change the prior.
