@@ -1,24 +1,19 @@
-[CHECK 1] Exact vs Ehrenfest Peierls-SSH operator diff = 3.553e-15 eV (PASS < 1e-14)
-[CHECK 2] 2H-MoTe2 Gamma_v [0.4-1.5 ps] power laws:
-          |dE(n)| = (9.22) * n^(0.475 +/- 0.068) meV
-          dG(n)   = (1.82) * n^(1.502 +/- 0.159) meV
-          D(n)    = (0.192) * n^(1.032 +/- 0.174), chi2/dof=0.64, n_c=4.95e13 cm^-2
-          z(beta_G > beta_E) = +5.93 sigma
-[CHECK 3] Ultra-late control [1.5-4.0 ps] Run 5: dG = +22.6 meV (+10.2 sigma)
-[CHECK 4] Td-MoTe2 Gamma [0.25-1.5 ps]: dG=+10.1 meV (+5.4 sig), D=19.4x
-          Au/WSe2 K_v1   [0.15-1.5 ps]: dG=+23.5 meV (+12.5 sig)
-          1T-TiSe2 shadow [-0.62,-0.26]: -4.01% (-3.4 sig), MDC dk_r=-0.0109 (-3.8 sig)
-          MoS2 FED (t=50 fs): unscreened/screened peak dT ratio = 10.49x
-[CHECK 5] Exact Peierls Krylov (A0=0.05, resonant 1.785 eV, n_ph=56):
-          Exact <x>/x0=+0.303, rms/rms0=0.810, P(x<0)=55.4%, dE=3.88e-07 eV
-          Ehrenfest X/X0=+0.563, min=+0.151, dE=7.64e-05 eV
-[CHECK 6] 2D 1T'->1T WS2 3-level TD-G1-G2: max trace err = 1.69e-14 (PASS < 1e-13)
-          Causal order @ A0=0.085: L2 dtau = +32.0 fs vs L3 dtau = -18.0 fs
-          Band-selective hw=2.30 eV: L1 X_min=+0.587 (stalls) vs L3 X_min=-0.708 (tau_el=64 fs)
-[CHECK 7] Type-II MoS2/WS2 (E0=0.12): L1 CT=1.6% (dG=0.0) vs L3 CT=73.4% (tau=24 fs, dG=+41.8 meV, tr=1.1e-14)
-[CHECK 8] Regenerating all 4 publication figures from data/*.json...
-  Saved fig1_experimental_dissipative_dominance.png & .pdf
-  Saved fig2_exact_quantum_vs_ehrenfest_peierls.png & .pdf
-  Saved fig3_ws2_1tp_to_1t_3levels.png & .pdf
-  Saved fig4_vdw_interlayer_and_universal_collapse.png & .pdf
-[ALL CHECKS PASSED]
+====================================================================================
+DETERMINISTIC 12-POINT VERIFICATION SUITE (v2)
+Data directory: /Users/zeng/.gemini/antigravity/brain/f4dbe7b4-abaa-4584-a4a2-412ffda57c08/scratch/PROMETHEUS/studies/NonHermitianUnfolding/data
+====================================================================================
+[PASS 01/12] Theorem 1A SymPy proof: (Delta/g1)^2 = r**3/(2*r + 1) -> r=1 gives g = sqrt(3)*Delta EXACT!
+[PASS 02/12] Theorem 1B exact quartic KL: C(1) = 1/16 on R (a*=1/2); 3σ hidden gap @N=1e3: 0.591 (r=1), 0.670 (r=2.5)
+[PASS 03/12] Theorem 2 Minimal Triad Jacobian: ranks (1, 2, 3), det(J_3) = c_B*c_D*(-M_coh - M_fluc + gamma**2)/gamma**2 != 0 (uniquely invertible)
+[PASS 04/12] Peierls-SSH True G1-G2 A0=0: max|dX|=7.55e-12, dE=1.60e-14 eV, GS err vs exact=0.022%
+[PASS 05/12] Exact Krylov dt-convergence (A0=0.16): P(x<0)@220fs = 32.91% -> 36.05% -> 37.10% -> 37.36%
+[PASS 06/12] 3-Tier G1-G2 invariants & L=16: eig in [0,1], A0=0.05 rms=0.802 vs Exact 0.801, L=16 dE=1.1e-06 eV
+[PASS 07/12] 2D WS2 True G1-G2 A0=0 audit: max_nex=5.95e-06e14, max|dX/X0|=3.28e-04, dG=5.31e-03 meV, dE=3.83e-07 eV
+[PASS 08/12] 2D WS2 6-timestamp hierarchy (A0=0.085, r=1.76): C50=39.2 < merge=56.0 < CR1e3=67.2 < lat50=75.6 < CR1e4=78.4 < EP=81.2 fs
+[PASS 09/12] Type-II MoS2/WS2 5-way ablation: t_perp=0 -> 1.36e-26%, no-Sigma=2.34%, Eh=10.23%, Full G1-G2=32.08%
+[PASS 10/12] Paired real Au/WSe2 tr-ARPES+FED: dG peaks +139.8 meV @141 fs while FED MSD=11.8% (tau=1188 fs)
+[PASS 11/12] Real exp MoS2 FED (measurement_1.hdf5): tau_K=0.44, tau_M=0.47, tau_DW(Bragg)=2.06, tau_Gamma=4.29 ps (Gamma/K=9.8x)
+[PASS 12/12] 2H-MoTe2 honest stat audit: pE=0.487 (chi2/nu=4.66), pG=1.640 (chi2/nu=3.14), D chi2/nu=1.02, rho_S=1.00, MC=100%
+====================================================================================
+ALL 12/12 INDEPENDENT SYMBOLIC, CONSERVATION, ABLATION & EXPERIMENTAL CHECKS PASSED!
+====================================================================================

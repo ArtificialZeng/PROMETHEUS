@@ -1,47 +1,53 @@
-# Does adiabatic Ehrenfest band unfolding miss dissipative collapse in photoexcited 2D TMDs?
+# Spectral Identifiability Limits and Non-Equilibrium Many-Body Dynamics of Photoinduced Structural Transitions in Layered Quantum Materials
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Physics](../../README.md) · [Full manuscript](manuscript.md) · [Verification script](src/verify_study.py) · [Reported output](reported-output.txt) · [Checksums](SHA256SUMS)
+[English](README.md) · [中文](README.zh-CN.md)
 
-**Empirical scaling law (+5.93σ) plus exact small-cluster and effective-model quantum benchmarks.** Across 32 GB of MD5-verified open 4D XUV time- and angle-resolved photoemission (`tr-ARPES`) and femtosecond electron diffraction (`FED`) datasets spanning five 2D transition-metal dichalcogenides (`2H-MoTe₂`, `Td-MoTe₂`, `1T-TiSe₂`, `Au/WSe₂`, `2H-MoS₂`), strictly post-pump quasiparticle linewidth broadening $\Delta\Gamma = -2\,\Delta\mathrm{Im}\,\Sigma^R$ is not negligible as assumed in adiabatic Ehrenfest `rt-TDDFT` ($\Delta\Gamma \equiv 0$). In `2H-MoTe₂` ($n_{\mathrm{ex}} = 2.7\text{–}7.8\times 10^{13}\,\mathrm{cm}^{-2}$, $[0.4, 1.5]\,\mathrm{ps}$), $|\Delta E(n)| \propto n^{0.475\pm 0.068}$ ($+19.2\sigma$) while $\Delta\Gamma(n) \propto n^{1.502\pm 0.159}$ ($+11.1\sigma$), giving a ratio $\mathcal{D}(n) = \Delta\Gamma/|\Delta E| = (0.192\pm 0.058)\,n^{1.032\pm 0.174}$ ($\chi^2/\nu = 0.64$) that crosses $\mathcal{D} = 1$ at $n_c = 4.95\times 10^{13}\,\mathrm{cm}^{-2}$ ($\beta_\Gamma > \beta_E$ at $+5.93\sigma$) and persists in the ultra-late $[1.5, 4.0]\,\mathrm{ps}$ control window ($+10.2\sigma$).
+**Evidence Class:** Exact analytical theorems, conserving quantum kinetic benchmarks, and paired multi-probe experimental archive analysis  
+**Manuscript:** [RevTeX 4.2 PDF (`manuscript.pdf`)](manuscript.pdf) · [LaTeX Source (`manuscript.tex`)](manuscript.tex) · [Markdown (`manuscript.md`)](manuscript.md)  
+**Verification:** `python3 src/verify_study.py` (12/12 independent symbolic, conservation, ablation, and experimental checks; recorded in [`reported-output.txt`](reported-output.txt))
 
-## Main findings and figures
+---
 
-| Component | Target / Data | Key Quantitative Result |
-| --- | --- | --- |
-| **5-material raw `tr-ARPES` & `FED` tomography** | `2H-MoTe₂` (20 GB), `Td-MoTe₂` (233 MB), `1T-TiSe₂` (9 GB), `Au/WSe₂` (1 GB), `MoS₂` FED (501 snapshots) | `2H-MoTe₂` $\mathcal{D}(n)$ crosses 1 at $4.95\times 10^{13}\,\mathrm{cm}^{-2}$ ($+5.93\sigma$); `Td-MoTe₂` $\mathcal{D} = 6.9\text{–}36.8\times$ ($+5.4\sigma$); `Au/WSe₂` $\Delta\Gamma = +23.5\text{–}36.7\,\mathrm{meV}$ ($+12.5\sigma$); `1T-TiSe₂` shadow band $-4.01\%$ ($-3.4\sigma$); `MoS₂` FED $10\text{–}14\times$ nonthermal mode spikes and $10.5\times$ early unscreened error. |
-| **Exact Krylov vs. Ehrenfest Peierls-SSH** | Identical Hamiltonian ($L=4$, $U=V=0$, $N_{\mathrm{ph}}=56$, $\Delta H = 3.55\times 10^{-15}\,\mathrm{eV}$) | At resonant $A_0 = 0.05$, exact quantum dynamics pushes $55.4\%$ of the nuclear wavepacket to $x_Q < 0$ ($\langle x_Q\rangle/x_0 = +0.303$ vs. local dimer $\mathrm{rms} = 0.810$, ratio $2.68\times$); Ehrenfest stays classically trapped at $+0.563$ ($0\%$ in $x_Q < 0$). |
-| **2D $1T' \to 1T$ $\text{WS}_2$ 3-level `TD-G₁-G₂`** | Effective 4-band 2D model ($288$ $k$-points, $\mathrm{tr\_err} < 10^{-14}$) | Non-Hermitian self-energy unfolding ($\mathcal{R}_{\mathrm{NH}} = \Gamma_{\mathrm{neq}}/2\Delta_{\mathrm{coh}} \gtrsim 1$) reverses causal order from Ehrenfest $\tau_{\mathrm{el}} > \tau_{\mathrm{lat}}$ ($+16\text{ to }+40\,\mathrm{fs}$) to $\tau_{\mathrm{el}} < \tau_{\mathrm{lat}}$ ($-16\text{ to }-32\,\mathrm{fs}$), and eliminates Ehrenfest's false stalling at $\hbar\omega_p = 2.30\,\mathrm{eV}$. |
-| **Type-II $\text{MoS}_2/\text{WS}_2$ bilayer `TD-G₁-G₂`** | Effective 4-band bilayer with $K/\Sigma$ valley hopping ($\mathrm{tr\_err} < 10^{-13}$) | At moderate pump ($E_0 = 0.12$), collective-dipole Ehrenfest stalls at $1.6\%$ transfer ($\Delta\Gamma = 0$), while spontaneous phonon emission through the $\Sigma$ gateway gives $73.4\%$ transfer in $24\,\mathrm{fs}$ and $+41.8\,\mathrm{meV}$ broadening. |
+## Core Findings (v2)
 
-- [Figure 1 — Experimental dissipative dominance & MoS₂ FED screening](figures/fig1_experimental_dissipative_dominance.png) ([PDF](figures/fig1_experimental_dissipative_dominance.pdf))
-- [Figure 2 — Exact quantum Krylov vs. adiabatic Ehrenfest benchmark](figures/fig2_exact_quantum_vs_ehrenfest_peierls.png) ([PDF](figures/fig2_exact_quantum_vs_ehrenfest_peierls.pdf))
-- [Figure 3 — Monolayer $1T' \to 1T$ $\text{WS}_2$ 3-level comparison & band-selective stress test](figures/fig3_ws2_1tp_to_1t_3levels.png) ([PDF](figures/fig3_ws2_1tp_to_1t_3levels.pdf))
-- [Figure 4 — Type-II $\text{MoS}_2/\text{WS}_2$ transfer & universal $\mathcal{D}(n_{\mathrm{ex}})$ collapse](figures/fig4_vdw_interlayer_and_universal_collapse.png) ([PDF](figures/fig4_vdw_interlayer_and_universal_collapse.pdf))
+1. **Exact Non-Equilibrium Spectral Observability & Identifiability Theory (Theorems 1A, 1B, and 2):**
+   - For the unfolded Dyson retarded Green's function $G^R_{\mathrm{unfold}}(\mathbf{k},\omega) = (\omega + i g_2)/[(\omega+i g_1)(\omega+i g_2)-\Delta_{\mathrm{coh}}^2]$ with scattering asymmetry $r = g_2/g_1$, the exact peak-merging boundary $\partial_\omega^2 A_{\mathrm{unfold}}|_{\omega=0}=0$ is $(\Delta_{\mathrm{coh}}/g_1)^2 = r^3/(2r+1)$, recovering $g = \sqrt{3}\,\Delta_{\mathrm{coh}}$ identically at $r=1$ while proving that shadow-band asymmetry ($r>1$) accelerates peak merging strictly below $\sqrt{3}\,\Delta_{\mathrm{coh}}$ and *before* the non-Hermitian exceptional point $|g_1-g_2|=2\Delta_{\mathrm{coh}}$.
+   - Against the optimal symmetry-restored single Lorentzian ($g_{\mathrm{eff}}^* = g[1+\frac{1}{2}(\Delta_{\mathrm{coh}}/g)^2]$), the minimized Kullback–Leibler divergence obeys an exact quartic law $D_{\mathrm{KL}} = \frac{1}{16}(\Delta_{\mathrm{coh}}/g)^4$ on $\mathbb{R}$ ($0.0451(\Delta_{\mathrm{coh}}/\bar{g})^{3.95}$ on $[-6\bar{g},6\bar{g}]$), producing a slow $N_{\mathrm{counts}}^{-1/4}$ Cramér–Rao $3\sigma$ unidentifiability threshold: at $N = 10^3$ counts/EDC, hidden gaps up to $\Delta_{\mathrm{coh}}/\bar{g} = 0.591$ ($r=1$) or $0.670$ ($r=2.5$) are $<3\sigma$ indistinguishable from $\Delta_{\mathrm{coh}} = 0$.
+   - Symbolic Jacobian rank analysis proves that separating electronic scattering $\gamma_{\mathrm{neq}}$, coherent order $M_{\mathrm{coh}} = g_{\mathbf{Q}}^2\langle X_{\mathbf{Q}}\rangle^2$, and local lattice fluctuations $M_{\mathrm{fluc}} = g_{\mathbf{Q}}^2\langle\delta X_{\mathbf{Q}}^2\rangle$ requires a **Minimal Triad** combining tr-ARPES, superlattice Bragg diffraction, and momentum-resolved diffuse scattering ($\mathrm{rank}\,J = 1/3 \to 2/3 \to 3/3$, $\det J = c_B c_D [1-(M_{\mathrm{coh}}+M_{\mathrm{fluc}})/\gamma_{\mathrm{neq}}^2] > 0$).
 
-## Public data provenance
+2. **Conserving Time-Linear $G_1$–$G_2$ Quantum Kinetics (Karlsson–Stefanucci Formalism):**
+   - **Three-Tier Peierls–SSH Benchmark ($L=4, U=V=0$):** Benchmarks exact many-body Krylov (time-step converged across $\Delta t = 0.50 \to 0.0625\;\mathrm{fs}$), genuine conserving $G_1$–$G_2$ (exact zero-pump drift $|\Delta X| = 7.55\times 10^{-12}$, $|\Delta E| = 1.60\times 10^{-14}\;\mathrm{eV}$, strict positivity $\mathrm{eig}(\rho)\in[0,1]$ without clipping, post-pump $|\Delta E| \le 1.4\times 10^{-6}\;\mathrm{eV}$), and adiabatic Ehrenfest dynamics. True $G_1$–$G_2$ reproduces local RMS dimerization ($0.802$ vs.\ exact $0.801$ at $A_0=0.05$; $0.862$ vs.\ exact $0.857$ at $A_0=0.16$) via spontaneous phonon emission, while exact Krylov isolates non-Gaussian bimodal wavepacket splitting ($P(x_Q<0) = 37.1\%$–$57.3\%$). Scales $O(N_t)$ to $L=16$ (4 $q$-modes, $\dim > 10^{25}$) in $2.4\;\mathrm{s}$.
+   - **2D Monolayer $1T'\to 1T$ $\mathrm{WS}_2$ (72 dynamic $q$-modes):** Exact zero-pump equilibrium verified ($|\Delta X/X_0| \le 3.3\times 10^{-4}$, $|\Delta E| = 3.8\times 10^{-7}\;\mathrm{eV}$). Reports all six distinct observability timestamps without metric conflation: $t_{\mathrm{C50}} < t_{\mathrm{merge}} < t_{\mathrm{CR}}(10^3) \le t_{\mathrm{lat50}} < t_{\mathrm{CR}}(10^4) \le t_{\mathrm{EP}}$ across $A_0\in[0.045,0.110]$ (e.g., at $A_0=0.085, r=1.76$: $39.2 < 56.0 < 67.2 < 75.6 < 78.4 < 81.2\;\mathrm{fs}$).
+   - **Type-II $\mathrm{MoS}_2/\mathrm{WS}_2$ Layer-Selection-Rule-Exact Ablation (96 intralayer modes):** Strictly layer-diagonal phonon operators ($\hat{P}_W, \hat{P}_M$) pass all five controlled ablations: zero-pump $\Delta E = 8.9\times 10^{-16}\;\mathrm{eV}$; $t_\perp=0 \implies 1.36\times 10^{-26}\%$ (exact machine zero); no $\Sigma$-valley boost $\implies 2.34\%$; Ehrenfest $\implies 10.23\%$ ($\Delta\Gamma=0$); full $\Sigma$-valley + true $G_1$–$G_2 \implies 32.08\%$ (peak $48.24\%$, $\Delta\Gamma_{\mathrm{VB}} = +49.6\;\mathrm{meV}$, $\Delta E_{\mathrm{post}} = 6.8\times 10^{-9}\;\mathrm{eV}$).
 
-All five open experimental archives are indexed with exact URLs and MD5 checksums in [data/manifest.json](data/manifest.json):
-- `2H-MoTe₂`: [10.5281/zenodo.15791674](https://doi.org/10.5281/zenodo.15791674)
-- `Td-MoTe₂`: [10.5281/zenodo.4632481](https://doi.org/10.5281/zenodo.4632481)
-- `1T-TiSe₂`: [10.5281/zenodo.17813602](https://doi.org/10.5281/zenodo.17813602)
-- `Au/WSe₂`: [10.5281/zenodo.7441232](https://doi.org/10.5281/zenodo.7441232)
-- `2H-MoS₂` FED: [10.5281/zenodo.14971881](https://doi.org/10.5281/zenodo.14971881)
+3. **Paired Multi-Probe Experimental Confrontation (Strict Provenance Separation):**
+   - **Paired Real tr-ARPES + Real FED on $\mathrm{Au/WSe}_2$ (`10.5281/zenodo.7441232`):** Real tr-ARPES broadening peaks at $+139.8\;\mathrm{meV}$ at $t = 141\;\mathrm{fs}$, when real FED $\mathrm{WSe}_2$ atomic MSD has reached only $11.8\%$ of its plateau ($\tau_{\mathrm{MSD}} = 1188 \pm 32\;\mathrm{fs}$).
+   - **Real Experimental $2H\text{-MoS}_2$ FED (`measurement_1.hdf5`, `10.5281/zenodo.14971881`):** Cleanly separated from companion TDBE simulations. Raw diffuse scattering rises $9.8\times$ faster at zone-boundary $K/M$ ($\tau_K = 0.44\pm0.03\;\mathrm{ps}$, $\tau_M = 0.47\pm0.03\;\mathrm{ps}$) than near $\Gamma$ ($\tau_\Gamma = 4.29\pm0.20\;\mathrm{ps}$), while raw Bragg Debye–Waller decay lags at $\tau_{\mathrm{DW}} = 2.06\pm0.16\;\mathrm{ps}$.
+   - **Five-Fluence $2H\text{-MoTe}_2$ tr-ARPES (`10.5281/zenodo.15791674`):** Full delay-window ($0.0$–$5.5\;\mathrm{ps}$) and goodness-of-fit audit reports individual $\chi^2/\nu = 4.66$ ($p=0.003$) and $3.14$ ($p=0.024$) honestly while verifying the monotonic ratio $\mathcal{D}(n,t)=\Delta\Gamma/|\Delta E|$ ($\chi^2/\nu=1.02, p=0.381$, Spearman $\rho_S=1.00$ across $0.0$–$4.0\;\mathrm{ps}$, $z_{\mathrm{PDG}}=2.91\sigma$, $100\%$ sign persistence under $\pm 10\%$ fluence Monte Carlo jitter).
 
-## Where it could fail (scope and limits)
+---
 
-1. **Effective 2D tight-binding models vs. full plane-wave `TDDFT`:** The 2D $1T' \to 1T$ $\text{WS}_2$ and $\text{MoS}_2/\text{WS}_2$ simulations use ab-initio-parameterized four-band Hamiltonians with cDFPT-calibrated EPC saturation and a three-branch quantum phonon bath, not full plane-wave `Wannier90` + `TD-G₁-G₂`. Exact quantitative thresholds for monolayer $\text{WS}_2$ therefore remain model-dependent until verified with ab-initio Wannier matrix elements.
-2. **Finite-chain exact benchmark:** The exact Krylov comparison uses an $L = 4$ Peierls-SSH ring ($N_{\mathrm{ph}} = 56$) so zero approximations enter the dynamics; finite-size discrete level spacing affects absolute pulse absorption, though the wavepacket bifurcation and persistent local dimer mechanism ($|\langle\hat{x}_Q\rangle| \ll \sqrt{\langle\hat{x}_Q^2\rangle}$) is generic to double-well Peierls potentials.
-3. **Experimental `tr-ARPES` extraction limits:** Lorentzian EDC fits on `2H-MoTe₂` ($K$-valley edges) suffer lower SNR than $\Gamma_v$ due to momentum-microscope acceptance edges; the $+5.93\sigma$ scaling law is therefore established strictly on the high-SNR deep $\Gamma_v$ valence peak ($-0.772\,\mathrm{eV}$), supported by `Td-MoTe₂`, `Au/WSe₂`, and Fermi-immune MDC controls on `1T-TiSe₂`.
+## Scope & Limitations
 
-## Reproduction
+- The 2D $\mathrm{WS}_2$ and $\mathrm{MoS}_2/\mathrm{WS}_2$ $G_1$–$G_2$ simulations use ab-initio-parameterized tight-binding Hamiltonians and simplified deformation-potential electron–phonon vertices rather than full first-principles DFT + Wannier90 + cDFPT matrix elements $g_{mn\nu}(\mathbf{k},\mathbf{q})$.
+- Gaussian $G_1$–$G_2$ cumulants capture incoherent phonon variance $D_{xx}(t)$ and spontaneous emission but do not represent non-Gaussian bimodal nuclear wavepacket splitting (isolated explicitly in the exact $L=4$ Krylov benchmark).
+- Individual power-law exponents in $2H\text{-MoTe}_2$ exhibit elevated reduced $\chi^2/\nu$ and explicit delay-window relaxation; no universal cross-material power-law exponent is claimed.
 
-```sh
-# Fast verification (~5 s): checks exact operator identity, conservation laws,
-# recomputes power-law regressions & controls from data/*.json, and rebuilds all 4 figures.
+---
+
+## Quick Verification & Full Reproduction
+
+```bash
+# 1. Deterministic 12-point verification (~3 s, requires numpy, scipy, sympy)
 python3 src/verify_study.py
 
-# Optional full raw-data re-download (~2.4 GB compressed / ~32 GB unpacked from Zenodo):
-python3 src/download_zenodo_data.py
-```
+# 2. Check file integrity
+shasum -a 256 -c SHA256SUMS
 
-Analysis and code verification were performed locally on Apple M3 Max (Python 3.13.5, NumPy 2.4.2, SciPy 1.15.3, h5py 3.12.1, Matplotlib 3.10.0) with all file digests recorded in [SHA256SUMS](SHA256SUMS).
+# 3. Optional: re-run all symbolic proofs, G1-G2 quantum engines, and figures locally
+python3 src/observability_theorems.py
+python3 src/true_g1g2_peierls_benchmark.py
+python3 src/ws2_1tp_to_1t_g1g2.py
+python3 src/vdw_heterostructure_g1g2.py
+# (Download ~35.5 GB raw Zenodo archives via src/download_zenodo_data.py to re-run tomography)
+```

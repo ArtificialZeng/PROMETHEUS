@@ -18,7 +18,7 @@
 
 |研究|结论类型|主要结果|
 |---|---|---|
-| [二维 TMD 非厄米能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 实证标度律与模型基准 | 跨五套 32 GB 公开 `tr-ARPES`/`FED` 数据，`2H-MoTe₂` 呈现 $\Delta\Gamma/|\Delta E| \propto n^{1.032}$ 并在 $4.95\times 10^{13}\,\mathrm{cm}^{-2}$ 跨越 1（$+5.93\sigma$；1.5–4.0 ps 仍 $+10.2\sigma$）；精确 Peierls 基准与二维 `TD-G₁-G₂` 揭示 Ehrenfest 遗漏的波包分叉与因果反转，二维 `WS₂` 数值依赖有效模型。 |
+| [二维 TMD 谱可辨识性与 $G_1$–$G_2$ 能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 解析定理、$G_1$–$G_2$ 基准与配对实验数据 | 证明非对称并峰 $(\Delta/g_1)^2 = r^3/(2r+1)$、四次方 $D_{\mathrm{KL}}=\frac{1}{16}(\Delta/g)^4$（$N^{-1/4}$ 克拉默–拉奥界）与最小三元组（$\mathrm{rank}\,J=1\to 2\to 3$）；严格守恒 Karlsson–Stefanucci $G_1$–$G_2$ 通过零泵浦与层选择消融（$t_\perp=0\to 1.4\times 10^{-26}\%$）；配对真实 $\mathrm{Au/WSe}_2$ tr-ARPES+FED 显示 $141\;\mathrm{fs}$ 展宽峰 vs. $1188\;\mathrm{fs}$ 晶格 MSD；原始 $\mathrm{MoS}_2$ FED 显示 $9.8\times$ $K/\Gamma$ 选择性；二维模型采用参数化紧束缚顶点。 |
 | [DAMA 到 ANAIS 的反冲谱转移](studies/RecoilTransfer/README.zh-CN.md) | 条件估计 | 报告最小值约 6.72，门槛 4.6。源码摘要有差异，待复现。 |
 | [W 玻色子质量与质子结构](studies/WMassMixture/README.zh-CN.md) | 条件界 | 其余跨实验误差不相关时，报告最小差距为 3.196 个合成标准差。源码校验值有差异，待复现。 |
 | [碘化钠年调制](studies/AnnualModulation/README.zh-CN.md) | 有条件的数值估计 | 三组实验共用可见能谱时，报告的反向分量下限为每天每公斤约 0.097 次。源码摘要不符，待独立复核。 |

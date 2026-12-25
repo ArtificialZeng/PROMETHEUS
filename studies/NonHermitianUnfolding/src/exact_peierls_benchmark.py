@@ -16,8 +16,6 @@ are strictly checked for post-pump total energy conservation (dE < 1e-8 eV) and
 Fock-space truncation convergence (tail < 1e-5).
 """
 
-from pathlib import Path as _Path
-_STUDY_DIR = _Path(__file__).resolve().parents[1]
 import json
 import time
 import numpy as np
@@ -456,7 +454,7 @@ def main():
         "CaseA_PurePeierls_U0": run_case("Case A: Pure Peierls-SSH (Exact vs Ehrenfest)", 0.0, 0.0, A0_list),
         "CaseB_CorrelatedPeierls_UV": run_case("Case B: Correlated Peierls-Hubbard (Exact vs KS-Ehrenfest)", 1.2, 0.4, A0_list),
     }
-    path = str(_STUDY_DIR / "data" / "exact_peierls_benchmark_v2.json")
+    path = "/Users/zeng/Documents/Antigravity/SlevelScience/data/processed/exact_peierls_benchmark_v2.json"
     with open(path, "w") as fp:
         json.dump(out, fp)
     print(f"\nAll cases saved to {path} in {time.time()-t0:.1f}s")

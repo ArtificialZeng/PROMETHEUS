@@ -1,46 +1,43 @@
-# 绝热 Ehrenfest 能带反折叠是否漏掉了二维过渡金属二硫族化合物中的耗散塌缩？
+# 层状量子材料光致结构相变中的谱可辨识性极限与非平衡多体动力学
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [物理总表](../../README.zh-CN.md) · [完整英文手稿](manuscript.md) · [一键核验脚本](src/verify_study.py) · [核验输出日志](reported-output.txt) · [文件校验](SHA256SUMS)
+[English](README.md) · [中文](README.zh-CN.md)
 
-**跨五种真实二维 TMD 公开实验数据的 $+5.93\sigma$ 标度律，结合精确量子多体基准与二维 `TD-G₁-G₂` 有效模型检验。** 我们对 32 GB 经 MD5 校验的公开 4D 极紫外时间/角分辨光电子能谱（`tr-ARPES`）与飞秒电子衍射（`FED`）数据（覆盖 `2H-MoTe₂`、`Td-MoTe₂`、`1T-TiSe₂`、`Au/WSe₂`、`2H-MoS₂`）进行了严格泵浦后复自能层析。结果表明，绝热 Ehrenfest `rt-TDDFT` 隐含的零准粒子展宽假设（$\Delta\Gamma = -2\,\Delta\mathrm{Im}\,\Sigma^R \equiv 0$）在真实光激发相变区严重失效：在 `2H-MoTe₂`（$n_{\mathrm{ex}} = 2.7\text{–}7.8\times 10^{13}\,\mathrm{cm}^{-2}$，严格泵浦后 `[0.4, 1.5] ps`）中，能带移动呈亚线性 $|\Delta E(n)| \propto n^{0.475\pm 0.068}$（$+19.2\sigma$），而准粒子展宽呈超线性 $\Delta\Gamma(n) \propto n^{1.502\pm 0.159}$（$+11.1\sigma$），其比值 $\mathcal{D}(n) = \Delta\Gamma/|\Delta E| = (0.192\pm 0.058)\,n^{1.032\pm 0.174}$（$\chi^2/\nu = 0.64$）在 $n_c = 4.95\times 10^{13}\,\mathrm{cm}^{-2}$ 处跨越 $\mathcal{D}=1$（$\beta_\Gamma > \beta_E$ 显著度 **$+5.93\sigma$**），且在远离泵浦脉冲的 `[1.5, 4.0] ps` 超晚对照窗口仍维持 $+10.2\sigma$。
+**证据类型：** 精确解析与信息论定理、严格守恒的时间线性 $G_1$–$G_2$ 量子动力学基准、配对多探针公开实验档案分析  
+**手稿：** [RevTeX 4.2 期刊排版 PDF (`manuscript.pdf`)](manuscript.pdf) · [LaTeX 源码 (`manuscript.tex`)](manuscript.tex) · [Markdown (`manuscript.md`)](manuscript.md)  
+**自动化核验：** `python3 src/verify_study.py`（12/12 项独立符号证明、守恒律、消融实验与实验数据核验，完整输出见 [`reported-output.txt`](reported-output.txt)）
 
-## 主要发现与图表
+---
 
-| 组成部分 | 检验对象 / 数据源 | 核心定量结果 |
-| --- | --- | --- |
-| **五材料原始 `tr-ARPES` 与 `FED` 层析** | `2H-MoTe₂`（20 GB）、`Td-MoTe₂`（233 MB）、`1T-TiSe₂`（9 GB）、`Au/WSe₂`（1 GB）、`MoS₂` FED（501 帧） | `2H-MoTe₂` 的 $\mathcal{D}(n)$ 在 $4.95\times 10^{13}\,\mathrm{cm}^{-2}$ 跨越 1（$+5.93\sigma$）；`Td-MoTe₂` 达 $6.9\text{–}36.8\times$（$+5.4\sigma$）；`Au/WSe₂` 给体价带展宽 $+23.5\text{–}36.7\,\mathrm{meV}$（$+12.5\sigma$）；`1T-TiSe₂` 折叠影子带衰减 $-4.01\%$（$-3.4\sigma$）；`MoS₂` 非热热点声子超均值 $10\text{–}14\times$，忽略屏蔽在 `50 fs` 造成 $10.5\times$ 误差。 |
-| **精确量子 Krylov vs. Ehrenfest 基准** | 严格一致的 Peierls-SSH 哈密顿量（$L=4$，$U=V=0$，$N_{\mathrm{ph}}=56$，$\Delta H = 3.55\times 10^{-15}\,\mathrm{eV}$） | 共振激发 $A_0 = 0.05$ 时，精确演化将 $55.4\%$ 核波包送过势垒进入 $x_Q < 0$（长程有序 $+0.303$ vs. 局域二聚化 $\mathrm{rms} = 0.810$，比值 $2.68\times$）；Ehrenfest 仍被锁在 $+0.563$（$x_Q<0$ 概率为 $0\%$）。 |
-| **二维 $1T' \to 1T$ $\text{WS}_2$ 三层级 `TD-G₁-G₂`** | 288 $k$ 点四带有效模型（粒子数误差 $<10^{-14}$） | 非厄米自能反折叠（$\mathcal{R}_{\mathrm{NH}} = \Gamma_{\mathrm{neq}}/2\Delta_{\mathrm{coh}} \gtrsim 1$）将因果序由 Ehrenfest 的 $\tau_{\mathrm{el}} > \tau_{\mathrm{lat}}$（$+16\text{ 至 }+40\,\mathrm{fs}$）反转为 $\tau_{\mathrm{el}} < \tau_{\mathrm{lat}}$（$-16\text{ 至 }-32\,\mathrm{fs}$），并消除 Ehrenfest 在 $\hbar\omega_p = 2.30\,\mathrm{eV}$ 处的虚假停滞。 |
-| **Type-II $\text{MoS}_2/\text{WS}_2$ 异质结 `TD-G₁-G₂`** | 含 $K/\Sigma$ 谷依赖层间跃迁的四带模型（误差 $<10^{-13}$） | 中低光强（$E_0 = 0.12$）下，集体偶极 Ehrenfest 转移停滞于 $1.6\%$（$\Delta\Gamma=0$）；自发声子发射经 $\Sigma$ 谷通道可在 $24\,\mathrm{fs}$ 内完成 $73.4\%$ 不可逆转移并伴随 $+41.8\,\mathrm{meV}$ 展宽。 |
+## 核心成果（v2 升级版）
 
-- [图 1 — 四种真实二维 TMD 耗散主导标度律与 MoS₂ 非热声子屏蔽检验](figures/fig1_experimental_dissipative_dominance.png)（[PDF](figures/fig1_experimental_dissipative_dominance.pdf)）
-- [图 2 — 精确量子 Krylov 核波包分叉 vs. 绝热 Ehrenfest 基准](figures/fig2_exact_quantum_vs_ehrenfest_peierls.png)（[PDF](figures/fig2_exact_quantum_vs_ehrenfest_peierls.pdf)）
-- [图 3 — 单层 $1T' \to 1T$ $\text{WS}_2$ 三层级对比与能带选择性压测](figures/fig3_ws2_1tp_to_1t_3levels.png)（[PDF](figures/fig3_ws2_1tp_to_1t_3levels.pdf)）
-- [图 4 — Type-II $\text{MoS}_2/\text{WS}_2$ 层间转移与跨材料 $\mathcal{D}(n_{\mathrm{ex}})$ 普适塌缩](figures/fig4_vdw_interlayer_and_universal_collapse.png)（[PDF](figures/fig4_vdw_interlayer_and_universal_collapse.pdf)）
+1. **非平衡谱可观测性与可辨识性精确理论（定理 1A、1B 与 2）：**
+   - 针对耦合原胞能带 $\mathbf{k}$（散射半宽 $g_1$）与折叠影子带 $\mathbf{k}+\mathbf{Q}$（半宽 $g_2 = r g_1$）的展开 Dyson 格林函数，严格证明了非对称双峰合并条件 $(\Delta_{\mathrm{coh}}/g_1)^2 = r^3/(2r+1)$：对称极限 $r=1$ 精确还原 $g = \sqrt{3}\,\Delta_{\mathrm{coh}}$，而影子带散射增强（$r>1$）使双峰合并严格提前于 $\sqrt{3}\,\Delta_{\mathrm{coh}}$ 且早于非厄米奇异点 $|g_1-g_2|=2\Delta_{\mathrm{coh}}$。
+   - 严格证明对称性破缺谱与最优单洛伦兹拟合之间的最小 KL 散度呈四次方简并：$D_{\mathrm{KL}} = \frac{1}{16}(\Delta_{\mathrm{coh}}/g)^4$（实轴 $\mathbb{R}$ 精确解；有限窗口 $[-6\bar{g},6\bar{g}]$ 为 $0.0451(\Delta_{\mathrm{coh}}/\bar{g})^{3.95}$），导出缓慢的 $N_{\mathrm{counts}}^{-1/4}$ 克拉默–拉奥 $3\sigma$ 不可辨识下界：在典型单延迟 XUV tr-ARPES 计数（$N=10^3$/EDC）下，高达 $\Delta_{\mathrm{coh}}/\bar{g}=0.591$（$r=1$）或 $0.670$（$r=2.5$）的残留能隙在 $3\sigma$ 水平上与 $\Delta_{\mathrm{coh}}=0$ 不可区分。
+   - 雅可比矩阵秩证明：唯一反演电子散射率 $\gamma_{\mathrm{neq}}$、长程相干序 $M_{\mathrm{coh}}$ 与局域无序涨落 $M_{\mathrm{fluc}}$ 需要**最小观测量三元组**（tr-ARPES + 超晶格布拉格衍射 + 动量分辨漫散射，$\mathrm{rank}\,J = 1/3 \to 2/3 \to 3/3$）。
 
-## 公开数据来源
+2. **严格守恒的时间线性 Karlsson–Stefanucci $G_1$–$G_2$ 量子动力学与三层基准：**
+   - **Peierls–SSH 三层基准（$L=4, U=V=0$）：** 在同一哈密顿量上直接对比精确 Krylov（验证 $\Delta t = 0.50 \to 0.0625\;\mathrm{fs}$ 收敛）、真实守恒 $G_1$–$G_2$（零泵浦 $|\Delta X|=7.55\times 10^{-12}$、$|\Delta E|=1.60\times 10^{-14}\;\mathrm{eV}$、无截断下严格满足 $\mathrm{eig}(\rho)\in[0,1]$、泵浦后能量守恒 $\le 1.4\times 10^{-6}\;\mathrm{eV}$）及绝热 Ehrenfest。真实 $G_1$–$G_2$ 通过自发声子发射准确复现局域均方根畸变残留（$A_0=0.05$ 为 $0.802$ vs. 精确 $0.801$；$A_0=0.16$ 为 $0.862$ vs. 精确 $0.857$），并线性扩展至 $L=16$（4 动量声子模，希尔伯特空间 $>10^{25}$，耗时 $2.4\;\mathrm{s}$）；精确 Krylov 则进一步揭示高斯声子闭合无法描述的非高斯核波包双峰分叉（$P(x_Q<0)=37.1\%$–$57.3\%$）。
+   - **二维单层 $1T'\to 1T$ $\mathrm{WS}_2$（72 动量声子模）：** 通过严格零泵浦平衡态核验（$|\Delta X/X_0| \le 3.3\times 10^{-4}$、$|\Delta E|=3.8\times 10^{-7}\;\mathrm{eV}$），独立报告全部六个判据时间戳（不混淆对比度、并峰、统计界与 EP）：$t_{\mathrm{C50}} < t_{\mathrm{merge}} < t_{\mathrm{CR}}(10^3) \le t_{\mathrm{lat50}} < t_{\mathrm{CR}}(10^4) \le t_{\mathrm{EP}}$。
+   - **II 型 $\mathrm{MoS}_2/\mathrm{WS}_2$ 严格层选择定则五重消融（96 层内声子模）：** 严格层对角声子算符 $\hat{P}_W, \hat{P}_M$ 满足 $t_\perp=0 \implies 1.36\times 10^{-26}\%$（精确机器零）；去除 $\Sigma$ 谷杂化增强后转移骤降至 $2.34\%$；Ehrenfest 停滞在 $10.23\%$（$\Delta\Gamma=0$）；完整 $\Sigma$ 谷杂化 + 真实 $G_1$–$G_2$ 实现 $32.08\%$（峰值 $48.24\%$、价带展宽 $+49.6\;\mathrm{meV}$、$\Delta E_{\mathrm{post}}=6.8\times 10^{-9}\;\mathrm{eV}$）。
 
-五套公开实验档案的精确下载链接与 MD5 校验均记录在 [data/manifest.json](data/manifest.json)：
-- `2H-MoTe₂`: [10.5281/zenodo.15791674](https://doi.org/10.5281/zenodo.15791674)
-- `Td-MoTe₂`: [10.5281/zenodo.4632481](https://doi.org/10.5281/zenodo.4632481)
-- `1T-TiSe₂`: [10.5281/zenodo.17813602](https://doi.org/10.5281/zenodo.17813602)
-- `Au/WSe₂`: [10.5281/zenodo.7441232](https://doi.org/10.5281/zenodo.7441232)
-- `2H-MoS₂` FED: [10.5281/zenodo.14971881](https://doi.org/10.5281/zenodo.14971881)
+3. **配对多探针公开实验数据对照（严格区分原始实验与模拟数据）：**
+   - **同一 $\mathrm{Au/WSe}_2$ 异质结的配对真实 tr-ARPES + 真实 FED（`10.5281/zenodo.7441232`）：** tr-ARPES 价带展宽在 $t=141\;\mathrm{fs}$ 达峰（$+139.8\;\mathrm{meV}$），此时同一体系 FED 测得的 $\mathrm{WSe}_2$ 原子均方位移仅达平台值的 $11.8\%$（$\tau_{\mathrm{MSD}}=1188\pm 32\;\mathrm{fs}$），在单一材料上直接证实电子展宽与晶格无序化的量级时间分离。
+   - **真实实验 $2H\text{-MoS}_2$ FED（`measurement_1.hdf5`, `10.5281/zenodo.14971881`）：** 严格区分原始实验与配套 TDBE 模拟。原始漫散射表明布里渊区边界 $K/M$ 声子上升（$0.44/0.47\;\mathrm{ps}$）比近 $\Gamma$ 声子（$4.29\;\mathrm{ps}$）快 $9.8\times$，而原始布拉格峰德拜–瓦勒衰减（$2.06\;\mathrm{ps}$）滞后 $4.7\times$。
+   - **五通量 $2H\text{-MoTe}_2$ tr-ARPES 统计与时间窗审计（`10.5281/zenodo.15791674`）：** 如实报告单项幂律拟合的约化 $\chi^2/\nu$（$4.66$ 与 $3.14$）及延迟时间窗依赖性，同时确认比值 $\mathcal{D}(n,t)=\Delta\Gamma/|\Delta E|$ 呈稳健单调增长（$0.0$–$4.0\;\mathrm{ps}$ 内 Spearman $\rho_S=1.00$，$0.4$–$1.5\;\mathrm{ps}$ 约化 $\chi^2/\nu=1.02$，PDG 误差放大后差异显著性 $2.91\sigma$，$\pm 10\%$ 通量标定蒙特卡洛中 $100\%$ 保持 $p_\Gamma > p_E$）。
 
-## 适用边界与可能失效之处
+---
 
-1. **有效四带模型与全平面波 `TDDFT` 的差异**：二维 $1T' \to 1T$ $\text{WS}_2$ 与 $\text{MoS}_2/\text{WS}_2$ 模拟采用文献参数化的有效四带紧束缚哈密顿量与 cDFPT 饱和电声耦合，尚未接入全轨道 `Wannier90` 第一性原理矩阵元；因此单层 $\text{WS}_2$ 的具体阈值数值仍依赖有效模型，需后续全第一性原理 `TD-G₁-G₂` 复核。
-2. **有限链精确基准**：精确 Krylov 基准取 $L=4$、$N_{\mathrm{ph}}=56$ 以保证零近似，有限尺寸离散能级会影响绝对脉冲吸收率，但双势阱中的核波包分叉与局域二聚体残留（$|\langle\hat{x}_Q\rangle| \ll \sqrt{\langle\hat{x}_Q^2\rangle}$）是普适量子效应。
-3. **实验谱拟合范围**：`2H-MoTe₂` 的 $K$ 谷处于动量显微镜边缘，信噪比低于 $\Gamma_v$，因此 $+5.93\sigma$ 幂律严格建立在高信噪比深价带 $\Gamma_v$（$-0.772\,\mathrm{eV}$）之上，并由 `Td-MoTe₂`、`Au/WSe₂` 及 `1T-TiSe₂` 的费米免疫 MDC 对照交叉佐证。
+## 适用边界与局限
 
-## 复现方式
+- 二维 $\mathrm{WS}_2$ 与 $\mathrm{MoS}_2/\mathrm{WS}_2$ 模拟采用基于第一性原理参数化的紧束缚模型与简化电声耦合顶点，尚未接入完整 DFT + Wannier90 + cDFPT 第一性原理电声矩阵元 $g_{mn\nu}(\mathbf{k},\mathbf{q})$。
+- 高斯型 $G_1$–$G_2$ 闭合能够捕捉非相干声子涨落 $D_{xx}(t)$ 与自发发射，但无法描述双势阱中的非高斯核波包分裂（已由 $L=4$ 精确 Krylov 基准明确界定）。
+- $2H\text{-MoTe}_2$ 的密度标度具有明显的时间窗依赖且单项幂律存在系统散差，不将其外推为跨材料精确普适幂指数定律。
 
-```sh
-# 快速核验（约 5 秒）：检验精确算符等价性、守恒律、重算 2H-MoTe2 幂律与空间电荷对照，并重绘全部 4 张主图
+---
+
+## 快速核验
+
+```bash
 python3 src/verify_study.py
-
-# 可选：从 Zenodo 重新拉取 32 GB 原始实验档案并执行 MD5 校验
-python3 src/download_zenodo_data.py
+shasum -a 256 -c SHA256SUMS
 ```
-
-本机核验环境为 Apple M3 Max（Python 3.13.5、NumPy 2.4.2、SciPy 1.15.3、h5py 3.12.1、Matplotlib 3.10.0），全部源码、数据与图表摘要已写入 [SHA256SUMS](SHA256SUMS)。
