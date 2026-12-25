@@ -14,10 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These nine studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These ten studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
+| [Non-Hermitian band unfolding in 2D TMDs](studies/NonHermitianUnfolding/README.md) | Empirical scaling & model benchmark | Across 32 GB of five open `tr-ARPES`/`FED` datasets, `2H-MoTe₂` shows $\Delta\Gamma/|\Delta E| \propto n^{1.032}$ crossing 1 at $4.95\times 10^{13}\,\mathrm{cm}^{-2}$ ($+5.93\sigma$; $+10.2\sigma$ at 1.5–4.0 ps). Exact Peierls Krylov and 2D `TD-G₁-G₂` models show wavepacket bifurcation and causal reversal missed by Ehrenfest; 2D `WS₂` numbers are effective-model dependent. |
 | [DAMA to ANAIS recoil transfer](studies/RecoilTransfer/README.md) | Conditional estimate | Reported minimum near 6.72 against a 4.6 cutoff. Code digest differs, replication pending. |
 | [W mass and proton structure](studies/WMassMixture/README.md) | Conditional bound | The smallest reported gap is 3.196 combined SDs with uncorrelated residuals. The source digest differs and reproduction is pending. |
 | [Annual modulation in three NaI experiments](studies/AnnualModulation/README.md) | Conditional estimate | A shared spectrum gives a reported lower bound near 0.097 counts/(kg day) for the opposite-sign component. The code digest differs from the report. |
