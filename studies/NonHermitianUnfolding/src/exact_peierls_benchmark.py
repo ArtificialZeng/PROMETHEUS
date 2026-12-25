@@ -454,7 +454,11 @@ def main():
         "CaseA_PurePeierls_U0": run_case("Case A: Pure Peierls-SSH (Exact vs Ehrenfest)", 0.0, 0.0, A0_list),
         "CaseB_CorrelatedPeierls_UV": run_case("Case B: Correlated Peierls-Hubbard (Exact vs KS-Ehrenfest)", 1.2, 0.4, A0_list),
     }
-    path = "/Users/zeng/Documents/Antigravity/SlevelScience/data/processed/exact_peierls_benchmark_v2.json"
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    out_dir = (here.parent / "data") if (here.parent / "README.md").is_file() else (here.parents[1] / "data" / "processed")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = str(out_dir / "exact_peierls_benchmark_v2.json")
     with open(path, "w") as fp:
         json.dump(out, fp)
     print(f"\nAll cases saved to {path} in {time.time()-t0:.1f}s")

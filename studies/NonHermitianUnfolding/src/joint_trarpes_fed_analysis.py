@@ -31,8 +31,14 @@ from scipy.optimize import curve_fit
 from scipy.stats import chi2 as chi2_dist, spearmanr, kendalltau, t as t_dist
 
 
-RAW_DIR = "/Users/zeng/Documents/Antigravity/SlevelScience/data/raw"
-PROC_DIR = "/Users/zeng/Documents/Antigravity/SlevelScience/data/processed"
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+if (_HERE.parent / "README.md").is_file():
+    RAW_DIR = str(_HERE.parent / "raw_data")
+    PROC_DIR = str(_HERE.parent / "data")
+else:
+    RAW_DIR = str(_HERE.parents[1] / "data" / "raw")
+    PROC_DIR = str(_HERE.parents[1] / "data" / "processed")
 
 
 def analyze_paired_au_wse2():
@@ -182,14 +188,18 @@ def analyze_real_mos2_fed():
                                    p0=[0.0, float(np.nanmax(d_arr[m_pos])), 1.5, 0.0],
                                    bounds=([-1.0, 0.0, 0.05, -0.5], [1.0, 100.0, 30.0, 0.5]))
             perr = np.sqrt(np.diag(pcov))
+            pred_m = rise_fn(delay_ps[m_pos], *popt)
+            dof_m = max(int(np.sum(m_pos)) - 4, 1)
+            red_chi2_m = float(np.sum(((d_arr[m_pos] - pred_m) / e_arr[m_pos]) ** 2) / dof_m)
             diffuse[label] = {
                 "data": d_arr.tolist(), "error": e_arr.tolist(), "author_fit": fit_arr.tolist(),
                 "tau_ps": float(popt[2]), "tau_err_ps": float(perr[2]), "amp": float(popt[1]),
+                "red_chi2": red_chi2_m, "dof": dof_m,
                 "val_1ps": float(np.interp(1.0, delay_ps, d_arr)),
                 "val_5ps": float(np.interp(5.0, delay_ps, d_arr)),
                 "val_20ps": float(np.interp(20.0, delay_ps, d_arr)),
             }
-            print(f"  REAL EXP Diffuse [{label:6s}]: tau = {popt[2]:.2f} +/- {perr[2]:.2f} ps | "
+            print(f"  REAL EXP Diffuse [{label:6s}]: tau = {popt[2]:.2f} +/- {perr[2]:.2f} ps (chi2/nu={red_chi2_m:.2f}) | "
                   f"I(1ps)={diffuse[label]['val_1ps']:.4f}, I(5ps)={diffuse[label]['val_5ps']:.4f}, I(20ps)={diffuse[label]['val_20ps']:.4f}")
 
         # Extract REAL EXPERIMENTAL BRAGG PEAK INTENSITY DECAY directly from 97 x 1300 x 1300 raw images!
