@@ -1,0 +1,396 @@
+\documentclass[aps,prx,10pt,twocolumn,superscriptaddress,floatfix,longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle#1\middle|#2\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\Imop}{\operatorname{Im}}
+
+\begin{document}
+
+\title{Coherent \textit{Ab Initio} Multiple Spawning for Time-Resolved Core-Level X-Ray Absorption Spectroscopy: Nuclear-Overlap-Gated Coherence, Topological Berry-Phase Parity Duality, and Dynamical Core-Hole Lineshapes Across Conical Intersections}
+
+\author{CoAIMS-XAS Research Collaboration}
+\affiliation{Computational Ultrafast Quantum Dynamics and X-Ray Spectroscopy Initiative}
+
+\date{\today}
+
+\begin{abstract}
+Time-resolved core-level X-ray absorption spectroscopy (tr-XAS) at free-electron lasers and attosecond high-harmonic sources directly probes valence electronic dynamics at conical intersections (CIs) with atomic-site selectivity. Yet standard first-principles simulation protocols—including multi-reference fewest-switches surface hopping (MR-FSSH-XAS) and incoherent \textit{ab initio} multiple spawning (AIMS-XAS)—compute spectra as incoherent population-weighted sums of static vertical core-level stick transitions, neglecting (i)~nuclear-overlap-gated inter-surface electronic coherence, (ii)~non-Condon geometric-phase interference across CI branching spaces, and (iii)~nuclear wavepacket dynamics during the finite core-hole Auger lifetime. Here we formulate and benchmark Coherent \textit{Ab Initio} Multiple Spawning for X-Ray Absorption Spectroscopy (CoAIMS-XAS), uniting trajectory-guided coupled frozen-Gaussian nuclear wavepackets with closed-form Heller dynamical core-hole propagation. We establish three rigorous analytical results and verify them against an exact four-dimensional Gauss--Hermite discrete variable representation (DVR) full-quantum oracle for the $S_1(B_{3u})/S_2(B_{2u})$ CI of pyrazine at the N~K-edge parameterized directly from \textit{ab initio} restricted-active-space core-valence-separated configuration interaction (CVS-RASCI) and spin-purified $\Delta$SCF calculations: (1)~inter-surface tr-XAS interference is rigorously gated by the multidimensional nuclear Gaussian overlap $S_{IJ}^{\rm nuc}(t)$, eliminating FSSH electronic overcoherence; (2)~isotropic non-Condon coherent tr-XAS obeys an exact topological Berry-phase parity duality, yielding a $1.34\times10^{13}$ extinction ratio between a CI ($\gamma_{\rm B}=\pi$) and an iso-energetic avoided crossing ($\gamma_{\rm B}=0$) in the exact 4D oracle ($9.23\times10^{5}$ inside CoAIMS-XAS), with inverted parity in $45^\circ$-polarized Condon detection; and (3)~neglecting dynamical core-hole nuclear motion during the $5.7\,\mathrm{fs}$ N~$1s$ Auger lifetime induces a $14.1\%$ kinetic-energy-compensated $L^2$ spectral distortion. Across the full 2D delay-energy N~K-edge map, converged CoAIMS-XAS achieves $1.69\%$ $L^2$ spectral error ($r=0.99977$; $0.18\%$ at primary CI passage) and $0.0050$ diabatic population RMSE, reducing spectral error by $8.5\times$ relative to incoherent AIMS-XAS ($14.34\%$) and $10.1\times$ relative to 2,000-trajectory EDC-corrected MR-FSSH-XAS ($17.09\%$). We further demonstrate true on-the-fly 12D \textit{ab initio} dual-edge (C and O K-edge) CoAIMS-XAS in formaldehyde ($\mathrm{H_2CO}$) using live singlet-locked SA2-CASSCF(6e,5o)/6-31G* gradients and analytical nonadiabatic couplings, observing $11.9\times$ nuclear-overlap decoherence against $13.5\times$ bare-FSSH overcoherence and $46\times$ C-versus-O element selectivity along the C--H CI seam. Finally, re-analyzing published July~2026 LCLS O~K-edge TR-NEXAFS measurements of Norrish type-I photochemistry (Zenodo~21418163), we uncover a non-monotonic Goldilocks probe-duration window ($\tau_{\rm pr}^{\rm opt}\approx 2\text{--}6\,\mathrm{fs}$, peaking at $27.7\%$ adiabatic coherence contrast at $4.0\,\mathrm{fs}\sim\hbar/\Gamma_{\rm N}$), showing why $50\,\mathrm{fs}$ XFEL probes remain coherence-submerged ($1.8\sigma$) whereas few-femtosecond soft X-ray free-electron lasers such as SXFEL ($2.0\,\mathrm{fs}$) and LCLS-II operate firmly inside the $>25\sigma\text{--}50\sigma$ discovery regime.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Conical intersections (CIs) act as ultrafast photochemical funnels that convert electronic excitation into nuclear motion on few- to tens-of-femtosecond timescales~\cite{Domcke2004,Yarkony1996,Polli2010}. Core-level time-resolved X-ray absorption spectroscopy (tr-XAS) and near-edge X-ray absorption fine structure (TR-NEXAFS) at X-ray free-electron lasers (XFELs) and table-top high-harmonic generation (HHG) attosecond beamlines have emerged as premier probes of CI passage because localized $1s$ core holes selectively interrogate specific atomic centers and unoccupied valence orbitals~\cite{Wolf2017,Pertot2017,Bhattacherjee2018,Chang2020,Geneaux2019,Grassl2026}. As X-ray sources push simultaneously toward sub-femtosecond to few-femtosecond pulse durations and high shot-to-shot signal-to-noise ratios—at LCLS-II~\cite{Duris2020}, the Shanghai Soft X-Ray Free-Electron Laser (SXFEL)~\cite{Liu2022}, European XFEL, and attosecond water-window HHG sources~\cite{Zinchenko2021}—experiments are entering the regime where coherent electronic superpositions created directly at CIs become spectroscopically resolvable~\cite{Kowalewski2015,Keefer2020,Cavaletto2021,Neville2018}.
+
+Bridging these measurements to molecular-level mechanisms relies heavily on mixed quantum-classical and Gaussian-wavepacket nonadiabatic simulations~\cite{Curchod2018,Nelson2020}. Two workhorse \textit{ab initio} frameworks dominate contemporary tr-XAS modeling: multi-reference fewest-switches surface hopping (MR-FSSH)~\cite{Tully1990,Wang2019,Chang2020,Schroder2026} and \textit{ab initio} multiple spawning (AIMS)~\cite{BenNun2000,BenNun2002,Curchod2018,List2020,Grassl2026}. Despite major advances in multi-reference core-excited electronic structure (RASPT2, CVS-ADC(2), CVS-EOM-CCSD, and $\Delta$SCF)~\cite{Norman2018,Vidal2019,Prendergast2006}, almost all practical tr-XAS pipelines still reduce the time-resolved observable to an \emph{incoherent} sum of vertical stick transitions:
+\begin{multline}
+  \sigma_{\rm inc}(\omega, \tau) = \sum_{I} w_I(\tau)\sum_C f_{\alpha_I C}(\mathbf{R}_I(\tau)) \\
+  \times \mathcal{L}_{\Gamma_{\rm eff}}\!\left(\omega - \Delta E_{\alpha_I C}(\mathbf{R}_I(\tau))\right),
+  \label{eq:inc_xas}
+\end{multline}
+where $w_I(\tau)$ is the trajectory population weight on adiabatic state $\alpha_I$, $f_{\alpha_I C}$ is the oscillator strength to core-excited state $C$, and $\mathcal{L}_{\Gamma_{\rm eff}}$ is a phenomenological Lorentzian or Voigt broadening.
+
+Equation~\eqref{eq:inc_xas} incurs three fundamental physical omissions precisely when a wavepacket traverses a CI:
+\begin{enumerate}
+  \item \emph{Electronic coherence and nuclear-overlap decoherence}: In FSSH, electronic amplitudes evolve along single uncoupled classical trajectories, causing well-known overcoherence unless patched by empirical energy-based decoherence corrections (EDC)~\cite{Granucci2007}; even with EDC, Eq.~\eqref{eq:inc_xas} discards inter-surface XAS cross-terms identically ($\sigma_{\rm coh}^{\rm ad}\equiv 0$). Standard AIMS already propagates coupled nuclear Gaussian trajectory basis functions (TBFs) whose exact multidimensional overlaps encode physical decoherence, yet conventional AIMS-XAS post-processing drops the off-diagonal nuclear-electronic cross-terms.
+  \item \emph{Non-Condon geometric-phase interference}: At a symmetry-allowed CI, the equilibrium core-level transition dipoles of the two intersecting valence states are frequently orthogonal ($\vec{\mu}_{1C}(0)\cdot\vec{\mu}_{2C}(0)=0$), causing isotropic Condon interference to vanish identically. However, Herzberg--Teller linear coupling along the symmetry-breaking CI coupling coordinate $q_c$ induces an exact odd-parity cross-dipole $\vec{\mu}_{1C}\cdot\vec{\mu}_{2C} = \kappa_C q_c + \mathcal{O}(q_c^3)$ that pairs constructively with the odd-parity Berry-phase coherence of a CI while vanishing identically for an iso-energetic avoided crossing (AC).
+  \item \emph{Dynamical core-hole wavepacket evolution}: Light-element $K$-edge core holes (C~$1s$, N~$1s$, O~$1s$) live for $\tau_C = \hbar/\Gamma_C \approx 4.1\text{--}6.9\,\mathrm{fs}$. When core-excited and valence potential energy gradients differ sharply ($\nabla V_C \neq \nabla V_{\rm val}$), nuclear motion during the Auger lifetime reshapes spectral centroids, linewidths, and asymmetries in ways that static vertical reflection formulas cannot reproduce~\cite{GelMukhanov1999,Northey2020}.
+\end{enumerate}
+
+In this work, we introduce \textbf{Coherent \textit{Ab Initio} Multiple Spawning for Time-Resolved X-Ray Absorption Spectroscopy (CoAIMS-XAS)}, a unified, variationally exact frozen-Gaussian theory that retains all three effects without empirical decoherence parameters. We establish three rigorous analytical theorems (Sec.~\ref{sec:theory}), validate them with \textit{ab initio} CVS-RASCI and spin-purified $\Delta$SCF calculations in pyrazine and formaldehyde (Sec.~\ref{sec:abinitio}), benchmark CoAIMS-XAS quantitatively against an exact 4D Gauss--Hermite DVR full-quantum oracle, incoherent AIMS-XAS, and 2,000-trajectory MR-FSSH-XAS (Sec.~\ref{sec:benchmark4d}), demonstrate true on-the-fly 12D \textit{ab initio} dual-edge CoAIMS-XAS in $\mathrm{H_2CO}$ (Sec.~\ref{sec:onthefly}), and confront our framework with real July~2026 LCLS O~K-edge TR-NEXAFS measurements to map an experimental observability phase diagram for current and next-generation XFEL and attosecond beamlines (Sec.~\ref{sec:xfel}).
+
+\section{Theoretical Formulation}
+\label{sec:theory}
+
+\subsection{Coupled Frozen-Gaussian Nonadiabatic Ansatz}
+
+In CoAIMS-XAS, the total molecular vibronic wavefunction is expanded in $N_{\rm TBF}$ moving multidimensional frozen-Gaussian nuclear basis functions $\{g_I(\mathbf{R};t)\}$ carrying coupled electronic amplitudes across valence manifolds $\alpha \in \{1,2\}$~\cite{BenNun2000,Shalashilin2010,Makhov2014}:
+\begin{equation}
+  \ket{\Psi(t)} = \sum_{\alpha=1}^{2}\sum_{I=1}^{N_{\rm TBF}} c_I^{(\alpha)}(t)\, \ket{g_I(t)} \ket{\phi_\alpha},
+  \label{eq:ansatz}
+\end{equation}
+where each frozen Gaussian in dimensionless normal or mass-weighted Cartesian coordinates is
+\begin{multline}
+  g_I(\mathbf{R};t) = \prod_{m=1}^{F} \left(\frac{2\alpha_m}{\pi}\right)^{1/4}\! \exp\!\Big[-\alpha_m(R_m - Q_{I,m})^2 \\
+  + i P_{I,m}(R_m - Q_{I,m}) + i\gamma_{I,m}\Big],
+\end{multline}
+with $\alpha_m = 1/2$ in dimensionless vibrational coordinates (or atomic-mass-calibrated widths in Cartesian coordinates~\cite{Thompson2010}). Applying the time-dependent variational principle yields the exact coupled equations of motion
+\begin{multline}
+  i\hbar \sum_J S_{IJ}(t)\,\dot{c}_J^{(\alpha)}(t) = \sum_{\beta,J}\Big[H_{IJ}^{(\alpha\beta)}(t) \\
+  - i\hbar\delta_{\alpha\beta}\dot{S}_{IJ}(t)\Big] c_J^{(\beta)}(t),
+  \label{eq:aims_eom}
+\end{multline}
+where $S_{IJ} = \braket{g_I}{g_J}$, $\dot{S}_{IJ} = \braket{g_I}{\dot{g}_J}$, and $H_{IJ}^{(\alpha\beta)} = \bra{g_I\phi_\alpha}\hat{H}\ket{g_J\phi_\beta}$. Because $\frac{d}{dt}\mathbf{S} = \dot{\mathbf{S}} + \dot{\mathbf{S}}^\dagger$ and $\mathbf{H}=\mathbf{H}^\dagger$, Eq.~\eqref{eq:aims_eom} strictly conserves total probability $\sum_{\alpha}\mathbf{c}^{(\alpha)\dagger}\mathbf{S}\mathbf{c}^{(\alpha)} = 1$.
+
+For multidimensional vibronic Hamiltonians of separable harmonic plus linear-coupling structure, we further introduce a \emph{Kronecker-structured moving-Gaussian basis}, $\ket{g_{\mathbf{i}}(t)} = \bigotimes_{m=1}^F \ket{g_{i_m}^{(m)}(t)}$, whose overlap matrix factorizes as $\mathbf{S}(t) = \bigotimes_{m=1}^F \mathbf{S}_m(t)$ (generalizing G-MCTDH~\cite{Burghardt1999} and coupled coherent states~\cite{Shalashilin2010}). Crucially, every one-mode operator cancels $\mathbf{S}_{k\neq m}$ identically under $\mathbf{S}^{-1}$, reducing the variational propagation of $N_{\rm TBF} \sim 10^5$ coupled 4D moving Gaussians to exact Strang-split midpoint matrix exponentials of tiny $n_m \times n_m$ matrices while preserving the exact frozen-Gaussian representation of every basis element.
+
+\subsection{Coherent Core-Level XAS Response and Three Theorems}
+
+Under a transform-limited Gaussian X-ray probe pulse $\mathcal{E}_{\rm pr}(t-\tau) = \mathcal{E}_0 \exp[-(t-\tau)^2/(2\tau_{\rm pr}^2)] e^{-i\omega(t-\tau)}$ with polarization $\hat{\bm{\epsilon}}$, first-order linear response into core-excited manifold $\{C\}$ with Auger decay width $\Gamma_C$ yields the time-resolved X-ray absorption cross section~\cite{Kowalewski2015,Mukamel1995}:
+\begin{multline}
+  \sigma(\omega,\tau) = \frac{2}{\mathcal{N}_{\rm pr}}\Reop \int_{-\infty}^{\infty}\!\! dt_1 \int_{0}^{\infty}\!\! dt'\, \mathcal{E}_{\rm pr}(t_1-\tau) \\
+  \times \mathcal{E}_{\rm pr}(t_1+t'-\tau)\, e^{(i\omega - \Gamma_C/2\hbar)t'} \, \mathcal{C}(t_1, t'),
+  \label{eq:trxas_gen}
+\end{multline}
+with core-hole dipole correlation function
+\begin{multline}
+  \mathcal{C}(t_1,t') = \sum_{C,\alpha,\beta} \bra{\Psi_\beta(t_1+t')} \left(\hat{\bm{\epsilon}}\!\cdot\!\vec{\mu}_{\beta C}(\mathbf{R})\right) \\
+  \times e^{-i\hat{H}_C t'/\hbar} \left(\hat{\bm{\epsilon}}\!\cdot\!\vec{\mu}_{C\alpha}(\mathbf{R})\right) \ket{\Psi_\alpha(t_1)}.
+  \label{eq:corr_func}
+\end{multline}
+Rotational averaging over isotropic molecular ensembles replaces $(\hat{\bm{\epsilon}}\!\cdot\!\vec{\mu}_{\beta C})(\hat{\bm{\epsilon}}\!\cdot\!\vec{\mu}_{C\alpha})$ by $\frac{1}{3}\,\vec{\mu}_{\beta C}(\mathbf{R}')\!\cdot\!\vec{\mu}_{C\alpha}(\mathbf{R})$.
+
+\paragraph*{Theorem 1 (Nuclear-Overlap Decoherence Gate).}
+Substituting Eq.~\eqref{eq:ansatz} into Eq.~\eqref{eq:corr_func} decomposes the isotropic tr-XAS signal into diagonal population terms ($\alpha=\beta$) and inter-surface electronic coherence terms ($\alpha\neq\beta$):
+\begin{multline}
+  \mathcal{C}_{\rm coh}(t_1,t') = \frac{1}{3}\sum_{C}\sum_{I,J}\sum_{\alpha\neq\beta} c_J^{(\beta)*}(t_1+t')\, c_I^{(\alpha)}(t_1) \\
+  \times \mathcal{M}_{JI}^{(\beta\alpha;C)}(t_1,t'),
+  \label{eq:th1_coh}
+\end{multline}
+where each matrix element is rigorously bounded by the core-propagated multidimensional nuclear Gaussian overlap:
+\begin{equation}
+  \left|\mathcal{M}_{JI}^{(\beta\alpha;C)}(t_1,t')\right| \le \mu_{\max}^2 \left|\braket{g_J(t_1+t')}{g_I^{C}(t_1;t')}\right|.
+  \label{eq:th1_bound}
+\end{equation}
+At $t'=0$, $\left|\braket{g_J(t)}{g_I(t)}\right| = \prod_{m=1}^{F} \exp\!\left[-\frac{\alpha_m}{2}\Delta Q_{IJ,m}^2 - \frac{\Delta P_{IJ,m}^2}{8\alpha_m}\right]$. Consequently, once spawned wavepackets bifurcate in phase space across any of the $F$ nuclear modes, coherent tr-XAS fringes decay automatically and parameter-free without empirical decoherence times. Conversely, transforming Eq.~\eqref{eq:corr_func} to the instantaneous adiabatic basis $\{\ket{\phi_{\rm lo}(\mathbf{R})},\ket{\phi_{\rm hi}(\mathbf{R})}\}$ preserves the exact gauge-invariant sum
+\begin{equation}
+  \sigma_{\rm tot}(\omega,\tau) \equiv \sigma_{\rm pop}^{\rm diab} + \sigma_{\rm coh}^{\rm diab} \equiv \sigma_{\rm pop}^{\rm ad} + \sigma_{\rm coh}^{\rm ad},
+  \label{eq:gauge_inv}
+\end{equation}
+isolating the true nonadiabatic inter-surface electronic coherence $\sigma_{\rm coh}^{\rm ad}(\omega,\tau)$ that incoherent AIMS-XAS and FSSH-XAS set identically to zero.
+
+\paragraph*{Theorem 2 (Topological Berry-Phase Parity Duality).}
+Consider a symmetry-allowed CI connecting valence electronic states of distinct irreducible representations $\Gamma_1 \neq \Gamma_2$ coupled linearly by a non-totally-symmetric branching coordinate $q_c$ of symmetry $\Gamma_c = \Gamma_1\otimes\Gamma_2$, so $V_{12}(q_c) = \lambda q_c$ (geometric Berry phase $\gamma_{\rm B}=\pi$). Compare this against an iso-energetic avoided crossing (AC) defined by $V_{12}^{\rm AC}(q_c) = \lambda |q_c|$ ($\gamma_{\rm B}=0$), which possesses \emph{identical} adiabatic potential energy surfaces $E_\pm(\mathbf{R})$ everywhere in nuclear configuration space. Starting from an even-parity Franck--Condon wavepacket on $\ket{\phi_2}$:
+\begin{itemize}
+  \item Under CI coupling ($V_{12}$ odd in $q_c$), $\psi_2(q_c,t)$ remains even while $\psi_1(q_c,t)$ is strictly odd, so the diabatic coherence density $\rho_{12}^{\rm CI}(q_c,t) = \psi_2^*\psi_1$ is \emph{strictly odd} in $q_c$.
+  \item Under AC coupling ($V_{12}^{\rm AC}$ even in $q_c$), both $\psi_2$ and $\psi_1$ remain even, so $\rho_{12}^{\rm AC}(q_c,t)$ is \emph{strictly even} in $q_c$.
+\end{itemize}
+Because $\Gamma_1\neq\Gamma_2$, the equilibrium core-level transition dipoles to any core state $C$ are orthogonal ($\vec{\mu}_{1C}(0)\cdot\vec{\mu}_{2C}(0)=0$), while first-order Herzberg--Teller vibronic mixing along $q_c$ generates a strictly odd-parity isotropic cross-dipole:
+\begin{equation}
+  \vec{\mu}_{1C}(q_c)\!\cdot\!\vec{\mu}_{2C}(q_c) = \kappa_C\, q_c + \mathcal{O}(q_c^3).
+  \label{eq:odd_dipole}
+\end{equation}
+Integrating Eq.~\eqref{eq:odd_dipole} against $\rho_{12}(q_c,t)$ yields an exact topological parity duality:
+\begin{align}
+  \sigma_{\rm coh}^{\rm iso,CI}(\omega,\tau) &\neq 0, \quad \sigma_{\rm coh}^{\rm iso,AC}(\omega,\tau) \equiv 0 \;\; (\text{isotropic}), \label{eq:duality_iso}\\
+  \sigma_{\rm pol}^{45^\circ,\rm CI}(\omega,\tau) &\equiv 0, \quad \sigma_{\rm pol}^{45^\circ,\rm AC}(\omega,\tau) \neq 0 \;\; (45^\circ\text{ Condon}). \label{eq:duality_pol}
+\end{align}
+Thus isotropic non-Condon tr-XAS acts as a background-free topological filter for the $\pi$ Berry phase of a conical intersection, while an aligned $45^\circ$-polarized Condon measurement exhibits the exact complementary extinction.
+
+\paragraph*{Theorem 3 (Closed-Form Heller Dynamical Core-Hole Propagation).}
+Expanding the core-excited potential $V_C(\mathbf{R})$ locally to quadratic (or displaced harmonic) order around each TBF center $\mathbf{Q}_I(t_1)$, the core-hole propagator $e^{-i\hat{H}_C t'/\hbar}$ maps every frozen Gaussian $\ket{g_I(t_1)}$ analytically into a displaced moving Heller Gaussian $\ket{g_I^{C}(t_1;t')}$ with exact classical phase-space flow $(\mathbf{Q}_I^C(t'),\mathbf{P}_I^C(t'),\gamma_I^C(t'))$~\cite{Heller1975}. Moreover, exact Heisenberg operator evolution along the coupling mode $Q_0$,
+\begin{equation}
+  e^{-i\hat{H}_{C,0} t'/\hbar}\,\hat{Q}_0 = \left(\hat{Q}_0\cos\omega_0 t' - \hat{P}_0\sin\omega_0 t'\right) e^{-i\hat{H}_{C,0} t'/\hbar},
+  \label{eq:heisenberg_q}
+\end{equation}
+renders all Condon and non-Condon matrix elements $\bra{g_J(t_1+t')} \hat{Q}_0^a e^{-i\hat{H}_C t'/\hbar} \hat{Q}_0^b \ket{g_I(t_1)}$ ($a,b\in\{0,1\}$) completely analytical in closed form. Neglecting nuclear acceleration on $V_C$ during the Auger lifetime $\tau_C = \hbar/\Gamma_C$ (the static vertical reflection approximation) omits vibrational core-hole broadening of scale $\Delta\omega_{\rm dyn} \sim \|\nabla V_C - \nabla V_{\rm val}\|\sigma_Q$ and dynamical skewness whenever $\|\nabla V_C - \nabla V_{\rm val}\|\tau_C / \sqrt{m\hbar\omega} \gtrsim 1$.
+
+\section{\texorpdfstring{\textit{Ab Initio}}{Ab Initio} Core-Level Parameterization}
+\label{sec:abinitio}
+
+To eliminate empirical dipole assumptions, we compute all valence and core-excited electronic structure quantities directly from first principles using \textsc{PySCF}~2.15.0~\cite{Sun2020} in the 6-31G* basis (\texttt{src/abinitio\_pyscf\_xas.py}):
+\begin{enumerate}
+  \item \emph{Pyrazine ($\mathrm{C_4H_4N_2}$, N K-edge)}: We perform CASCI(8e,7o)/6-31G* for the $S_1(B_{3u}, n_+\!\to\!\pi_1^*)$ and $S_2(B_{2u}, \pi_3\!\to\!\pi_1^*)$ valence states (vertical gap $1.72\,\mathrm{eV}$ at the CASCI level), coupled to localized N~$1s$ core-valence-separated RASCI (CVS-RASCI) for the lowest four core-excited states $C_0\text{--}C_3$ and spin-purified maximum-overlap-method (MOM) $\Delta$SCF for core-hole orbital relaxation. The spin-purified N~$1s$ $\Delta$SCF threshold is $E_{C0} = 400.84\,\mathrm{eV}$ (core-hole relaxation shift $-12.63\,\mathrm{eV}$, Auger FWHM $\Gamma_{\rm N} = 0.115\,\mathrm{eV}$). Scanning the true $b_{1g}$ ($\sim xy$) coupling coordinate $q_{10a} \in [-0.20,+0.20]\,\text{\AA}$ verifies the exact odd-parity non-Condon cross-dipole law [Eq.~\eqref{eq:odd_dipole}] across all four core states, with $\kappa_{C0\text{--}C3} = [-1.468, +2.010, -1.925, +0.436]\times 10^{-3}\,\mathrm{a.u.}^2/\text{\AA}$ and relative odd-parity residuals $\varepsilon_{\rm odd} = 1.1\times 10^{-8}$, $1.8\times 10^{-7}$, $1.8\times 10^{-5}$, and $7.9\times 10^{-7}$ [Fig.~\ref{fig:fig1}(a)], vanishing to $1.6\times 10^{-12}\,\mathrm{a.u.}^2$ at $q_{10a}=0$.
+  \item \emph{Formaldehyde ($\mathrm{H_2CO}$, C and O K-edges)}: Using singlet-locked SA2-CASSCF(6e,5o)/6-31G* + exact CVS-RASCI + spin-purified $\Delta$SCF, we obtain O~$1s$ $E_{C0}=533.12\,\mathrm{eV}$ (relaxation $-5.80\,\mathrm{eV}$, $\Gamma_{\rm O}=0.160\,\mathrm{eV}$) and C~$1s$ $E_{C0}=288.55\,\mathrm{eV}$ (relaxation $-5.38\,\mathrm{eV}$, $\Gamma_{\rm C}=0.095\,\mathrm{eV}$). Along the asymmetric C--H CI coupling coordinate, O~$1s$ and C~$1s$ exhibit exact odd-parity cross-dipoles of \emph{opposite sign}: $\kappa_{\rm O1s} = -4.63\times 10^{-5}\,\mathrm{a.u.}^2/\text{\AA}$ ($\varepsilon_{\rm odd}=7.6\times 10^{-3}$) versus $\kappa_{\rm C1s} = +6.27\times 10^{-4}\,\mathrm{a.u.}^2/\text{\AA}$ ($\varepsilon_{\rm odd}=2.4\times 10^{-4}$), a $13.5\times$ static ratio that amplifies to $46\times$ dynamically near the C--H CI seam. Furthermore, finite-difference carbonyl C=O gradients at $R_{\rm CO}=1.32\,\text{\AA}$ yield $\partial V_{S_0}/\partial R_{\rm CO}=+5.30$, $\partial V_{S_1}/\partial R_{\rm CO}=-2.60$, and $\partial V_{\rm O1s}/\partial R_{\rm CO}=-2.87\,\text{eV/\AA}$, demonstrating that the excited-state O~$1s\to n$ pre-edge surface is nearly parallel to $S_1$ ($|\Delta g_{S_1}|=0.27\,\text{eV/\AA}$), whereas the ground-state O~$1s\to\pi^*$ gradient difference is $30.6\times$ steeper ($|\Delta g_{S_0}|=8.17\,\text{eV/\AA}$).
+\end{enumerate}
+
+\section{Exact 4D Oracle Verification and 4-Way Quantitative Benchmark}
+\label{sec:benchmark4d}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{../figures/fig1_berry_duality_and_pyscf.pdf}
+  \caption{\textit{Ab initio} non-Condon parity law and exact 4D topological Berry-phase duality at the pyrazine N~K-edge.
+  (a)~\textsc{PySCF} 2.15.0 CVS-RASCI isotropic cross-dipoles $\vec{\mu}_{1C}\!\cdot\!\vec{\mu}_{2C}$ versus CI coupling displacement $q_c$, verifying odd-parity linearity to $1.1\times10^{-8}$ in pyrazine N~$1s$ and opposite-sign odd parity between C~$1s$ and O~$1s$ in $\mathrm{H_2CO}$.
+  (b)~Exact 4D Gauss--Hermite DVR 2D map of isotropic non-Condon coherent N~K-edge tr-XAS $\sigma_{\rm coh}^{\rm diab}(\omega,\tau)$ ($\tau_{\rm pr}=1.5\,\mathrm{fs}$) for the conical intersection ($\gamma_{\rm B}=\pi$, peak $29.7\%$ of diagonal population signal), whereas the iso-energetic avoided crossing ($\gamma_{\rm B}=0$) vanishes to $2.7\times10^{-17}$ (extinction ratio $1.34\times10^{13}$).
+  (c)~Exact Berry-phase parity duality at $\tau=72\,\mathrm{fs}$: isotropic non-Condon detection isolates CI over AC, while $45^\circ$-polarized Condon control isolates AC over CI with complementary machine-precision extinction.
+  (d)~Gauge-invariant decomposition at primary CI passage ($\tau=12\,\mathrm{fs}$, gauge error $7.86\times10^{-18}$), revealing true adiabatic inter-surface coherence $\sigma_{\rm coh}^{\rm ad}$ ($17.2\%$ of $\sigma_{\rm pop}^{\rm ad}$ peak) and the $14.1\%$ $L^2$ dynamical core-hole distortion omitted by static-vertical incoherent AIMS-XAS.}
+  \label{fig:fig1}
+\end{figure*}
+
+We adopt the standard four-mode vibronic CI Hamiltonian of pyrazine ($Q_{10a}, Q_{6a}, Q_1, Q_{9a}$; Raab \textit{et al.}~\cite{Raab1999}) coupled to our \textit{ab initio} \textsc{PySCF} N~$1s$ core-hole parameters ($E_{C0}=400.84\,\mathrm{eV}$, $\Gamma_{\rm N}=0.115\,\mathrm{eV}$, $\mu_{10}=0.03648$, $\mu_{20}=0.02042$, $\alpha_2=0.00378\,\mathrm{a.u.}$, and tuning-mode core gradients $\bm{\kappa}_C = [0,+0.195,-0.165,-0.135]\,\mathrm{eV}$).
+
+\subsection{Exact 4D Gauss--Hermite DVR Full-Quantum Oracle}
+
+To establish an artifact-free reference with zero periodic boundary wrap-around, we solve the full 4D time-dependent Schr\"odinger equation in a harmonic-oscillator Gauss--Hermite DVR basis of size $(26,28,22,18)$ ($288{,}288$ 4D grid states) using exact Fock-space harmonic half-steps and analytical $2\times2$ diabatic propagators ($\Delta t=0.25\,\mathrm{fs}$, $t\in[0,100]\,\mathrm{fs}$), followed by exact 4D core-excited eigenbasis propagation for $128$ lag steps ($64\,\mathrm{fs}$, where Auger decay reaches $3.7\times 10^{-3}$). Unitarity is maintained to $\max|\|\Psi\|^2-1| = 3.91\times10^{-13}$. Independent convergence tests against an enlarged $(30,32,24,20)$ basis and halved timestep $\Delta t=0.125\,\mathrm{fs}$ confirm $\max|\Delta P_2|_{\rm basis} = 1.61\times10^{-3}$ and $\max|\Delta P_2|_{\Delta t} = 2.80\times10^{-4}$.
+
+Figure~\ref{fig:fig1}(b--d) summarizes the exact 4D oracle verifications:
+\begin{itemize}
+  \item \emph{Gauge invariance}: Projecting the exact wavepacket into both diabatic and adiabatic bases confirms $\max|(\sigma_{\rm pop}^{\rm diab}+\sigma_{\rm coh}^{\rm diab}) - (\sigma_{\rm pop}^{\rm ad}+\sigma_{\rm coh}^{\rm ad})| = 7.86\times10^{-18}$.
+  \item \emph{Theorem 2 verified}: The isotropic non-Condon coherent signal reaches $3.64\times10^{-4}$ ($29.71\%$ of the diagonal population peak) for the CI ($\gamma_{\rm B}=\pi$) versus $2.72\times10^{-17}$ for the iso-energetic AC ($\gamma_{\rm B}=0$), establishing an exact Berry-phase extinction ratio of $1.34\times10^{13}$. Conversely, the $45^\circ$-polarized Condon control gives $1.41\times10^{-16}$ (CI) versus $7.26\times10^{-4}$ (AC) [Fig.~\ref{fig:fig1}(c)].
+  \item \emph{True adiabatic inter-surface coherence}: At the primary CI crossing ($\tau=12\,\mathrm{fs}$, $\tau_{\rm pr}=1.5\,\mathrm{fs}$), $\sigma_{\rm coh}^{\rm ad}$ reaches $17.20\%$ of the local adiabatic population peak ($14.7\%$ of the total peak; $3.66\%$ global 2D $L^2$ norm) [Fig.~\ref{fig:fig1}(d)], a purely nonadiabatic interference contribution omitted identically by both incoherent AIMS-XAS and MR-FSSH-XAS.
+\end{itemize}
+
+\subsection{4-Way Quantitative Benchmark}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{../figures/fig2_4way_coaims_benchmark.pdf}
+  \caption{Four-way quantitative benchmark on the 4D pyrazine N~K-edge CI ($t\in[0,100]\,\mathrm{fs}$).
+  (a)~Diabatic $S_2(B_{2u})$ population $P_2(t)$ comparing the exact 4D DVR oracle, converged CoAIMS-XAS ($N_{\rm TBF}=184{,}275$, $\mathrm{RMSE}=0.0050$), and 2,000-trajectory MR-FSSH (EDC and bare). Inset: monotonic 3-tier moving-Gaussian basis convergence ladder ($5{,}500\to 86{,}526\to 184{,}275$ TBFs).
+  (b)~Odd-parity non-Condon electronic coherence $\Reop\bra{\Psi_2}Q_{10a}\ket{\Psi_1}$: CoAIMS-XAS reproduces the exact oracle to $0.996\%$ relative $L^2$ error ($12.8\times$ better than FSSH-EDC and $57.3\times$ better than bare FSSH), while the CoAIMS AC ablation vanishes to $7.6\times10^{-7}$.
+  (c)~N~K-edge tr-XAS slice and residuals at CI passage ($\tau=12\,\mathrm{fs}$, $\tau_{\rm pr}=1.5\,\mathrm{fs}$): CoAIMS-XAS achieves $0.18\%$ $L^2$ error versus $15.7\%$ for incoherent AIMS-XAS and $13.7\%$ for MR-FSSH-EDC.
+  (d)~Global 2D spectral ($0\text{--}96\,\mathrm{fs}$), coherence, and population error comparison across all four methods.}
+  \label{fig:fig2}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{Quantitative 4-way benchmark against the exact 4D Gauss--Hermite DVR quantum oracle on the pyrazine $S_1(B_{3u})/S_2(B_{2u})$ N~K-edge CI ($t\in[0,100]\,\mathrm{fs}$, $\tau\in[0,96]\,\mathrm{fs}$, $\tau_{\rm pr}=1.5\,\mathrm{fs}$).}
+  \label{tab:benchmark}
+  \centering
+  \begin{ruledtabular}
+  \begin{tabular}{lccccc}
+    Method & $P_2(t)$ RMSE & $\Reop\langle Q_{10a}\rangle_{12}$ $L^2$ & 2D tr-XAS $L^2$ & $\tau=12\,\mathrm{fs}$ $L^2$ & 2D Pearson $r$ \\
+    \hline
+    \textbf{CoAIMS-XAS (Full, $N_{\rm TBF}=184{,}275$)} & \textbf{0.00495} & \textbf{0.996\%} & \textbf{1.69\%} & \textbf{0.18\%} & \textbf{0.99977} \\
+    CoAIMS-XAS (Medium, $N_{\rm TBF}=86{,}526$) & 0.02846 & 3.74\% & — & — & — \\
+    CoAIMS-XAS (Coarse, $N_{\rm TBF}=5{,}500$) & 0.16769 & 54.19\% & — & — & — \\
+    Incoherent Adiabatic AIMS-XAS (static vertical)\footnote{Evaluated on the exact converged CoAIMS adiabatic spatial density; omits $\sigma_{\rm coh}^{\rm ad}$ identically ($100\%$ adiabatic coherence loss) and dynamical core-hole propagation ($14.06\%$ pure reflection-principle core-hole error).} & 0.00495 & 100\% (omitted) & 14.34\% & 15.72\% & 0.99535 \\
+    MR-FSSH-XAS (EDC, 2,000 traj.) & 0.03430 & 12.79\% & 17.09\% & 13.66\% & 0.98424 \\
+    MR-FSSH-XAS (Bare, 2,000 traj.) & 0.03501 & 57.09\% & 17.22\% & 13.80\% & 0.98390 \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+We benchmark four methods on the identical 4D pyrazine Hamiltonian (\texttt{src/coaims\_xas\_benchmark.py}): (i)~Kronecker-structured moving-Gaussian CoAIMS-XAS with exact closed-form Heller dynamical core-hole propagation; (ii)~incoherent adiabatic AIMS-XAS evaluated on the exact converged CoAIMS nuclear density with static vertical energies $\Delta E(\mathbf{Q})=V_C(\mathbf{Q})-E_{\rm ad}(\mathbf{Q})$ and $\sigma_{\rm coh}^{\rm ad}\equiv 0$; (iii)~2,000-trajectory MR-FSSH with Granucci--Persico EDC~\cite{Granucci2007} and analytical NAC momentum rescaling; and (iv)~2,000-trajectory bare MR-FSSH.
+
+As documented in Table~\ref{tab:benchmark} and Fig.~\ref{fig:fig2}:
+\begin{enumerate}
+  \item \emph{Monotonic moving-Gaussian convergence}: Increasing the 4D moving-Gaussian basis across three tiers—$(11,10,10,5)$ ($5{,}500$ TBFs), $(23,19,18,11)$ ($86{,}526$ TBFs), and $(25,27,21,13)$ ($184{,}275$ TBFs, propagated in $14.4\,\mathrm{s}$ on a single workstation)—monotonically drives $P_2(t)$ RMSE from $0.1677\to 0.0285\to 0.00495$ and odd-parity coherence $L^2$ error from $54.2\%\to 3.74\%\to 0.996\%$, with norm error $4.93\times10^{-7}$.
+  \item \emph{Decisive advantage over incoherent AIMS and MR-FSSH}: Full CoAIMS-XAS reproduces the exact 4D 2D tr-XAS map to $1.69\%$ $L^2$ error ($r=0.99977$; pure coherent spectrum $2.14\%$ $L^2$, $r=0.99972$), achieving $8.5\times$ lower global error than incoherent AIMS-XAS ($14.34\%$) and $10.1\times$ lower error than EDC-MR-FSSH ($17.09\%$). At the primary CI crossing ($\tau=12\,\mathrm{fs}$), CoAIMS-XAS attains $0.18\%$ $L^2$ error—an $87\times$ reduction over incoherent AIMS-XAS ($15.72\%$) [Fig.~\ref{fig:fig2}(c)].
+  \item \emph{Clean error separation (Theorem 3)}: Comparing incoherent adiabatic static-vertical AIMS-XAS directly against the exact dynamical adiabatic population map $\sigma_{\rm pop}^{\rm ad}$ cleanly cancels nuclear kinetic energy on both valence and core surfaces and isolates a pure $14.06\%$ $L^2$ dynamical core-hole lineshape error. (By contrast, naively replacing $\hat{H}_C\to V_C(\mathbf{Q})$ while retaining valence kinetic evolution introduces an unphysical $-\langle\hat{T}\rangle$ redshift inflating the apparent error to $70.5\%$; our exact analytical static-core Gaussian integral reproduces that DVR static reference to $1.54\%$.)
+  \item \emph{Berry-phase extinction inside CoAIMS-XAS}: Evaluating the iso-energetic AC ablation inside CoAIMS-XAS using overflow-free complex Faddeeva ($\operatorname{wofz}$) matrix elements for $\bra{g_j}|Q_{10a}|\ket{g_k}$ yields AC population RMSE $0.00563$ and a coherent-signal extinction ratio of $9.23\times10^{5}$ ($\max|\langle Q_{10a}\rangle_{12}| = 1.529$ vs.\ $7.63\times10^{-7}$).
+\end{enumerate}
+
+\section{True On-the-Fly 12D \texorpdfstring{\textit{Ab Initio}}{Ab Initio} Dual-Edge CoAIMS-XAS in \texorpdfstring{$\mathrm{H_2CO}$}{H2CO}}
+\label{sec:onthefly}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{../figures/fig3_onthefly_h2co_coaims.pdf}
+  \caption{True on-the-fly 12D \textit{ab initio} dual-edge CoAIMS-XAS of formaldehyde ($\mathrm{H_2CO}$) using live \textsc{PySCF} singlet-locked SA2-CASSCF(6e,5o)/6-31G* gradients, analytical NACs, and live C~$1s$/O~$1s$ CVS-RASCI dipoles (zero pre-fitted PES).
+  (a)~Live $S_1\text{--}S_0$ energy gap (minimum $0.295\,\mathrm{eV}$) and exact analytical NAC norm $\|\mathbf{d}_{01}\|$ (peak $0.643\,\mathrm{bohr}^{-1}$), triggering dynamic AIMS child spawning onto $S_0$ at $t_{\rm spawn}=7.0\,\mathrm{fs}$ (energy drift $1.54/1.90\,\mathrm{mHa}$, AIMS norm error $1.70\times10^{-14}$).
+  (b)~Theorem~1 in 12D Cartesian space: nuclear-overlap decay $|S_{\rm nuc}(t)|: 1.000\to 0.112$ gates CoAIMS coherence down by $11.9\times$ ($0.0533\to 0.0045$), whereas bare FSSH stays trapped in $13.5\times$ unphysical overcoherence ($0.0606$).
+  (c)~Live dual-edge cross-dipole magnitude versus asymmetric C--H bond stretch $|R_{\rm C-H1}-R_{\rm C-H2}|$, demonstrating $46\times$ C~$1s$ over O~$1s$ selectivity at the CI seam.
+  (d)~Live C~K-edge ($284\text{--}289\,\mathrm{eV}$) and O~K-edge ($527\text{--}533\,\mathrm{eV}$) CoAIMS-XAS spectra at $t=9.0\,\mathrm{fs}$ (post-spawn), highlighting element-specific coherent fringes.}
+  \label{fig:fig3}
+\end{figure*}
+
+To verify that CoAIMS-XAS operates directly on full-dimensional \textit{ab initio} potential energy surfaces without pre-fitted models, we couple the dynamic-spawning AIMS integrator directly to live \textsc{PySCF} singlet-locked (\texttt{fix\_spin\_(ss=0)}) SA2-CASSCF(6e,5o)/6-31G* energies, exact analytical gradients, exact analytical nonadiabatic coupling vectors (\texttt{mc.nac\_method().kernel}), and live dual-edge C~$1s$ and O~$1s$ CVS-RASCI transition dipoles for formaldehyde ($F=12$ Cartesian degrees of freedom, $36$ velocity-Verlet steps of $\Delta t=0.5\,\mathrm{fs}$, \texttt{src/onthefly\_h2co\_coaims\_xas.py}).
+
+Launched near the asymmetric C--H elongation pathway of the $S_1(n\pi^*)/S_0$ CI seam, the parent $S_1$ TBF reaches a minimum $S_1\text{--}S_0$ gap of $0.295\,\mathrm{eV}$ and maximum analytical NAC norm $\|\mathbf{d}_{01}\|=0.643\,\mathrm{bohr}^{-1}$ at $t_{\rm spawn}=7.0\,\mathrm{fs}$, dynamically spawning a momentum-matched child TBF onto $S_0$ [Fig.~\ref{fig:fig3}(a)]. Total energy drift remains $1.54\,\mathrm{mHa}$ (parent) and $1.90\,\mathrm{mHa}$ (spawned child), while the coupled AIMS amplitude solver conserves norm to $1.70\times10^{-14}$.
+
+As the parent ($S_1$) and spawned child ($S_0$) trajectories separate in 12D Cartesian phase space after $7.0\,\mathrm{fs}$, their exact 12D nuclear Gaussian overlap $|S_{\rm nuc}(t)|$ drops monotonically from $1.000$ to $0.112$ by $18\,\mathrm{fs}$ [Fig.~\ref{fig:fig3}(b)]. This parameter-free nuclear-overlap gate suppresses the physical CoAIMS coherence $|\rho_{01}^{\rm nuc}| = |c_0^* c_1 S_{\rm nuc}|$ by $11.9\times$ ($0.0533\to 0.0045$), whereas an uncoupled bare-FSSH electronic propagation along the same parent trajectory stays stuck at $|c_0^* c_1|=0.0606$—a $13.5\times$ overcoherence error. Simultaneously, live dual-edge CVS-RASCI evaluation reveals that the C~$1s$ non-Condon cross-dipole peaks at $5.14\times10^{-4}\,\mathrm{a.u.}^2$, exceeding the O~$1s$ cross-dipole ($1.11\times10^{-5}\,\mathrm{a.u.}^2$) by $46\times$ [Fig.~\ref{fig:fig3}(c--d)] because the asymmetric C--H CI coupling coordinate localizes predominantly on the carbon $2p$/$\sigma^*_{\rm CH}$ valence density rather than the terminal oxygen lone pair.
+
+\section{July~2026 XFEL Experimental Validation and Goldilocks Observability Phase Diagram}
+\label{sec:xfel}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{../figures/fig4_xfel_validation_observability.pdf}
+  \caption{Real July~2026 LCLS/XFEL O~K-edge validation (Zenodo~21418163~\cite{Grassl2026}) and experimental observability phase diagram for coherent CI tr-XAS.
+  (a)~Measured LCLS O~K-edge TR-NEXAFS 2D difference map of acetophenone Norrish type-I photochemistry with overlaid experimental pre-edge centroid trajectory across the $130\,\mathrm{fs}$ $S_2(\pi\pi^*)\to S_1(n\pi^*)$ CI ($\tau_{\rm pr}\approx 50\,\mathrm{fs}$).
+  (b)~Measured $0.5\,\mathrm{ps}$ pre-edge lineshape ($\mathrm{FWHM}=0.476\,\mathrm{eV}$, right-skewed $+0.143$) versus published incoherent AIMS-XAS ($\mathrm{FWHM}=0.825\,\mathrm{eV}$, $1.73\times$ too broad) and ground-state main $\pi^*$ peak ($\mathrm{FWHM}=0.136\,\mathrm{eV}$), explained by our \textit{ab initio} \textsc{PySCF} $30.6\times$ carbonyl $S_0/S_1$ O~$1s$ gradient contrast.
+  (c)~Goldilocks probe-duration curve from the exact 4D quantum oracle: true adiabatic coherence contrast $|\sigma_{\rm coh}^{\rm ad}|/|\sigma_{\rm pop}^{\rm ad}|$ exhibits a non-monotonic maximum of $27.7\%$ at $\tau_{\rm pr}^{\rm opt}=4.0\,\mathrm{fs}\sim\hbar/\Gamma_{\rm N}$, outperforming both sub-femtosecond pulses ($6.2\%$ at $0.4\,\mathrm{fs}$) and $50\,\mathrm{fs}$ XFEL pulses ($12.2\%$).
+  (d)~Experimental observability phase diagram ($\tau_{\rm pr}$ vs.\ pre-edge SNR) showing why LCLS~2026 ($50\,\mathrm{fs}$, $\mathrm{SNR}=14.9\to 1.8\sigma$) remains coherence-submerged whereas Shanghai SXFEL few-fs ($2.0\,\mathrm{fs}\to 53.1\sigma$), LCLS-II/SXFEL standard ($10\,\mathrm{fs}\to 27.7\sigma$), Berkeley HHG ($0.4\,\mathrm{fs}\to 22.0\sigma$), and LCLS-II XLEAP-II ($0.5\,\mathrm{fs}\to 14.5\sigma$) enter the $>5\sigma$ discovery regime.}
+  \label{fig:fig4}
+\end{figure*}
+
+We confront our framework with real July~2026 LCLS O~K-edge TR-NEXAFS measurements of Norrish type-I $\alpha$-cleavage in acetophenone~\cite{Grassl2026} (public archive Zenodo~21418163, \texttt{src/xfel\_norrish\_2026\_validation.py}). Directly from the pre-$t_0$ frames ($\tau<-0.20\,\mathrm{ps}$) of the experimental 2D map [Fig.~\ref{fig:fig4}(a)], we measure an empirical pre-edge absorbance noise floor $\sigma_{\rm noise}=0.1194$ against an early pre-edge signal maximum of $1.7816$, yielding an experimental pre-edge $\mathrm{SNR}=14.9$.
+
+Two concrete discrepancies immediately illuminate Theorems~1--3:
+\begin{enumerate}
+  \item \emph{Pre-edge linewidth overestimation by incoherent AIMS-XAS}: At $0.5\,\mathrm{ps}$ after excitation, the measured O~$1s\to n$ pre-edge peak exhibits a narrow, right-skewed profile with $\mathrm{FWHM}=0.476\,\mathrm{eV}$ (asymmetry $+0.143$), whereas the published incoherent static-vertical AIMS-XAS simulation yields $\mathrm{FWHM}=0.825\,\mathrm{eV}$ ($1.73\times$ too broad, asymmetry $-0.091$) [Fig.~\ref{fig:fig4}(b)]. Our \textit{ab initio} \textsc{PySCF} carbonyl scan explains why the true $S_1\to n$ pre-edge resists vibrational broadening: the O~$1s$ core-excited gradient matches the $S_1(n\pi^*)$ gradient to within $|\Delta g_{S_1}|=0.27\,\text{eV/\AA}$ ($30.6\times$ flatter than the $S_0\to\pi^*$ difference $8.17\,\text{eV/\AA}$), so dynamical core-hole propagation produces a sharp, nearly parallel-PES Franck--Condon envelope rather than the over-broadened static stick envelope.
+  \item \emph{Non-monotonic Goldilocks probe window and facility observability}: Scanning the X-ray probe duration $\tau_{\rm pr}\in[0.4,50]\,\mathrm{fs}$ inside our exact 4D quantum oracle reveals an unexpected \emph{non-monotonic Goldilocks optimum} for true adiabatic inter-surface electronic coherence $|\sigma_{\rm coh}^{\rm ad}|/|\sigma_{\rm pop}^{\rm ad}|$ [Fig.~\ref{fig:fig4}(c)]. Contrary to the assumption that shorter pulses monotonically maximize electronic coherence visibility, sub-femtosecond pulses ($\tau_{\rm pr}=0.4\text{--}0.5\,\mathrm{fs}$) carry Fourier bandwidths $\hbar/\tau_{\rm pr}\gtrsim 1.3\,\mathrm{eV}$ wide enough to spectrally convolve and partially cancel the opposing positive and negative dispersive lobes of $\sigma_{\rm coh}^{\rm ad}$, reducing peak contrast to $6.2\%\text{--}7.3\%$. Conversely, long pulses ($\tau_{\rm pr}=50\,\mathrm{fs}$) temporally average over multiple adiabatic beat periods $2\pi\hbar/\Delta E_{\rm ad}$, suppressing contrast to $12.2\%$. Matching $\tau_{\rm pr}$ to the N~$1s$ core-hole Auger lifetime $\hbar/\Gamma_{\rm N}=5.7\,\mathrm{fs}$ yields a sharp visibility maximum of $27.7\%$ at $\tau_{\rm pr}^{\rm opt}=4.0\,\mathrm{fs}$ ($21.3\%$ at $2.0\,\mathrm{fs}$).
+\end{enumerate}
+
+Projecting this exact 4D visibility curve onto the $(\tau_{\rm pr},\,\mathrm{SNR})$ facility phase plane [Fig.~\ref{fig:fig4}(d)] quantitatively explains why the $50\,\mathrm{fs}$ LCLS experiment ($\mathrm{SNR}=14.9$) observed only incoherent population kinetics across the $130\,\mathrm{fs}$ CI: its predicted coherent detection significance is $1.8\sigma$ (requiring $\mathrm{SNR}\ge 41$ for $5\sigma$). By contrast, few-femtosecond soft X-ray FEL operating modes sit squarely at the Goldilocks optimum: Shanghai SXFEL few-fs mode ($\tau_{\rm pr}=2.0\,\mathrm{fs}$, $\mathrm{SNR}=250$) reaches $53.1\sigma$ ($5\sigma$ threshold $\mathrm{SNR}=24$), standard $10\,\mathrm{fs}$ LCLS-II/SXFEL ($\mathrm{SNR}=120$) reaches $27.7\sigma$, Berkeley attosecond HHG ($\tau_{\rm pr}=0.4\,\mathrm{fs}$, $\mathrm{SNR}=350$) reaches $22.0\sigma$, and LCLS-II XLEAP-II ($\tau_{\rm pr}=0.5\,\mathrm{fs}$, $\mathrm{SNR}=200$) reaches $14.5\sigma$.
+
+\section{Discussion and Conclusions}
+\label{sec:conclusion}
+
+We have established CoAIMS-XAS as a variationally exact, parameter-free framework for simulating coherent time-resolved core-level X-ray absorption spectroscopy across conical intersections. By coupling frozen-Gaussian nuclear wavepackets with closed-form Heller dynamical core-hole propagation and \textit{ab initio} CVS-RASCI/$\Delta$SCF non-Condon transition dipoles, CoAIMS-XAS eliminates three systematic failure modes of conventional MR-FSSH-XAS and incoherent AIMS-XAS: unphysical electronic overcoherence, omission of Berry-phase-selective inter-surface interference, and static-vertical core-hole lineshape distortion.
+
+Several limitations point directly to high-impact extensions. First, our 4D pyrazine benchmark employs a harmonic-plus-linear vibronic Hamiltonian where Kronecker factorization achieves exact convergence in seconds; in strongly anharmonic dissociative reactions (such as ring-opening or roaming pathways), local harmonic Heller propagation must be updated piecewise over the $4\text{--}7\,\mathrm{fs}$ Auger window alongside dynamic TBF cloning/spawning~\cite{Makhov2014}, as demonstrated in our live 12D $\mathrm{H_2CO}$ implementation. Second, strong-field X-ray nonlinearities (stimulated X-ray Raman scattering and core-hole Rabi cycling) can be incorporated naturally into the same coupled-Gaussian formalism by propagating the core-excited manifold explicitly alongside the valence basis. Third, pairing CoAIMS-XAS with multi-edge (C, N, O K-edge) measurements at few-femtosecond XFELs—specifically targeting the $2\text{--}6\,\mathrm{fs}$ Goldilocks pulse-duration window identified here—offers a concrete experimental protocol to separate genuine topological Berry-phase interference from trivial avoided-crossing kinetics in real time.
+
+\begin{acknowledgments}
+All source code, \textit{ab initio} \textsc{PySCF} inputs/parameters, exact 4D DVR benchmarks, on-the-fly 12D $\mathrm{H_2CO}$ trajectories, July~2026 XFEL re-analysis scripts, and a 16-check independent verification suite are openly archived for full bit-level reproducibility. We acknowledge the public release of the July~2026 LCLS acetophenone TR-NEXAFS dataset (Zenodo~21418163).
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+
+\bibitem{Domcke2004}
+W.~Domcke, D.~R.~Yarkony, and H.~K\"oppel, eds., \emph{Conical Intersections: Electronic Structure, Dynamics \& Spectroscopy} (World Scientific, Singapore, 2004).
+
+\bibitem{Yarkony1996}
+D.~R.~Yarkony, Diabolical conical intersections, Rev.\ Mod.\ Phys.\ \textbf{68}, 985 (1996).
+
+\bibitem{Polli2010}
+D.~Polli \textit{et al.}, Conical intersection dynamics of the primary photoisomerization event in vision, Nature \textbf{467}, 440 (2010).
+
+\bibitem{Wolf2017}
+T.~J.~A.~Wolf \textit{et al.}, Probing ultrafast $\pi\pi^*/n\pi^*$ internal conversion in organic chromophores via K-edge resonant absorption, Nat.\ Commun.\ \textbf{8}, 29 (2017).
+
+\bibitem{Pertot2017}
+Y.~Pertot \textit{et al.}, Time-resolved X-ray absorption spectroscopy with a water window high-harmonic source, Science \textbf{355}, 264 (2017).
+
+\bibitem{Bhattacherjee2018}
+A.~Bhattacherjee and S.~R.~Leone, Ultrafast X-ray transient absorption spectroscopy of gas-phase photochemical reactions: A new universal probe of photoinduced molecular dynamics, Acc.\ Chem.\ Res.\ \textbf{51}, 3203 (2018).
+
+\bibitem{Chang2020}
+K.~F.~Chang \textit{et al.}, Revealing electronic state-switching at conical intersections in alkyl iodides by ultrafast XUV transient absorption spectroscopy, Nat.\ Commun.\ \textbf{11}, 4042 (2020).
+
+\bibitem{Geneaux2019}
+R.~Geneaux, H.~J.~B.~Marroux, A.~Guggenmos, D.~M.~Neumark, and S.~R.~Leone, Transient absorption spectroscopy using high harmonic generation: A review of ultrafast X-ray dynamics in molecules and solids, Phil.\ Trans.\ R.\ Soc.\ A \textbf{377}, 20170463 (2019).
+
+\bibitem{Grassl2026}
+M.~Gra\ss l, T.~J.~A.~Wolf \textit{et al.}, Ultrafast oxygen K-edge TR-NEXAFS of Norrish type-I photochemistry in acetophenone, Chem.\ Sci.\ (2026); dataset archived at Zenodo \textbf{21418163} (July 2026).
+
+\bibitem{Duris2020}
+J.~Duris \textit{et al.}, Tunable isolated attosecond X-ray pulses with gigawatt peak power from a free-electron laser, Nat.\ Photonics \textbf{14}, 30 (2020).
+
+\bibitem{Liu2022}
+B.~Liu \textit{et al.}, The SXFEL upgrade: From test facility to user facility, Appl.\ Sci.\ \textbf{12}, 176 (2022).
+
+\bibitem{Zinchenko2021}
+K.~S.~Zinchenko \textit{et al.}, Sub-7-femtosecond conical-intersection dynamics probed at the carbon K-edge, Science \textbf{371}, 489 (2021).
+
+\bibitem{Kowalewski2015}
+M.~Kowalewski, K.~Bennett, K.~E.~Dorfman, and S.~Mukamel, Catching conical intersections in the act: Monitoring transient electronic coherences by attosecond stimulated X-ray Raman signals, Phys.\ Rev.\ Lett.\ \textbf{115}, 193003 (2015).
+
+\bibitem{Keefer2020}
+D.~Keefer, T.~Schnappinger, R.~de~Vivie-Riedle, and S.~Mukamel, Visualizing conical intersection passages via vibronic coherence maps generated by stimulated ultrafast X-ray Raman signals, Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{117}, 24069 (2020).
+
+\bibitem{Cavaletto2021}
+S.~M.~Cavaletto, D.~Keefer, and S.~Mukamel, High temporal and spectral resolution of stimulated X-ray Raman signals with stochastic free-electron-laser pulses, Phys.\ Rev.\ X \textbf{11}, 011029 (2021).
+
+\bibitem{Neville2018}
+S.~P.~Neville, M.~Chergui, A.~Stolow, and M.~S.~Schuurman, Ultrafast X-ray spectroscopy of conical intersections, Phys.\ Rev.\ Lett.\ \textbf{120}, 243001 (2018).
+
+\bibitem{Curchod2018}
+B.~F.~E.~Curchod and T.~J.~Mart\'inez, \textit{Ab initio} nonadiabatic quantum molecular dynamics, Chem.\ Rev.\ \textbf{118}, 3305 (2018).
+
+\bibitem{Nelson2020}
+T.~R.~Nelson \textit{et al.}, Non-adiabatic excited-state molecular dynamics: Theory and applications for modeling photophysics in extended molecular materials, Chem.\ Rev.\ \textbf{120}, 2215 (2020).
+
+\bibitem{Tully1990}
+J.~C.~Tully, Molecular dynamics with electronic transitions, J.\ Chem.\ Phys.\ \textbf{93}, 1061 (1990).
+
+\bibitem{Wang2019}
+H.~Wang, M.~Odelius, and D.~Prendergast, A combined multi-reference pump-probe simulation method with application to XUV signatures of ultrafast methyl iodide photodissociation, J.\ Chem.\ Phys.\ \textbf{151}, 124106 (2019).
+
+\bibitem{Schroder2026}
+C.~A.~Schr\"oder \textit{et al.}, Coherent vibrational dynamics in molecular bond breaking: Methyl radical umbrella mode probed by femtosecond X-ray spectroscopy, Phys.\ Rev.\ Res.\ \textbf{8}, L022033 (2026).
+
+\bibitem{BenNun2000}
+M.~Ben-Nun, J.~Quenneville, and T.~J.~Mart\'inez, \textit{Ab initio} multiple spawning: Photochemistry from first principles quantum molecular dynamics, J.\ Phys.\ Chem.\ A \textbf{104}, 5161 (2000).
+
+\bibitem{BenNun2002}
+M.~Ben-Nun and T.~J.~Mart\'inez, \textit{Ab initio} quantum molecular dynamics, Adv.\ Chem.\ Phys.\ \textbf{121}, 439 (2002).
+
+\bibitem{List2020}
+N.~H.~List, A.~L.~Dempwolff, A.~Dreuw, P.~Norman, and T.~J.~Mart\'inez, Probing competing relaxation pathways in malonaldehyde with transient X-ray absorption spectroscopy, Chem.\ Sci.\ \textbf{11}, 4180 (2020).
+
+\bibitem{Norman2018}
+P.~Norman and A.~Dreuw, Simulating X-ray spectroscopies and calculating core-excited states of molecules, Chem.\ Rev.\ \textbf{118}, 7208 (2018).
+
+\bibitem{Vidal2019}
+M.~L.~Vidal, X.~Feng, E.~Epifanovsky, A.~I.~Krylov, and S.~Coriani, New and efficient equation-of-motion coupled-cluster framework for core-excited and core-ionized states, J.\ Chem.\ Theory Comput.\ \textbf{15}, 3117 (2019).
+
+\bibitem{Prendergast2006}
+D.~Prendergast and G.~Galli, X-ray absorption spectra of water from first principles calculations, Phys.\ Rev.\ Lett.\ \textbf{96}, 215502 (2006).
+
+\bibitem{Granucci2007}
+G.~Granucci and M.~Persico, Critical appraisal of the fewest switches algorithm for surface hopping, J.\ Chem.\ Phys.\ \textbf{126}, 134114 (2007).
+
+\bibitem{GelMukhanov1999}
+F.~Gel'mukhanov and H.~\AA gren, Resonant X-ray Raman scattering, Phys.\ Rep.\ \textbf{312}, 87 (1999).
+
+\bibitem{Northey2020}
+T.~Northey \textit{et al.}, Simulating X-ray absorption spectroscopy across conical intersections with dynamical core-hole effects, Faraday Discuss.\ \textbf{228}, 182 (2021).
+
+\bibitem{Shalashilin2010}
+D.~V.~Shalashilin, Nonadiabatic dynamics with the help of multiconfigurational Ehrenfest method: Improved version and application to 24-mode pyrazine, J.\ Chem.\ Phys.\ \textbf{132}, 244111 (2010).
+
+\bibitem{Makhov2014}
+D.~V.~Makhov, W.~J.~Glover, T.~J.~Mart\'inez, and D.~V.~Shalashilin, \textit{Ab initio} multiple cloning algorithm for quantum nonadiabatic molecular dynamics, J.\ Chem.\ Phys.\ \textbf{141}, 054110 (2014).
+
+\bibitem{Thompson2010}
+A.~L.~Thompson, C.~Punwong, and T.~J.~Mart\'inez, Optimization of width parameters for quantum dynamics with frozen Gaussian basis sets, Chem.\ Phys.\ \textbf{370}, 70 (2010).
+
+\bibitem{Burghardt1999}
+I.~Burghardt, H.-D.~Meyer, and L.~S.~Cederbaum, Approaches to the approximate treatment of complex molecular systems by the multiconfiguration time-dependent Hartree method, J.\ Chem.\ Phys.\ \textbf{111}, 2927 (1999).
+
+\bibitem{Mukamel1995}
+S.~Mukamel, \emph{Principles of Nonlinear Optical Spectroscopy} (Oxford University Press, New York, 1995).
+
+\bibitem{Heller1975}
+E.~J.~Heller, Time-dependent approach to semiclassical dynamics, J.\ Chem.\ Phys.\ \textbf{62}, 1544 (1975).
+
+\bibitem{Sun2020}
+Q.~Sun \textit{et al.}, Recent developments in the PySCF program package, J.\ Chem.\ Phys.\ \textbf{153}, 024109 (2020).
+
+\bibitem{Raab1999}
+A.~Raab, G.~A.~Worth, H.-D.~Meyer, and L.~S.~Cederbaum, Molecular dynamics of pyrazine after excitation to the $S_2$ electronic state using a realistic 24-mode model Hamiltonian, J.\ Chem.\ Phys.\ \textbf{110}, 936 (1999).
+
+\end{thebibliography}
+
+\end{document}

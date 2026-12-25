@@ -14,10 +14,11 @@
 
 ## 公开数据研究
 
-十五项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+十六项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
 
 |研究|结论类型|主要结果|
 |---|---|---|
+| [面向时间分辨芯能级 X 射线吸收谱的相干从头算多重衍生（CoAIMS-XAS）](studies/CoAIMSXAS/README.zh-CN.md) | `PySCF` 第一性原理、4D 精确全量子基准、12D 实时在轨与 2026 年 7 月 XFEL 实测 | 结合耦合移动冻结高斯基波包、闭式 Heller 动力学芯空穴传播与 `PySCF 2.15.0` CVS-RASCI/$\Delta$SCF 非 Condon 偶极（奇宇称误差 $1.1\times10^{-8}$）：证明锥形交叉（$\gamma_{\rm B}=\pi$）对避免交叉（$\gamma_{\rm B}=0$）的贝里相位拓扑宇称对偶（4D 精确解消光比 $1.34\times10^{13}$，CoAIMS 内达 $9.23\times10^{5}$）；4D 吡嗪二维 N K 边光谱 $L^2$ 误差仅 $1.69\%$（穿越瞬间 $0.18\%$，较非相干 AIMS-XAS 降低 $8.5\times$、较 2,000 轨 MR-FSSH-EDC 降低 $10.1\times$）并分离出 $14.1\%$ 动力学芯空穴谱线畸变；完成 12D 实时 `SA2-CASSCF` 甲醛双边计算（核重叠退相干 $11.9\times$ vs 裸 FSSH $13.5\times$ 过相干，C/O 选择性 $46\times$）；复核 2026 年 7 月 LCLS 氧 K 边实测（`Zenodo 21418163`）并发现非单调探测脉宽黄金窗口（$\tau_{\rm pr}^{\rm opt}=4.0\;\mathrm{fs}$ 峰值 $27.7\%$；LCLS 50 fs 仅 $1.8\sigma$ 淹没，上海 SXFEL 2 fs 达 $53.1\sigma$）。 |
 | [近轨道平面的自旋偏向](studies/NearPlaneSpins/README.zh-CN.md) | 种群后验检验 | 两套模型均支持顺行占比更高，但对至少高两个百分点的支持度上限仅为 87.45% 和 91.05%，均未达到 95%。 |
 | [两颗黑洞的自旋方向](studies/BlackHoleSpinSigns/README.zh-CN.md) | 后验样本分析 | 两次并合中，在有效自旋为负的样本里，两颗黑洞的自旋投影一正一负的比例为 36.82% 至 47.15%。 |
 | [Gaia DR4 短周期休眠致密星双星普查](studies/GaiaDR4ShortPeriodCompacts/README.zh-CN.md) | 跨航天器公开档案与联合贝叶斯推断 | 联合 Gaia DR4 原始单历元 RV/测光/RVS 光谱、NASA TESS、2MASS/AllWISE 与 HEASARC 开展全天核验：LOO 剔除 4/4 例高偏心率短周期 `SB1` 假阳性，确证 34 例短周期暗双星（含 14 例未认领新发现与 4 例基准）；6 例超短周期双星（$1.18\text{--}3.04\;\mathrm{d}$，均未收入 GAMS）在 Gaia 与 TESS 呈现严格锁相椭球变光（$\max|\Delta\phi_T|=11.1^\circ$、零掩食、跨星验证 $A_2\propto P^{-2}$）；抢救补充表候选体 `5923041483554674048`（$1.47\,M_\odot$），并在 $15\text{--}55\;\mathrm{d}$ 非潮汐圆化走廊发现亚 Blaauw 偏心率跃迁（$76.5\% < e_\nu$，中位 $e=0.037$ vs. $P>55\;\mathrm{d}$ 的 $0.389$，$p=3.34\times 10^{-4}$）。 |

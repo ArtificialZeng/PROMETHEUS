@@ -1,0 +1,79 @@
+{
+  "convergence_ladder": {
+    "coarse": {
+      "basis_shape": [
+        11,
+        10,
+        10,
+        5
+      ],
+      "N_tbf": 5500,
+      "pop2_rmse": 0.16768869871837497,
+      "coh_odd_relL2": 0.541928918575077,
+      "max_norm_err": 3.086420008457935e-14
+    },
+    "medium": {
+      "basis_shape": [
+        23,
+        19,
+        18,
+        11
+      ],
+      "N_tbf": 86526,
+      "pop2_rmse": 0.028460233939285193,
+      "coh_odd_relL2": 0.03735941060553607,
+      "max_norm_err": 1.5182563428695062e-08
+    },
+    "production": {
+      "basis_shape": [
+        25,
+        27,
+        21,
+        13
+      ],
+      "N_tbf": 184275,
+      "pop2_rmse": 0.004954053520135757,
+      "coh_odd_relL2": 0.009955110262184317,
+      "max_norm_err": 4.934481010465674e-07
+    }
+  },
+  "basis_shape_production": [
+    25,
+    27,
+    21,
+    13
+  ],
+  "N_tbf_production": 184275,
+  "aims_ci_max_norm_err": 4.934481010465674e-07,
+  "aims_ac_max_norm_err": 1.755506536804674e-06,
+  "aims_ac_pop2_rmse": 0.005631220000375898,
+  "pop2_rmse_coaims": 0.004954053520135757,
+  "pop2_rmse_fssh_edc": 0.03429955254124987,
+  "pop2_rmse_fssh_bare": 0.03501432438924077,
+  "coh_odd_relL2_coaims": 0.009955110262184317,
+  "coh_odd_relL2_fssh_edc": 0.12792720180071654,
+  "coh_odd_relL2_fssh_bare": 0.5708517734699029,
+  "trxas_tot_relL2_coaims_dyn": 0.016890399786284926,
+  "trxas_tot_relL2_coaims_stat": 0.7091398072602186,
+  "trxas_stat_vs_oracle_stat_relL2": 0.015429568654840315,
+  "trxas_tot_relL2_inc_aims": 0.14343026465367126,
+  "trxas_tot_relL2_fssh_edc": 0.17085914207400382,
+  "trxas_tot_relL2_fssh_bare": 0.17217407112910554,
+  "trxas_pop_relL2_coaims_dyn": 0.0166527870436174,
+  "trxas_coh_relL2_coaims": 0.02136527449492313,
+  "trxas_coh_corr_coaims": 0.9997166403511901,
+  "trxas_tot_corr_coaims": 0.9997675492211505,
+  "trxas_tot_corr_inc_aims": 0.9953503771982021,
+  "trxas_tot_corr_fssh_edc": 0.984236345428097,
+  "coaims_ci_sig_coh_max": 0.00035950943551135597,
+  "coaims_ac_sig_coh_max": 3.894585986545125e-10,
+  "coaims_berry_extinction_ratio": 923100.5214761625,
+  "runtime_sec": 149.98,
+  "trxas_pure_adiab_coh_relL2": 0.03663722852528208,
+  "trxas_pure_dyn_core_reflection_relL2": 0.1406389038075762,
+  "trxas_tau12_relL2_coaims_dyn": 0.0018328672206944106,
+  "trxas_tau12_relL2_inc_aims": 0.15724900754315893,
+  "trxas_tau12_relL2_fssh_edc": 0.13664030903583427,
+  "trxas_tau20_relL2_coaims_dyn": 0.014147695454969958,
+  "trxas_tau20_relL2_fssh_edc": 0.2682055741952749
+}

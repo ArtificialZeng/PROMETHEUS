@@ -1,0 +1,32 @@
+{
+  "basis_shape": [
+    26,
+    28,
+    22,
+    18
+  ],
+  "dt_fs": 0.25,
+  "ci_max_norm_err": 3.907985046680551e-13,
+  "ac_max_norm_err": 3.9035441545820504e-13,
+  "gauge_invariance_err": 7.860465750519907e-18,
+  "basis_convergence_max_dP": 0.0016096442539965672,
+  "dt_convergence_max_dP": 0.0002802963362266153,
+  "tau_peak_coh_fs": 72.0,
+  "tau_peak_coh_ad_fs": 12.0,
+  "ci_max_coh_odd_Q10a": 1.548953310821672,
+  "ac_max_coh_odd_Q10a": 3.0364396757001653e-14,
+  "ci_max_coh_even_condon": 1.3963543188765168e-14,
+  "ac_max_coh_even_condon": 0.3808636708732719,
+  "ci_iso_sig_coh_max": 0.00036405551838631056,
+  "ac_iso_sig_coh_max": 2.7184830083613538e-17,
+  "ci_iso_sig_pop_max": 0.0012254501063830837,
+  "ci_coh_to_pop_pct": 29.70790214061187,
+  "ci_coh_ad_max": 9.624984594159967e-05,
+  "ci_pop_ad_max": 0.0009451602424763849,
+  "ci_coh_ad_to_pop_pct": 10.183442089080943,
+  "berry_parity_extinction_ratio": 13391862934826.87,
+  "ci_condon_pol_max": 1.408452527315279e-16,
+  "ac_condon_pol_max": 0.000726161629694204,
+  "dynamical_vs_static_core_L2_pct": 70.53945793025306,
+  "runtime_sec": 458.88
+}
