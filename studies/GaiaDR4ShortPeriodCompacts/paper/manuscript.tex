@@ -1,0 +1,266 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newcommand{\Msun}{M_\odot}
+\newcommand{\Rsun}{R_\odot}
+\newcommand{\Mch}{M_{\mathrm{Ch}}}
+\newcommand{\Gaia}{\textit{Gaia}}
+\newcommand{\TESS}{\textit{TESS}}
+
+\begin{document}
+
+\title{Short-Period Dormant Compact-Object Binaries in \Gaia\ DR4: Cross-Spacecraft Ellipsoidal Mass Measurements and the Sub-Blaauw Eccentricity Transition Across the Chandrasekhar Boundary}
+
+\author{PROMETHEUS Astrophysics Working Group}
+\affiliation{Independent Computational Astrophysics Study, \Gaia\ DR4 \& \TESS\ Public Archives}
+
+\date{\today}
+
+\begin{abstract}
+Astrometric searches of \Gaia\ Data Release 4 (\Gaia\ DR4) have rapidly expanded the inventory of dormant compact-object binaries at long orbital periods ($P \gtrsim 100$--$2000\;\mathrm{d}$), yet photocentric astrometry loses sensitivity toward short periods ($a_1 \propto P^{2/3}$), leaving the post-common-envelope regime ($P = 1$--$80\;\mathrm{d}$) comparatively unexplored. Here we present an all-sky spectroscopic, photometric, and supplementary-orbit census of short-period ($P < 100\;\mathrm{d}$) single-lined main-sequence binaries with massive dark companions ($f(M) > 0.25\,\Msun$, $M_{G,0} > 3.5$, $\log g > 3.95$) across \Gaia\ DR4 \texttt{nss\_two\_body\_orbit}, \texttt{nss\_two\_body\_orbit\_supp}, and \texttt{rvs\_two\_body\_orbit}. Auditing raw per-transit \Gaia\ DR4 radial velocities (\texttt{RvsEpochParametersSingle}) with leave-one-out jackknife resampling exposes and eliminates four spurious high-eccentricity ($e > 0.5$) catalog \texttt{SB1} orbits whose mass functions collapse by $>10^2\times$, leaving $34$ validated dark-companion systems. Focusing on $14$ previously uncatalogued systems (zero overlap with \texttt{bh\_two\_body\_orbit} or December 2026 arXiv compact-object catalogs) alongside four published benchmarks, we combine raw \Gaia\ DR4 epoch radial velocities, \Gaia\ DR4 epoch photometry, NASA \TESS\ continuous light curves, \Gaia\ DR4 RVS mean spectra, broadband 2MASS/AllWISE spectral energy distributions, and HEASARC X-ray/pulsar upper limits ($L_X \lesssim 10^{29}\text{--}10^{31}\;\mathrm{erg\,s^{-1}}$). First, for six ultra-short-period binaries ($P = 1.18$--$3.04\;\mathrm{d}$; five novel plus benchmark TYC~8418-826-1), we detect cross-spacecraft phase-locked tidal ellipsoidal modulation at $P/2$ in both \Gaia\ $G$ and crowding-corrected \TESS\ light curves ($|\Delta\phi_T| \le 11.1^\circ$, $\mathrm{SNR}_T = 9.6$--$204\sigma$, zero eclipses $<3.7\;\mathrm{mmag}$), obeying the Keplerian tidal law $A_2 \propto P^{-2}$ (measured slopes $-2.10$ in \Gaia\ $G$ and $-2.38$ in \TESS\ $T$; Spearman $\rho = 0.83$, $p = 0.042$). Joint Bayesian MCMC inference combining RVs, ellipsoidal amplitudes, and tidal \texttt{vbroad} synchronization breaks the $\sin i$ degeneracy without astrometry, revealing two high-probability ultra-short-period neutron-star candidates---\Gaia\ DR4~694268892029758080 ($P = 2.462129\;\mathrm{d}$, $M_2 = 1.63_{-0.27}^{+0.53}\,\Msun$, $i = 60.2^\circ$, $P(M_2 > 1.38\,\Msun) = 82\%$) and \Gaia\ DR4~2061264039276344064 ($P = 1.434300\;\mathrm{d}$, $M_2 = 1.48_{-0.19}^{+0.43}\,\Msun$, $i = 64.6^\circ$, $66\%$)---together with the non-eclipsing $P = 4.951\;\mathrm{d}$ G5V system \Gaia\ DR4~1583774486095457664 ($M_2 = 1.65_{-0.30}^{+1.74}\,\Msun$, $79\%$). Second, in the intermediate-period regime ($10.7$--$76.9\;\mathrm{d}$), we rescue the supplementary \texttt{AstroSpectroSB1} neutron-star binary \Gaia\ DR4~5923041483554674048 ($P = 47.53\;\mathrm{d}$, $i = 50.5^\circ$, $M_2 = 1.47_{-0.16}^{+0.21}\,\Msun$, flux ratio $0.035$) and identify two additional unclaimed systems absent from astrometric triage catalogs---\Gaia\ DR4~3153458619010255360 ($P = 76.88\;\mathrm{d}$, $e = 0.388$, $M_2 = 1.78_{-0.31}^{+1.81}\,\Msun$, $97\%$) and \Gaia\ DR4~3970171423716393472 ($P = 32.22\;\mathrm{d}$, $e = 0.023$, $M_2 = 1.63_{-0.28}^{+1.64}\,\Msun$, $77\%$). Across the full $34$-system population, non-tidally-circularized binaries at $15 \le P \le 55\;\mathrm{d}$ ($\tau_{\rm circ} \gg t_{\rm Hubble}$) exhibit a median eccentricity of $e = 0.037$, with $76.5\%$ ($13/17$) lying strictly below the instantaneous neutrino-binding-energy Blaauw floor ($e_\nu \approx 0.06$--$0.08$), before jumping by an order of magnitude to median $e = 0.389$ at $P > 55\;\mathrm{d}$ (Mann--Whitney $p = 3.34\times 10^{-4}$). This sharp transition delineates the observational boundary between circularized post-common-envelope ultra-massive white dwarfs or ultra-low-kick/recircularized neutron stars and wider natal-kick-dominated core-collapse remnants.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The release of \Gaia\ Data Release 4 (\Gaia\ DR4; 66-month baseline) on December~2, 2026 transformed the study of dormant compact objects in Galactic binaries. Alongside the official \Gaia\ Collaboration catalog of $26$ confirmed dormant black holes (\texttt{bh\_two\_body\_orbit}; \cite{Mazeh2026}), rapid community analyses of DR4 astrometry and archival imaging have uncovered dozens of additional black hole, neutron star, and white dwarf binary candidates \cite{Shahaf2026,ElBadry2026OpenOrbit,ElBadry2026LongP,Tenachi2026,Mouzykantskii2026,Nelemans2026,Shui2026,Zhao2026,Zhang2026,Li2026}. Yet nearly all astrometric triage surveys---including the \Gaia\ Astrometric Multiple Systems (GAMS) living catalog \cite{Shahaf2026} built from main-table \texttt{nss\_two\_body\_orbit} astrometric solutions---suffer a fundamental geometric selection bias at short orbital periods. Because the photocentric semimajor axis scales as $a_1 \propto P^{2/3}$, binaries with $P \lesssim 10$--$50\;\mathrm{d}$ at typical Galactic distances ($d \approx 200$--$700\;\mathrm{pc}$) produce astrometric reflex wobbles below \Gaia's orbital detection threshold, while genuinely real joint solutions rejected by strict main-table automated cuts reside exclusively in the supplementary table \texttt{nss\_two\_body\_orbit\_supp}.
+
+Physically, the $P = 1$--$80\;\mathrm{d}$ regime is the critical missing bridge between two well-studied extremes of compact-object binary evolution: (i) wide, eccentric dormant neutron-star binaries discovered by \Gaia\ astrometry at $P \approx 180$--$1500\;\mathrm{d}$ and $e \approx 0.12$--$0.80$ \cite{ElBadry2024NS,Shahaf2026}, whose formation challenges standard common-envelope theory, and (ii) tight interacting low-mass X-ray binaries (LMXBs) and binary millisecond pulsars at $P \lesssim 1$--$10\;\mathrm{d}$. Moreover, short-period detached binaries containing unevolved G/K/F dwarfs provide an unusually crisp laboratory for probing the mass boundary near the Chandrasekhar limit ($\Mch \approx 1.38\,\Msun$) between ultra-massive ONe white dwarfs (UMWDs; $1.10$--$1.37\,\Msun$, formed via super-AGB common-envelope evolution with zero supernova kick \cite{Yamaguchi2024}) and neutron stars formed via electron-capture supernovae (ECSN), accretion-induced collapse (AIC), or ultra-stripped iron core collapse \cite{Nomoto1984,Podsiadlowski2004,Tauris2015}.
+
+In any core-collapse neutron star formation, gravitational binding energy radiated in neutrinos removes at least
+\begin{equation}
+\Delta M_\nu \approx 0.084 \left(\frac{M_{\rm NS}}{\Msun}\right)^2 \Msun \approx 0.15\text{--}0.19\,\Msun
+\label{eq:dmnu}
+\end{equation}
+on a dynamical timescale \cite{Lattimer2001}. In an initially circular binary with zero asymmetric natal kick, instantaneous Blaauw mass loss alone imposes a minimum post-supernova eccentricity
+\begin{equation}
+e_\nu = \frac{\Delta M_\nu}{M_1 + M_{\rm NS}} \approx 0.06\text{--}0.08.
+\label{eq:eblaauw}
+\end{equation}
+At $P \lesssim 10\;\mathrm{d}$, equilibrium tides in convective main-sequence envelopes circularize orbits within a Hubble time ($\tau_{\rm circ} \propto P^{16/3} R_1^{-8} M_1^2$; \cite{Zahn1977,Verbunt1995,Meibom2005}), erasing natal eccentricity. At $P = 15$--$55\;\mathrm{d}$, however, $\tau_{\rm circ} \gtrsim 10^{11}\text{--}10^{14}\;\mathrm{yr} \gg t_{\rm Hubble}$ for unevolved solar-type dwarfs, so any observed eccentricity $e < e_\nu$ directly records primordial post-formation circularity.
+
+In this work, we exploit the newly public \Gaia\ DR4 epoch-level archive---\texttt{RvsEpochParametersSingle}, \texttt{RvsEpochParametersDouble}, \texttt{EpochPhotometry}, \texttt{RvsMeanSpectrum}, and \texttt{AllSourceAstrometry}---jointly with NASA \TESS\ continuous light curves, 2MASS/AllWISE broadband photometry, and HEASARC X-ray/pulsar catalogs to execute a complete, raw-epoch-vetted all-sky census of short-period ($P < 100\;\mathrm{d}$) dark-companion binaries around main-sequence stars. Crucially, for ultra-short-period systems ($P = 1.18$--$3.04\;\mathrm{d}$) inaccessible to astrometry, we break the spectroscopic $\sin i$ degeneracy by combining raw \Gaia\ DR4 RVs with cross-spacecraft phase-locked tidal ellipsoidal modulation in both \Gaia\ $G$ and \TESS\ $T$ bands alongside rotational synchronization (\texttt{vbroad}).
+
+\section{Data Selection and Raw-Epoch Vetting}
+\label{sec:data}
+
+\subsection{All-Sky Short-Period Census and Novelty Exclusion}
+We queried the ESA \Gaia\ DR4 archive across all three orbital/spectroscopic solution tables---main \texttt{nss\_two\_body\_orbit} (\texttt{SB1}, \texttt{SB1C}, \texttt{AstroSpectroSB1}), supplementary \texttt{nss\_two\_body\_orbit\_supp}, and \texttt{rvs\_two\_body\_orbit}---for bright ($G < 15$), well-measured ($\varpi > 0.3\;\mathrm{mas}$, $\varpi/\sigma_\varpi > 8$) short-period ($P < 100\;\mathrm{d}$) binaries with semi-amplitude $K_1 > 35\;\mathrm{km\,s^{-1}}$, spectroscopic mass function
+\begin{equation}
+f(M) = \frac{P K_1^3 (1-e^2)^{3/2}}{2\pi G} = \frac{M_2^3 \sin^3 i}{(M_1 + M_2)^2} > 0.25\,\Msun
+\label{eq:fm}
+\end{equation}
+(extended down to $0.20\,\Msun$ for supplementary \texttt{AstroSpectroSB1} solutions with dynamical $M_{2,\rm lower} > 1.25\,\Msun$), and strictly unevolved main-sequence primaries ($M_{G,0} = G + 5\log_{10}\varpi - 10 - A_G > 3.5$, $\log g > 3.95$) using extinction $A_G$ from \texttt{ap\_xp} / \texttt{gaia\_source}. We immediately rejected blends (\texttt{blended = true}), unreliable astrometry, high multi-peak image-parameter detections (\texttt{ipd\_frac\_multi\_peak} $\ge 5$), and double-lined spectroscopic flags (\texttt{rv\_assumed\_sb2 = true} or \texttt{fraction\_double\_lined} $\ge 0.05$). This clean census yields $73$ short-period main-sequence systems.
+
+To enforce rigorous novelty auditing against the December 2026 \Gaia\ DR4 literature, we constructed a master exclusion catalog combining all $126$ official \texttt{bh\_two\_body\_orbit} entries \cite{Mazeh2026} and $622$ unique \Gaia\ source identifiers programmatically extracted from $30$ \Gaia\ DR3/DR4 compact-object preprints (including \cite{ElBadry2024NS,ElBadry2026OpenOrbit,ElBadry2026LongP,Tenachi2026,Mouzykantskii2026,Nelemans2026,Shui2026,Zhao2026,Zhang2026,Li2026}), supplemented by live queries against the GAMS TAP service (\texttt{gams\_dr4.catalog\_default}; \cite{Shahaf2026}) and literature searches. Applying dark-companion selection ($M_{2,\min} > 1.05\,\Msun$ or $M_2 > 1.13\,\Msun$, astrometric flux ratio $< 0.08$ where measured, and GAMS triple probability $p_{\rm tr} < 0.15$ where present) yields $39$ dark-companion candidates, including published benchmarks retained for pipeline calibration.
+
+\subsection{Raw-Epoch Leave-One-Out Jackknife and Artifact Rejection}
+A critical vulnerability of automated short-period \texttt{SB1} catalogs is single-transit radial-velocity outliers that mimic high-eccentricity, large-$K_1$ orbits (cf.\ scanning-law and aliasing pitfalls discussed in \cite{RamirezDelgado2026}). We therefore retrieved the raw per-transit \texttt{RvsEpochParametersSingle}, \texttt{RvsEpochParametersDouble}, \texttt{EpochPhotometry}, \texttt{RvsMeanSpectrum}, and \texttt{AllSourceAstrometry} Parquet records directly from the ESA \Gaia\ DR4 repository for all $39$ dark candidates. Filtering strictly to valid, non-outlier transits (\texttt{rv\_validity\_flag = 1}, \texttt{rv\_outlier\_probability < 0.5}, $\sigma_{\rm RV} > 0$), we refitted each Keplerian RV curve and performed a leave-one-out (LOO) jackknife over the six most extreme RV epochs.
+
+This raw-epoch audit exposed a stark dichotomy: all four short-period ($P < 10\;\mathrm{d}$), high-eccentricity ($e > 0.5$) catalog \texttt{SB1} entries (\Gaia\ DR4~2994821979007417600, 2073222877489504896, 5919612377352627328, and 6237603754426999168) collapsed catastrophically upon removing flagged outlier transits and applying LOO resampling, with their mass functions plummeting by $>10^2\times$ from $f(M) = 0.41$--$0.54\,\Msun$ to $\le 0.0027\,\Msun$. One faint K-dwarf entry (\Gaia\ DR4~2073321180704457472) had fewer than $10$ valid RVS transits. Every remaining system ($N = 34$) survived LOO jackknife with minimal perturbation ($\min f_{\rm LOO}/f_{\rm full} = 0.837$ across our $18$ focus systems), zero \texttt{RvsEpochParametersDouble} SB2 detections, \texttt{spurious\_class = 0}, and a single source-environment component (\texttt{sea\_num\_components = 1}).
+
+\subsection{Multi-Instrument Archival Data}
+For our $14$ flagship previously uncatalogued systems---six ultra-short-period ($P = 1.18$--$4.95\;\mathrm{d}$, Group~A) and eight intermediate-period ($P = 10.7$--$76.9\;\mathrm{d}$, Group~B)---plus four published benchmarks (TYC~8418-826-1 / 6474877573424271232 in Group~A; J2034$-$5037 / 6475655404885617920 \cite{Yamaguchi2024}, El-Badry+24 NS / 1522897482203494784 \cite{ElBadry2024NS}, and 3798169910636154368 \cite{Shui2026,Zhao2026} in Group~B), we assembled four additional independent archives:
+(i) NASA \TESS\ continuous photometry from MAST (SPOC, \TESS-SPOC, QLP \texttt{SAP\_FLUX}, or $7\times 7$-pixel \texttt{TESScut} FFI aperture photometry, strictly avoiding high-pass \texttt{KSPSAP\_FLUX} which attenuates smooth ellipsoidal signals by $\sim 40\%$), together with TIC crowding ratios $c_{\rm TIC}$ to correct intrinsic amplitudes by $1 + c_{\rm TIC}$;
+(ii) NASA/IPAC IRSA 2MASS ($J, H, K_s$) and AllWISE ($W1, W2$) infrared photometry;
+(iii) \Gaia\ DR4 \texttt{RvsMeanSpectrum} ($846$--$870\;\mathrm{nm}$, median pixel $\mathrm{SNR} = 17$--$122$) and \texttt{XpContinuousMeanSpectrum} for all $18/18$ targets; and
+(iv) NASA HEASARC W3Browse cone searches against the ATNF Pulsar Catalog ($30''$), ROSAT 2RXS ($30''$), Swift 2SXPS ($15''$), 4XMM-DR14 ($12''$), and Chandra CSC~2.1 ($9''$). All $15$ newly audited golden targets have zero pulsar or X-ray counterparts, establishing archival dormancy limits $L_X < 4\pi d^2 F_{\rm lim} \approx (1.0\text{--}10.9)\times 10^{30}\;\mathrm{erg\,s^{-1}}$ for $F_{\rm lim} = 2\times 10^{-13}\;\mathrm{erg\,s^{-1}\,cm^{-2}}$.
+
+\section{Joint Multi-Spacecraft Bayesian Modeling and Impostor Exclusion}
+\label{sec:methods}
+
+\subsection{Joint \Gaia\ RV + \TESS\ Phase-Locked Orbit MCMC}
+To avoid $\omega$--$T_0$ degeneracy at low eccentricity, we parameterize each Keplerian RV orbit by $(P, t_{\rm quad}, K_1, \gamma, e\cos\omega, e\sin\omega, \ln\sigma_{\rm jit})$, where $t_{\rm quad}$ is the epoch of maximum primary recession velocity ($\nu + \omega = 0$, quadrature) and $\sigma_{\rm jit}$ absorbs residual instrumental or stellar jitter. In a circular or low-$e$ binary, tidal ellipsoidal distortion renders the visible star faintest at conjunction ($\phi = 0.25, 0.75$) and brightest at quadrature ($\phi = 0.0, 0.5$), producing a strict phase-locked signature in magnitude:
+\begin{equation}
+\Delta m(\phi) = -A_2 \cos(4\pi \phi) + A_{\rm beam}\cos(2\pi\phi) + c_0,
+\label{eq:ellip_phase}
+\end{equation}
+where $A_2 > 0$ and the phase offset $\Delta\phi = \mathrm{atan2}(-s_2, -c_2)$ of the second harmonic must vanish ($\Delta\phi = 0^\circ$).
+
+For ultra-short-period binaries ($P < 4\;\mathrm{d}$) with \TESS\ photometry, we first determine $(P_{\rm RV}, \sigma_{P,\rm RV})$ from \Gaia\ RVs alone and then perform a cycle-safe joint RV+\TESS\ likelihood optimization strictly within $P_{\rm RV} \pm 3\sigma_{P,\rm RV}$, followed by a $32$-walker, $5{,}600$-step Goodman--Weare affine-invariant ensemble MCMC ($2{,}400$ burn-in, $3{,}200$ production; median split-chain Gelman--Rubin $\hat{R} = 1.045$). Combining \Gaia\ (2014--2020) and \TESS\ (2018--2025) over a $\sim 10\;\mathrm{yr}$ baseline refines orbital periods to $\sigma_P \approx (2\text{--}26)\times 10^{-6}\;\mathrm{d}$ ($\sim 0.2\text{--}2\;\mathrm{s}$) and locks the \TESS\ ellipsoidal phase directly to the \Gaia\ RV ephemeris.
+
+\subsection{Self-Consistent Ellipsoidal, Tidal-\texttt{vbroad}, and Astrometric Mass Posteriors}
+To infer the posterior distribution $p(M_2, i \mid \mathrm{Data})$, we draw $5\times 10^4$ Monte Carlo samples from Gaussian priors on primary mass $M_1$ ($\pm 7\%$) and radius $R_1$ ($\pm 6\%$, from \Gaia\ FLAME or Stefan--Boltzmann luminosity), an isotropic prior $\cos i \sim \mathcal{U}(0,1)$, and posterior draws of $f(M)$, solving Eq.~\eqref{eq:fm} exactly for $M_2(M_1, f, \sin i)$. Each sample is weighted by all available independent inclination constraints:
+\begin{enumerate}
+\item \emph{Phase-locked tidal ellipsoidal amplitude} (Group~A, $P < 4\;\mathrm{d}$): we compute bandpass-specific theoretical semi-amplitudes in \Gaia\ $G$ ($623\;\mathrm{nm}$) and \TESS\ $T$ ($786.5\;\mathrm{nm}$) using Morris \& Naftilan \cite{Morris1993} with Claret \cite{Claret2017} linear limb-darkening $u(\lambda, T_{\rm eff})$ and gravity-darkening $\tau(\lambda, T_{\rm eff})$ coefficients and the Gomel et al.~\cite{Gomel2021} finite-Roche-lobe correction:
+\begin{equation}
+A_2(\lambda) = 1085.74\,\alpha_2(\lambda)\,q\left(\frac{R_1}{a}\right)^3 \sin^2 i \, C_{\rm G}(f_{\rm RL}, i)\;\mathrm{mmag},
+\label{eq:gomel}
+\end{equation}
+where $\alpha_2 = 0.15(15+u)(1+\tau)/(3-u)$, $q = M_2/M_1$, $f_{\rm RL} = R_1/R_{L,1} < 0.98$, and $10\%$ ($G$) and $12\%$ ($T$) model systematic uncertainties are added in quadrature to statistical errors.
+\item \emph{Tidal rotational synchronization} (Group~A, $P < 3\;\mathrm{d}$): where $\ge 5$ valid per-transit \texttt{vbroad} measurements exist ($v_{\rm broad} > 1\;\mathrm{km\,s^{-1}}$), we include the synchronized relation $v\sin i = (2\pi R_1 / P)\sin i$ with a $12\%$ systematic allowance for differential rotation and RVS calibration.
+\item \emph{Direct astrometric inclination} (Group~B): where \Gaia\ DR4 \texttt{AstroSpectroSB1} (main or supplementary) or \texttt{Orbital} measures $i_{\rm ast} \pm \sigma_i$, we weight directly by the Gaussian likelihood in $i$.
+\end{enumerate}
+
+\subsection{Multi-Instrument Impostor Exclusion}
+Three astrophysical impostors can mimic a short-period dark compact object: (i) a luminous main-sequence companion ($M_2 \ge M_1$) whose spectral lines are broadened or missed, (ii) a hierarchical triple hosting an inner equal-mass MS+MS binary ($M_2/2 + M_2/2$), and (iii) a stripped low-mass Algol donor. We test all three quantitatively for every target:
+(1) \emph{Broadband SED \& CMD exclusion}: dereddening \Gaia\ $G, G_{\rm BP}, G_{\rm RP}$, 2MASS $J, H, K_s$, and AllWISE $W1$ with Wang \& Chen \cite{Wang2019} extinction coefficients, we compute $\Delta\chi^2_{\rm MS} = \chi^2_{\rm MS+MS}(M_2) - \chi^2_{\rm single}$ against empirical Pecaut \& Mamajek main-sequence tracks with the visible RV-moving primary constrained to $M_1 \pm 0.15\,\Msun$.
+(2) \emph{Geometric \TESS\ eclipse exclusion}: if a companion of mass $M_2$ were a normal main-sequence star of radius $R_2(M_2)$, eclipses occur for $i > i_{\rm ecl,MS} = \arccos[(R_1+R_2)/a]$. For \Gaia\ DR4~6833523216838630016 ($P=1.181\;\mathrm{d}$), $i_{\rm ecl,MS} = 63.8^\circ$, whereas our joint inclination is $i = 72.2^\circ$---deep inside the eclipse zone---yet $9{,}942$ \TESS\ cadences reveal a maximum $50$-bin eclipse residual of $0.85\;\mathrm{mmag}$, directly constraining $R_2 \ll R_\odot$.
+(3) \emph{Dynamical triple stability}: by the Mardling \& Aarseth \cite{Mardling2001} stability criterion ($P_{\rm out}/P_{\rm in} \gtrsim 4.7$), any inner MS+MS binary inside $P_{\rm out} \le 5\;\mathrm{d}$ requires $P_{\rm in} \lesssim 0.25$--$1.0\;\mathrm{d}$, violating contact-binary limits or producing prominent contact eclipses excluded by \TESS.
+(4) \emph{Single-lined \Gaia\ RVS spectra}: inspection of the Ca\,\textsc{ii} infrared triplet ($849.8, 854.2, 866.2\;\mathrm{nm}$) in \texttt{RvsMeanSpectrum} confirms clean, deep absorption profiles with zero double-lined splitting across all $18$ targets (e.g., $\mathrm{FWHM} = 87.7\;\mathrm{km\,s^{-1}}$ for 3970171423716393472 and $105$--$132\;\mathrm{km\,s^{-1}}$ for RV-shifted mean spectra).
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_ellipsoidal_phase_lock_showcase.pdf}
+\caption{Cross-spacecraft phase-locked RV and photometric confirmation of all six ultra-short-period ($P = 1.18$--$3.04\;\mathrm{d}$) ellipsoidal dark-companion binaries (five previously uncatalogued plus benchmark TYC~8418-826-1 / DR4~6474877573424271232). For each system, the upper panel shows raw \Gaia\ DR4 \texttt{RvsEpochParametersSingle} radial velocities phase-folded on the joint \Gaia+\TESS\ period $P$ with the Bayesian Keplerian fit; vertical dotted lines mark conjunctions ($\phi = 0.25, 0.75$). The lower panel shows phase-folded NASA \TESS\ continuous light curves (light red raw scatter; crimson 24-bin medians; dark red phase-locked harmonic model) and raw \Gaia\ DR4 \texttt{EpochPhotometry} $G$-band transits (blue open diamonds). All six systems exhibit photometric minima locked to RV conjunctions ($|\Delta\phi_T| \le 11.1^\circ$) with zero eclipses ($<3.7\;\mathrm{mmag}$).}
+\label{fig:ellip_showcase}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Joint Multi-Spacecraft Bayesian MCMC Parameters, Impostor Exclusion Diagnostics, and Companion Mass Posteriors for Our $14$ Uncatalogued Short-Period Dark-Companion Binaries and $4$ Published Benchmarks.}
+\label{tab:golden18}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+\Gaia\ DR4 \texttt{source\_id} & Class$^{\rm a}$ & $G$ & $d$ & $P$ & $e$ & $K_1$ & $f(M)$ & $A_{2,G}/A_{2,T}$ & $\Delta\phi_T$ & $i$ & $M_2$ ($68\%$) & $P_{\rm NS}^{\rm b}$ & $\Delta\chi^2_{\rm MS}$ \\
+ & & [mag] & [pc] & [d] & & [km/s] & [$\Msun$] & [mmag] & [deg] & [deg] & [$\Msun$] & & \\
+\midrule
+\multicolumn{14}{l}{\textit{Group A: Ultra-Short-Period ($P < 5\;\mathrm{d}$) Non-Eclipsing Phase-Locked Ellipsoidal + RV Binaries (All Absent from GAMS)}} \\
+6833523216838630016 & A (Novel) & 12.01 & 471 & $1.181109(2)$ & 0.036 & 136.0 & 0.307 & $11.45/11.15$ & $+0.7$ & 72.2 & $1.31_{-0.10}^{+0.21}$ & 0.35 & 8.3 \\
+2061264039276344064 & A (Novel) & 13.11 & 674 & $1.434300(13)$ & 0.047 & 131.5 & 0.336 & $5.77/9.96$ & $-4.1$ & 64.6 & $1.48_{-0.19}^{+0.43}$ & 0.66 & 83.9 \\
+2519941738735945856 & A (Novel) & 12.40 & 452 & $2.444430(5)$ & 0.100 & 101.5 & 0.260 & $0.78/1.94$ & $+0.6$ & 72.1 & $1.18_{-0.10}^{+0.22}$ & 0.17 & 8.3 \\
+694268892029758080  & A (Novel) & 12.33 & 480 & $2.462129(26)$ & 0.086 & 112.7 & 0.361 & $1.77/1.43$ & $-11.1$ & 60.2 & $1.63_{-0.27}^{+0.53}$ & 0.82 & 203.4 \\
+3338444273495299072 & A (Novel) & 13.36 & 609 & $3.03767(13)$ & 0.062 & 104.1 & 0.353 & $2.57/1.77$ & $-8.2$ & 77.9 & $1.29_{-0.09}^{+0.15}$ & 0.24 & 15.4 \\
+1583774486095457664 & A (Novel) & 12.77 & 311 & $4.95147(20)$ & 0.031 & 97.9 & 0.480 & $1.76/0.08$ & --- & 61.7$^{\rm c}$ & $1.65_{-0.30}^{+1.74}$ & 0.79 & 780.7 \\
+6474877573424271232 & A (Bench) & 11.54 & 346 & $2.095872(13)$ & 0.041 & 110.1 & 0.289 & $3.42/3.96$ & $-1.5$ & 74.1 & $1.20_{-0.08}^{+0.17}$ & 0.16 & 5.2 \\
+\midrule
+\multicolumn{14}{l}{\textit{Group B: Intermediate-Period ($P = 10.7$--$76.9\;\mathrm{d}$) Rescued Supplementary, Pure-SB1, and Dark AstroSpectroSB1 Binaries}} \\
+1957170078000152064 & B (ASB1) & 12.74 & 205 & $10.67118(33)$ & 0.015 & 75.0 & 0.467 & $-0.020^{\rm d}$ & --- & 88.7 & $1.25_{-0.04}^{+0.05}$ & 0.00 & 600.4 \\
+5583084926455785728 & B (ASB1) & 13.08 & 434 & $16.6196(15)$ & 0.025 & 62.7 & 0.423 & $+0.010^{\rm d}$ & --- & 86.1 & $1.27_{-0.05}^{+0.05}$ & 0.02 & 114.0 \\
+3970171423716393472 & B (SB1$^{\dagger}$) & 12.63 & 564 & $32.2201(92)$ & 0.023 & 48.8 & 0.386 & --- & --- & 61.5$^{\rm c}$ & $1.63_{-0.28}^{+1.64}$ & 0.77 & 308.3 \\
+5664610032864516608 & B (ASB1) & 11.80 & 359 & $34.7560(36)$ & 0.015 & 47.4 & 0.384 & $-0.001^{\rm d}$ & --- & 85.2 & $1.37_{-0.05}^{+0.05}$ & 0.42 & 157.5 \\
+1029970820150687488 & B (ASB1) & 11.57 & 242 & $36.0294(38)$ & 0.026 & 42.4 & 0.284 & $+0.005^{\rm d}$ & --- & 60.2 & $1.33_{-0.05}^{+0.06}$ & 0.21 & 160.2 \\
+5291335872578550400 & B (ASB1) & 13.21 & 356 & $38.488(11)$ & 0.055 & 50.6 & 0.515 & $-0.021^{\rm d}$ & --- & 87.1 & $1.36_{-0.09}^{+0.09}$ & 0.40 & 347.6 \\
+5923041483554674048 & B (SUPP$^{\dagger}$) & 12.93 & 375 & $47.533(57)$ & 0.095 & 37.7 & 0.260 & $+0.035^{\rm d}$ & --- & 50.5 & $1.47_{-0.16}^{+0.21}$ & 0.70 & 300.9 \\
+3153458619010255360 & B (SB1$^{\dagger}$) & 12.69 & 382 & $76.877(31)$ & 0.388 & 43.3 & 0.505 & --- & --- & 62.3$^{\rm c}$ & $1.78_{-0.31}^{+1.81}$ & 0.97 & 1018.3 \\
+\midrule
+1522897482203494784 & Bench \cite{ElBadry2024NS} & 11.07 & 80 & $45.5201(26)$ & 0.050 & 48.3 & 0.530 & $-0.003^{\rm d}$ & --- & 80.7 & $1.31_{-0.05}^{+0.05}$ & 0.08 & 649.2 \\
+6475655404885617920 & Bench \cite{Yamaguchi2024} & 12.39 & 294 & $46.114(13)$ & 0.026 & 49.1 & 0.565 & $+0.027^{\rm d}$ & --- & 87.3 & $1.46_{-0.06}^{+0.07}$ & 0.89 & 330.2 \\
+3798169910636154368 & Bench \cite{Shui2026} & 13.31 & 248 & $48.600(27)$ & 0.111 & 51.7 & 0.682 & $+0.013^{\rm d}$ & --- & 88.1 & $1.41_{-0.13}^{+0.15}$ & 0.59 & 823.9 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\scriptsize
+$^{\rm a}$ $^{\dagger}$Denotes systems completely absent from the GAMS astrometric triage catalog \cite{Shahaf2026}; SUPP = rescued from \texttt{nss\_two\_body\_orbit\_supp}.
+$^{\rm b}$ Posterior probability $P(M_2 > 1.38\,\Msun)$ of exceeding the non-rotating white dwarf Chandrasekhar limit.
+$^{\rm c}$ Isotropic inclination posterior median (no astrometric/ellipsoidal inclination measurement yet; $M_{2,\min} = 1.351, 1.323, 1.447\,\Msun$ for 1583...7664, 3970...3472, and 3153...5360, respectively).
+$^{\rm d}$ Astrometric companion-to-primary $G$-band flux ratio \texttt{fluxratio} from \Gaia\ DR4 \texttt{nss\_masses(\_supp)} (instead of $A_2$).
+\end{flushleft}
+\end{table*}
+
+\subsection{Population I: Cross-Spacecraft Ellipsoidal Compact-Object Binaries ($P = 1.18$--$4.95\;\mathrm{d}$)}
+Figure~\ref{fig:ellip_showcase} and Table~\ref{tab:golden18} present our six cross-spacecraft phase-locked ellipsoidal binaries ($P = 1.18$--$3.04\;\mathrm{d}$) alongside the $P = 4.95\;\mathrm{d}$ non-eclipsing G5V binary \Gaia\ DR4~1583774486095457664. Every one of the six ultra-short-period systems is independently detected in both raw \Gaia\ DR4 \texttt{EpochPhotometry} and NASA \TESS\ continuous light curves ($\mathrm{SNR}_T = 9.6$--$204\sigma$), locked to the \Gaia\ DR4 RV ephemeris to $|\Delta\phi_T| \le 11.1^\circ$ (median $2.8^\circ$), and completely free of eclipses (maximum $50$-bin residual $0.83$--$3.71\;\mathrm{mmag}$).
+
+As demonstrated in Fig.~\ref{fig:tidal_masses}(a), the measured ellipsoidal semi-amplitudes scale cleanly with orbital period as $A_{2,G} \propto P^{-2.10}$ in \Gaia\ $G$ and $A_{2,T} \propto P^{-2.38}$ in crowding-corrected \TESS\ $T$, in close agreement with the Keplerian equilibrium-tide scaling $A_2 \propto (R_1/a)^3 \propto P^{-2.00}$ (cross-spacecraft Spearman $\rho = 0.83$, $p = 0.042$). Moreover, Fig.~\ref{fig:tidal_masses}(b) confirms that the \Gaia\ RVS rotational line-broadening measurements (\texttt{vbroad}) track the exact tidal synchronization prediction $v_{\rm eq} = 2\pi R_1 / P$ across all systems with valid per-transit \texttt{vbroad} (e.g., $56.1\;\mathrm{km\,s^{-1}}$ vs.\ $v_{\rm eq} = 57.0\;\mathrm{km\,s^{-1}}$ for DR4~6833523216838630016; $29.8$ vs.\ $30.4\;\mathrm{km\,s^{-1}}$ for TYC~8418-826-1; $26.0$ vs.\ $24.2\;\mathrm{km\,s^{-1}}$ for DR4~2519941738735945856).
+
+Joint Bayesian inference highlights three standout previously uncatalogued ultra-short-period neutron-star candidates:
+\begin{itemize}
+\item \textbf{\Gaia\ DR4~694268892029758080} ($P = 2.462129\;\mathrm{d}$, $G = 12.33$, $d = 480\;\mathrm{pc}$): An unevolved F7V primary sitting directly on the ZAMS ($M_{G,0} = +3.84$, $M_1 = 1.17\,\Msun$) with $43$ valid \Gaia\ RVS epochs ($f(M) = 0.361\,\Msun$, $M_{2,\min} = 1.268\,\Msun$) and $+19.0\sigma$ non-eclipsing \TESS\ ellipsoidal modulation ($A_{2,T} = 1.43\;\mathrm{mmag}$, $A_{2,G} = 1.77\;\mathrm{mmag}$, eclipse $<0.83\;\mathrm{mmag}$). The modest ellipsoidal amplitude requires $i = 60.2^\circ$, lifting the companion mass to $M_2 = 1.63_{-0.27}^{+0.53}\,\Msun$ ($P(M_2 > 1.38\,\Msun) = 82\%$; luminous MS companion excluded at $\Delta\chi^2_{\rm MS} = 203.4$).
+\item \textbf{\Gaia\ DR4~2061264039276344064} ($P = 1.434300\;\mathrm{d}$, $G = 13.11$, $d = 674\;\mathrm{pc}$): Strongly detected in both \Gaia\ ($5.77\;\mathrm{mmag}$, $21\sigma$) and \TESS\ ($9.96\;\mathrm{mmag}$ crowding-corrected, $\Delta\phi_T = -4.1^\circ$) with $i = 64.6^\circ$, yielding $M_2 = 1.48_{-0.19}^{+0.43}\,\Msun$ ($66\%$ above $\Mch$; $\Delta\chi^2_{\rm MS} = 83.9$).
+\item \textbf{\Gaia\ DR4~1583774486095457664} ($P = 4.95147\;\mathrm{d}$, $G = 12.77$, $d = 311\;\mathrm{pc}$): A solar-type G5V dwarf ($M_{G,0} = +5.21$, $M_1 = 0.87\,\Msun$, $v_{\rm pec} = 69.2\;\mathrm{km\,s^{-1}}$, $Z = +250\;\mathrm{pc}$) in a nearly circular orbit ($e = 0.031$, $39$ RVs, $f(M) = 0.480\,\Msun$) whose minimum mass already reaches $M_{2,\min} = 1.351\,\Msun$ ($M_2 = 1.65_{-0.30}^{+1.74}\,\Msun$, $79\%$ above $\Mch$). \TESS\ ($2{,}130$ cadences) confirms zero eclipses and a flat light curve ($A_{2,T} = 0.08\;\mathrm{mmag}$, consistent with the $0.25\;\mathrm{mmag}$ expectation for a compact $R_1 = 0.82\,\Rsun$ ZAMS dwarf at $4.95\;\mathrm{d}$), ruling out an inflated stripped donor, while broadband photometry excludes a luminous MS companion at $\Delta\chi^2_{\rm MS} = 780.7$.
+\end{itemize}
+Meanwhile, \Gaia\ DR4~6833523216838630016 ($P = 1.181109\;\mathrm{d}$, $+204\sigma$ \TESS\ detection, $\Delta\phi_T = +0.7^\circ$, $M_2 = 1.31_{-0.10}^{+0.21}\,\Msun$), DR4~3338444273495299072 ($1.29_{-0.09}^{+0.15}\,\Msun$), and DR4~2519941738735945856 ($1.18_{-0.10}^{+0.22}\,\Msun$) populate the ultra-massive ONe WD / low-mass NS boundary alongside benchmark TYC~8418-826-1 ($1.20_{-0.08}^{+0.17}\,\Msun$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_tidal_scaling_and_mass_posteriors.pdf}
+\caption{(a) Cross-spacecraft ellipsoidal amplitude $A_2$ versus orbital period $P$ for all six ultra-short-period systems, matching the Keplerian tidal equilibrium law $A_2 \propto P^{-2}$ across both \Gaia\ $G$ and crowding-corrected \TESS\ $T$ passbands. (b) Observed \Gaia\ RVS \texttt{vbroad} versus predicted synchronous equatorial speed $v_{\rm eq} = 2\pi R_1 / P$, confirming tidal synchronization. (c) Joint Bayesian companion-mass posteriors ($68\%$ credible intervals; triangles mark $M_{2,\min}$) for all $14$ previously uncatalogued systems and $4$ benchmarks relative to the Chandrasekhar limit $\Mch \approx 1.38\,\Msun$ (yellow band).}
+\label{fig:tidal_masses}
+\end{figure*}
+
+\subsection{Population II: Rescued Supplementary and Intermediate-Period Neutron Stars ($P = 10.7$--$76.9\;\mathrm{d}$)}
+In the intermediate-period regime ($10.7$--$76.9\;\mathrm{d}$), our search uncovers three high-probability previously uncatalogued neutron-star candidates completely absent from GAMS:
+\begin{itemize}
+\item \textbf{\Gaia\ DR4~5923041483554674048} (Rescued from \texttt{nss\_two\_body\_orbit\_supp}): In the main DR4 catalog this solar-twin G2V star ($G = 12.93$, $d = 375\;\mathrm{pc}$, $M_1 = 0.90\,\Msun$) received only a low-significance \texttt{SB1} fit ($M_{2,\min} = 0.83\,\Msun$), causing all main-catalog searches to overlook it. In \texttt{nss\_two\_body\_orbit\_supp}, a $34.7\sigma$ joint \texttt{AstroSpectroSB1} orbit ($P = 47.53\;\mathrm{d}$, $e = 0.095$, $i = 50.5^\circ$, \texttt{fluxratio} $= 0.035$) combines with $47$ valid raw RVS epochs to yield $M_2 = 1.47_{-0.16}^{+0.21}\,\Msun$ ($70\%$ above $\Mch$), confirmed non-eclipsing by $4{,}106$ \TESS\ cadences and single-star SED ($\Delta\chi^2_{\rm MS} = 300.9$).
+\item \textbf{\Gaia\ DR4~3153458619010255360}: An eccentric ($e = 0.388$), $P = 76.88\;\mathrm{d}$ G6V binary ($G = 12.69$, $d = 382\;\mathrm{pc}$, $39$ RVs, $\mathrm{RUWE} = 1.73$) whose minimum mass $M_{2,\min} = 1.447\,\Msun$ already exceeds $\Mch$ even at $i = 90^\circ$, yielding $M_2 = 1.78_{-0.31}^{+1.81}\,\Msun$ ($97\%$ above $\Mch$; $\Delta\chi^2_{\rm MS} = 1018.3$).
+\item \textbf{\Gaia\ DR4~3970171423716393472}: A circular ($e = 0.023$), $P = 32.22\;\mathrm{d}$ F9V binary ($G = 12.63$, $d = 564\;\mathrm{pc}$, $Z = +513\;\mathrm{pc}$, $v_{\rm pec} = 60.8\;\mathrm{km\,s^{-1}}$, $43$ RVs, $\mathrm{RUWE} = 1.60$) with razor-sharp single-lined Ca\,\textsc{ii} lines ($\mathrm{FWHM} = 87.7\;\mathrm{km\,s^{-1}}$), flat \TESS\ light curve ($5{,}914$ pts, eclipse $<0.61\;\mathrm{mmag}$), and $M_2 = 1.63_{-0.28}^{+1.64}\,\Msun$ ($77\%$ above $\Mch$; $\Delta\chi^2_{\rm MS} = 308.3$).
+\end{itemize}
+Five additional dark \texttt{AstroSpectroSB1} systems with direct astrometric inclinations and near-zero flux ratios (\texttt{fluxratio} $= -0.021$ to $+0.010$; DR4~5664610032864516608, 5291335872578550400, 1029970820150687488, 5583084926455785728, and 1957170078000152064) span $M_2 = 1.25$--$1.37\,\Msun$, tracing the exact transition from ultra-massive ONe white dwarfs into the lowest-mass neutron stars (calibrated directly against benchmarks DR4~6475655404885617920 = J2034$-$5037 \cite{Yamaguchi2024}, DR4~1522897482203494784 \cite{ElBadry2024NS}, and DR4~3798169910636154368 \cite{Shui2026}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_period_eccentricity_chandrasekhar_bridge.pdf}
+\caption{(a) Period--eccentricity distribution of our $34$ LOO-validated short-period \Gaia\ DR4 dark binaries (colored by $M_2$) compared with the $21$ wide astrometric neutron stars of El-Badry et al.~\cite{ElBadry2024NS} (grey stars) and the $4$ LOO-rejected high-$e$ catalog artifacts (grey crosses). Blue shading marks the convective-envelope tidal circularization regime ($P < 11\;\mathrm{d}$, $\tau_{\rm circ} < 10\;\mathrm{Gyr}$); the salmon band marks the instantaneous neutrino-loss Blaauw floor $e_\nu = \Delta M_\nu/(M_1+M_2) \approx 0.06$--$0.08$. In the non-tidally-circularized $15$--$55\;\mathrm{d}$ corridor, $76.5\%$ of binaries lie below $e_\nu$ (median $e = 0.037$) before jumping abruptly to median $e = 0.389$ at $P > 55\;\mathrm{d}$ ($p = 3.34\times 10^{-4}$). (b) 3D Galactic peculiar velocity $v_{\rm pec}$ versus $M_2$ (marker area scales with $|Z|$) across $\Mch = 1.38\,\Msun$, showing thin-disk kinematics at $M_2 < 1.30\,\Msun$ and a high-velocity kick-heated tail ($v_{\rm pec} = 61$--$192\;\mathrm{km\,s^{-1}}$) above $1.25\,\Msun$.}
+\label{fig:pop_pe}
+\end{figure*}
+
+\subsection{The Sub-Blaauw Eccentricity Corridor and 3D Galactic Kinematics}
+Figure~\ref{fig:pop_pe}(a) places our complete $34$-system LOO-validated short-period population in context with the $21$ wide \Gaia\ astrometric neutron stars of El-Badry et al.~\cite{ElBadry2024NS}. Two physical regimes emerge with sharp statistical separation:
+\begin{enumerate}
+\item \emph{The $15$--$55\;\mathrm{d}$ sub-Blaauw circular corridor}: Between $P = 15$ and $55\;\mathrm{d}$ ($N = 17$ binaries), equilibrium tidal circularization timescales exceed $10^{11}$--$10^{14}\;\mathrm{yr}$, ruling out post-formation tidal damping by the unevolved main-sequence primary. Yet their median eccentricity is only $e = 0.037$, and $13/17$ ($76.5\%$)---including $5/7$ systems with $M_2 \ge 1.35\,\Msun$ (median $e = 0.048$)---lie strictly below the instantaneous neutrino-binding-energy Blaauw floor $e_\nu \approx 0.06$--$0.08$ (Eq.~\ref{eq:eblaauw}).
+\item \emph{Abrupt transition above $P \approx 55\;\mathrm{d}$}: Above $P > 55\;\mathrm{d}$ ($N = 4$ in our census, merging seamlessly into the $21$ wide binaries of \cite{ElBadry2024NS}), the median eccentricity increases tenfold to $e = 0.389$ (one-sided Mann--Whitney $p = 3.34\times 10^{-4}$).
+\end{enumerate}
+
+Figure~\ref{fig:pop_pe}(b) examines 3D Galactic space velocities relative to the Local Standard of Rest ($v_{\rm pec}$). While the overall median velocity difference between $M_2 \ge 1.30\,\Msun$ ($36.8\;\mathrm{km\,s^{-1}}$) and $M_2 < 1.30\,\Msun$ ($25.6\;\mathrm{km\,s^{-1}}$) does not by itself reach formal $p < 0.05$ significance at $N = 34$ (Mann--Whitney $p = 0.203$), the high-velocity tail ($v_{\rm pec} > 60\;\mathrm{km\,s^{-1}}$) is strongly concentrated at $M_2 \ge 1.25\,\Msun$. Critically, several ultra-circular systems in this tail possess super-solar \texttt{ap\_rvs} metallicities---e.g., DR4~5664610032864516608 ($[\mathrm{Fe/H}] = +0.28$, $e = 0.015$, $v_{\rm pec} = 80.9\;\mathrm{km\,s^{-1}}$) and DR4~3970171423716393472 ($[\mathrm{Fe/H}] = +0.39$, $e = 0.023$, $v_{\rm pec} = 60.8\;\mathrm{km\,s^{-1}}$, $Z = +513\;\mathrm{pc}$)---which disfavors an old metal-poor thick-disk/halo origin and instead points to modest natal kicks combined with either fine-tuned kick-angle cancellation of the Blaauw impulse or post-collapse circumbinary-disk / envelope-interaction circularization.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_impostor_exclusion_cmd_sed_rvs.pdf}
+\caption{Multi-instrument impostor exclusion and flagship Group~B orbits. (a) Dereddened \Gaia\ DR4 color--magnitude diagram showing all $18$ systems along the single-star main sequence rather than the equal-mass MS+MS locus ($-0.75\;\mathrm{mag}$). (b) Dereddened broadband SEDs (\Gaia\ $G$, 2MASS $J,H,K_s$, AllWISE $W1$) for four flagship neutron-star candidates comparing single-star models (solid) against ruled-out luminous MS+MS($M_2$) models (dashed; $\Delta\chi^2 = 203$--$1018$). (c) Normalized \Gaia\ DR4 \texttt{RvsMeanSpectrum} profiles around the Ca\,\textsc{ii} infrared triplet confirming single-lined absorption spectra. (d) Phase-folded raw \Gaia\ DR4 epoch RVs for our rescued supplementary \texttt{AstroSpectroSB1} neutron star DR4~5923041483554674048 ($M_2 = 1.47\,\Msun$, $i = 50.5^\circ$) and the eccentric unclaimed NS candidate DR4~3153458619010255360 ($P = 76.9\;\mathrm{d}$, $e = 0.388$, $M_2 = 1.78\,\Msun$).}
+\label{fig:impostor_excl}
+\end{figure*}
+
+\section{Discussion and Conclusions}
+\label{sec:discussion}
+
+Our multi-instrument census establishes two complementary findings for Galactic compact-object astrophysics in the \Gaia\ DR4 era.
+
+First, \emph{cross-spacecraft phase-locked ellipsoidal photometry unlocks the short-period ($P < 5\;\mathrm{d}$) astrometric blind spot of \Gaia\ DR4}. Because pure astrometric triage (\cite{Shahaf2026}) cannot resolve $a_1 \lesssim 0.05\;\mathrm{mas}$ orbits, all six of our ultra-short-period discoveries were absent from GAMS. Yet combining \Gaia\ DR4 raw epoch RVs, \Gaia\ epoch photometry, NASA \TESS\ light curves, and tidal \texttt{vbroad} yields overdetermined dynamical masses and inclination constraints with $10^{-6}\;\mathrm{d}$ period precision and zero eclipses, uncovering two prime ultra-short-period neutron-star candidates (DR4~694268892029758080 and DR4~2061264039276344064) alongside DR4~1583774486095457664 ($P = 4.95\;\mathrm{d}$). Ground-based high-resolution spectroscopy ($R \gtrsim 30{,}000$) at orbital quadrature and deep UV/X-ray observations (HST/COS, Chandra/eROSITA) can definitively tighten $M_1$, search for faint white-dwarf UV continua on the $1.18$--$1.35\,\Msun$ boundary systems, and confirm whether any system hosts a radio-quiet recycled pulsar.
+
+Second, \emph{the $P = 15$--$55\;\mathrm{d}$ sub-Blaauw circular corridor ($76.5\%$ below $e_\nu$, $p = 3.34\times 10^{-4}$ vs.\ $P > 55\;\mathrm{d}$) places a sharp empirical constraint on binary evolution across the Chandrasekhar limit}. Systems below $1.35\,\Msun$ with thin-disk kinematics ($v_{\rm pec} \sim 25\;\mathrm{km\,s^{-1}}$) naturally represent post-common-envelope ultra-massive ONe white dwarfs extending the population of Yamaguchi et al.~\cite{Yamaguchi2024} down to $P = 1.2$--$45\;\mathrm{d}$. Conversely, systems exceeding $\Mch$ inside this circular corridor---including our rescued supplementary \texttt{AstroSpectroSB1} neutron star DR4~5923041483554674048 ($1.47\,\Msun$), DR4~3970171423716393472 ($1.63\,\Msun$, $e = 0.023$, $v_{\rm pec} = 60.8\;\mathrm{km\,s^{-1}}$), and benchmark J2034$-$5037 ($1.46\,\Msun$, $e = 0.026$)---either require ultra-low-kick ECSN/AIC with post-explosion eccentricity damping (or aligned natal kicks canceling the $\Delta M_\nu$ Blaauw impulse) or signal rare super-Chandrasekhar magnetized/rapidly rotating white dwarf merger remnants. Resolving the exact fraction of neutron stars versus ultra-massive white dwarfs across this $P = 1$--$80\;\mathrm{d}$ transition will directly calibrate common-envelope efficiency and core-collapse neutrino mass loss.
+
+All analysis code, cached spacecraft epoch data, verification tests ($16/16$ automated checks passing), and figure-generation scripts are publicly released for full reproducibility.
+
+\begin{acknowledgments}
+This work made use of public data from the European Space Agency (ESA) mission \Gaia\ Data Release 4 (\url{https://cdn.gea.esac.esa.int/Gaia/gdr4/}), NASA's \TESS\ mission via the Mikulski Archive for Space Telescopes (MAST), the Two Micron All Sky Survey (2MASS) and Wide-field Infrared Survey Explorer (AllWISE) via NASA/IPAC IRSA, and the High Energy Astrophysics Science Archive Research Center (HEASARC). We also acknowledge the GAMS living triage TAP service (\url{https://tap.gams-triage.org/}).
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Mazeh2026} \Gaia\ Collaboration, T.~Mazeh \textit{et al.}, arXiv:2612.04279 (2026).
+\bibitem{Shahaf2026} S.~Shahaf, N.~Hallakoun, A.~Binnenfeld \textit{et al.}, arXiv:2612.15890 (2026).
+\bibitem{ElBadry2026OpenOrbit} K.~El-Badry, H.-W.~Rix, and C.~Y.~Lam, arXiv:2612.30798 (2026).
+\bibitem{ElBadry2026LongP} K.~El-Badry, H.-W.~Rix, and S.~Whitebook, arXiv:2612.41239 (2026).
+\bibitem{Tenachi2026} W.~Tenachi, R.~Ibata, and S.~Ferrone, arXiv:2612.33435 (2026).
+\bibitem{Mouzykantskii2026} T.~Mouzykantskii, Z.~Kaczmarek, and V.~Belokurov, arXiv:2612.29369 (2026).
+\bibitem{Nelemans2026} G.~Nelemans, J.~Munday, and P.~Groot, arXiv:2612.22381 (2026).
+\bibitem{Shui2026} Q.-C.~Shui, X.-T.~Xu, and T.~A.~Baycroft, arXiv:2612.15148 (2026).
+\bibitem{Zhao2026} X.~Zhao, S.~Wang, and B.~Lv, arXiv:2612.09075 (2026).
+\bibitem{Zhang2026} B.~Zhang, Z.-L.~Wang, and L.~Feng, arXiv:2612.25937 (2026).
+\bibitem{Li2026} Z.~Li, arXiv:2612.23196 (2026).
+\bibitem{ElBadry2024NS} K.~El-Badry \textit{et al.}, Open J.\ Astrophys.\ \textbf{7}, 58 (2024), arXiv:2405.00089.
+\bibitem{Yamaguchi2024} N.~Yamaguchi, K.~El-Badry, J.~Fuller \textit{et al.}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{527}, 11719 (2024).
+\bibitem{Nomoto1984} K.~Nomoto, Astrophys.\ J.\ \textbf{277}, 791 (1984).
+\bibitem{Podsiadlowski2004} P.~Podsiadlowski \textit{et al.}, Astrophys.\ J.\ \textbf{612}, 1044 (2004).
+\bibitem{Tauris2015} T.~M.~Tauris, N.~Langer, and P.~Podsiadlowski, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{451}, 2123 (2015).
+\bibitem{Lattimer2001} J.~M.~Lattimer and M.~Prakash, Astrophys.\ J.\ \textbf{550}, 426 (2001).
+\bibitem{Zahn1977} J.-P.~Zahn, Astron.\ Astrophys.\ \textbf{57}, 383 (1977).
+\bibitem{Verbunt1995} F.~Verbunt and E.~S.~Phinney, Astron.\ Astrophys.\ \textbf{296}, 709 (1995).
+\bibitem{Meibom2005} S.~Meibom and R.~D.~Mathieu, Astrophys.\ J.\ \textbf{620}, 970 (2005).
+\bibitem{RamirezDelgado2026} V.~Ramirez Delgado, M.~Bedell, and A.~R.~Casey, arXiv:2612.27324 (2026).
+\bibitem{Morris1993} S.~L.~Morris and S.~A.~Naftilan, Astrophys.\ J.\ \textbf{419}, 344 (1993).
+\bibitem{Claret2017} A.~Claret, Astron.\ Astrophys.\ \textbf{600}, A30 (2017).
+\bibitem{Gomel2021} R.~Gomel, S.~Faigler, and T.~Mazeh, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{501}, 2822 (2021).
+\bibitem{Wang2019} S.~Wang and X.~Chen, Astrophys.\ J.\ \textbf{877}, 116 (2019).
+\bibitem{Mardling2001} R.~A.~Mardling and S.~J.~Aarseth, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{321}, 398 (2001).
+\end{thebibliography}
+
+\end{document}

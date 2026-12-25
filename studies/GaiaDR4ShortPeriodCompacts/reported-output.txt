@@ -1,0 +1,18 @@
+[PASS] 01_novelty_zero_bhoi_arx_overlap               | N_novel=14, BHOI_hits=0, arXiv_hits=0 (checked 126+622 IDs)
+[PASS] 02_raw_gaia_epoch_rvs_present                  | 18/18 cached; min valid RVS epochs=26, median=39
+[PASS] 03_zero_rvs_double_lined_sb2                   | total SB2 flags across all 18 raw RVS files=0
+[PASS] 04_zero_astrometric_spurious_or_blend          | max spurious_class=0, max sea_num_components=1
+[PASS] 05_loo_rejects_4_high_e_sb1_artifacts          | 4/4 bogus high-e SB1s dropped to loo_fm_min <= 0.0027 M_sun
+[PASS] 06_loo_invariance_golden18                     | min LOO f(M)/f(M)_full = 0.837 across all 18 systems
+[PASS] 07_cross_spacecraft_ellipsoidal_phase_lock     | 6/6 systems locked: max |dphi_T|=11.1 deg, min TESS SNR=9.6 sigma
+[PASS] 08_zero_tess_eclipses_group_a                  | max 50-bin TESS eclipse residual across Group A = 3.71 mmag (< 0.4%)
+[PASS] 09_keplerian_tidal_scaling_law                 | Gaia slope=-2.10, TESS slope=-2.38 (theory -2.00), Spearman rho=0.83
+[PASS] 10_broadband_sed_excludes_ms_companion         | 18/18 positive: min dchi2=5.2, median=252.1, max=1018.3
+[PASS] 11_gaia_dr4_rvs_and_xp_spectra_cached          | RVS mean spectra=18/18, XP spectra=18/18
+[PASS] 12_zero_pulsar_and_xray_counterparts           | ATNF=0, ROSAT_2RXS=0, Swift_2SXPS=0 across 15/15 golden targets
+[PASS] 13_complete_3d_galactic_kinematics             | v_pec & Z_pc computed for 18/18 systems (median=36.0 km/s)
+[PASS] 14_sub_blaauw_eccentricity_transition          | 15-55 d: 76.5% < e_nu (med e=0.037) vs >55 d med e=0.389, p=3.34e-04
+[PASS] 15_all_4_publication_figures_present           | 4/4 PDF+PNG figures verified
+[PASS] 16_zero_hardcoded_local_paths_in_src           | 0 hardcoded paths in src/
+
+=== VERIFICATION COMPLETE: 16/16 PASS ===
