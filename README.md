@@ -14,10 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These thirteen studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These fourteen studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
+| [Black hole spin directions](studies/BlackHoleSpinSigns/README.md) | Posterior analysis | For two mergers, 36.82% to 47.15% of draws with negative effective spin have one positive and one negative spin projection. |
 | [Short-period dormant compact-object binaries in Gaia DR4](studies/GaiaDR4ShortPeriodCompacts/README.md) | Multi-spacecraft archive & MCMC | Raw-epoch LOO vetting across Gaia DR4 + NASA TESS + 2MASS/AllWISE + HEASARC removes 4/4 spurious high-$e$ short-period `SB1` artifacts and yields 34 validated dark binaries (14 novel unclaimed targets + 4 benchmarks). Six ultra-short systems ($1.18\text{--}3.04\;\mathrm{d}$, all absent from GAMS) exhibit cross-spacecraft phase-locked ellipsoidal waves ($\max|\Delta\phi_T|=11.1^\circ$, zero eclipses, $A_2\propto P^{-2}$ across Gaia $G$ and TESS $T$); includes rescued `nss_two_body_orbit_supp` NS candidate `5923041483554674048` ($1.47\,M_\odot$) and a sub-Blaauw eccentricity corridor ($15\text{--}55\;\mathrm{d}$: $76.5\% < e_\nu$, med $e=0.037$ vs. $0.389$ at $P>55\;\mathrm{d}$, $p=3.34\times 10^{-4}$). |
 | [Eight paired gravitational-wave alerts](studies/PairedSkyAlerts/README.md) | Cross-event test | At 4 deg², six events improved under all four later maps, below the required seven. At 40 deg², all eight improved. |
 | [Four square degrees after a gravitational wave](studies/AlertSkyCoverage/README.md) | Single-event replay | At fixed area, expected coverage in four later maps was below 0.21% for the 24-second alert and 67.75% to 89.99% for the five-minute alert. |
