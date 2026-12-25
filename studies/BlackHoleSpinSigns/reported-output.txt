@@ -1,0 +1,84 @@
+=== 1. INPUT INTEGRITY & COMPLETENESS AUDIT ===
+file=signs.txt bytes=2163 expected_bytes=2163
+sha256=9add81a2286329187115a711196efe484b2c5d9cf9afaadeb3ef040ca80cf3d0
+sha256_match=True
+groups=9 total_posterior_rows=164795 all_row_sums_exact=True
+=== 2. JOINT QUADRANT COUNTS & 1/3 THRESHOLD TEST (PRIMARY FIRST, THEN ROBUSTNESS) ===
+[PRIMARY] GW250813_021200 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | ref | N=20000 | N_neg=19693 (0.9847) | mp=6582 (0.3342) pm=2382 (0.1210) mm=10729 (0.5448) pp=0 zx=0 unphys=0 | N_opp=8964 (0.455187) | 3N_opp-N_neg=+7199 [cons=+7199,lib=+7199] | flip_buf=2399 | post_odds=0.8355 vs_prior_odds=1.0000 | P(s1<0)=0.8732 P(s2<0)=0.6603 P(s1<0|m)=0.8790 P(s2<0|m)=0.6658 | PASS
+[PRIMARY] GW250813_021200 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | inf | N=20000 | N_neg=19694 (0.9847) | mp=6488 (0.3294) pm=2797 (0.1420) mm=10409 (0.5285) pp=0 zx=0 unphys=0 | N_opp=9285 (0.471463) | 3N_opp-N_neg=+8161 [cons=+8161,lib=+8161] | flip_buf=2720 | post_odds=0.8920 vs_prior_odds=1.0000 | P(s1<0)=0.8522 P(s2<0)=0.6655 P(s1<0|m)=0.8580 P(s2<0|m)=0.6706 | PASS
+[PRIMARY] GW250818_020858 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | ref | N=18039 | N_neg=16765 (0.9294) | mp=4422 (0.2638) pm=2356 (0.1405) mm=9987 (0.5957) pp=0 zx=0 unphys=0 | N_opp=6778 (0.404295) | 3N_opp-N_neg=+3569 [cons=+3569,lib=+3569] | flip_buf=1189 | post_odds=0.6787 vs_prior_odds=1.0000 | P(s1<0)=0.8271 P(s2<0)=0.7069 P(s1<0|m)=0.8595 P(s2<0|m)=0.7362 | PASS
+[PRIMARY] GW250818_020858 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | inf | N=18039 | N_neg=16765 (0.9294) | mp=4403 (0.2626) pm=2343 (0.1398) mm=10019 (0.5976) pp=0 zx=0 unphys=0 | N_opp=6746 (0.402386) | 3N_opp-N_neg=+3473 [cons=+3473,lib=+3473] | flip_buf=1157 | post_odds=0.6733 vs_prior_odds=1.0000 | P(s1<0)=0.8276 P(s2<0)=0.7080 P(s1<0|m)=0.8602 P(s2<0|m)=0.7374 | PASS
+[ROBUST] GW250813_021200 | C00:IMRPhenomXPNR:Bilby | ref | N=17820 | N_neg=17731 (0.9950) | mp=5534 (0.3121) pm=1420 (0.0801) mm=10777 (0.6078) pp=0 zx=0 unphys=0 | N_opp=6954 (0.392194) | 3N_opp-N_neg=+3131 [cons=+3131,lib=+3131] | flip_buf=1043 | post_odds=0.6453 vs_prior_odds=1.0000 | P(s1<0)=0.9183 P(s2<0)=0.6855 P(s1<0|m)=0.9199 P(s2<0|m)=0.6879 | PASS
+[ROBUST] GW250813_021200 | C00:IMRPhenomXPNR:Bilby | inf | N=17820 | N_neg=17732 (0.9951) | mp=5419 (0.3056) pm=1601 (0.0903) mm=10712 (0.6041) pp=0 zx=0 unphys=0 | N_opp=7020 (0.395894) | 3N_opp-N_neg=+3328 [cons=+3328,lib=+3328] | flip_buf=1109 | post_odds=0.6553 vs_prior_odds=1.0000 | P(s1<0)=0.9084 P(s2<0)=0.6920 P(s1<0|m)=0.9097 P(s2<0|m)=0.6944 | PASS
+[ROBUST] GW250813_021200 | C00:NRSur7dq4:Bilby | ref | N=17948 | N_neg=17787 (0.9910) | mp=4621 (0.2598) pm=2741 (0.1541) mm=10425 (0.5861) pp=0 zx=0 unphys=0 | N_opp=7362 (0.413898) | 3N_opp-N_neg=+4299 [cons=+4299,lib=+4299] | flip_buf=1433 | post_odds=0.7062 vs_prior_odds=1.0000 | P(s1<0)=0.8429 P(s2<0)=0.7365 P(s1<0|m)=0.8459 P(s2<0|m)=0.7402 | PASS
+[ROBUST] GW250813_021200 | C00:NRSur7dq4:Bilby | inf | N=17948 | N_neg=17788 (0.9911) | mp=4664 (0.2622) pm=2652 (0.1491) mm=10472 (0.5887) pp=0 zx=0 unphys=0 | N_opp=7316 (0.411289) | 3N_opp-N_neg=+4160 [cons=+4160,lib=+4160] | flip_buf=1386 | post_odds=0.6986 vs_prior_odds=1.0000 | P(s1<0)=0.8483 P(s2<0)=0.7340 P(s1<0|m)=0.8509 P(s2<0|m)=0.7378 | PASS
+[ROBUST] GW250813_021200 | C00:SEOBNRv5PHM:Bilby | ref | N=17836 | N_neg=17725 (0.9938) | mp=5066 (0.2858) pm=2143 (0.1209) mm=10516 (0.5933) pp=0 zx=0 unphys=0 | N_opp=7209 (0.406714) | 3N_opp-N_neg=+3902 [cons=+3902,lib=+3902] | flip_buf=1300 | post_odds=0.6855 vs_prior_odds=1.0000 | P(s1<0)=0.8762 P(s2<0)=0.7119 P(s1<0|m)=0.8791 P(s2<0|m)=0.7142 | PASS
+[ROBUST] GW250813_021200 | C00:SEOBNRv5PHM:Bilby | inf | N=17836 | N_neg=17725 (0.9938) | mp=5128 (0.2893) pm=2125 (0.1199) mm=10472 (0.5908) pp=0 zx=0 unphys=0 | N_opp=7253 (0.409196) | 3N_opp-N_neg=+4034 [cons=+4034,lib=+4034] | flip_buf=1344 | post_odds=0.6926 vs_prior_odds=1.0000 | P(s1<0)=0.8774 P(s2<0)=0.7083 P(s1<0|m)=0.8801 P(s2<0|m)=0.7107 | PASS
+[ROBUST] GW250813_021200 | C00:SEOBNRv5PHM:RIFT | ref | N=17394 | N_neg=17279 (0.9934) | mp=4946 (0.2862) pm=2398 (0.1388) mm=9935 (0.5750) pp=0 zx=0 unphys=0 | N_opp=7344 (0.425025) | 3N_opp-N_neg=+4753 [cons=+4753,lib=+4753] | flip_buf=1584 | post_odds=0.7392 vs_prior_odds=1.0000 | P(s1<0)=0.8589 P(s2<0)=0.7109 P(s1<0|m)=0.8612 P(s2<0|m)=0.7138 | PASS
+[ROBUST] GW250813_021200 | C00:SEOBNRv5PHM:RIFT | inf | N=17394 | N_neg=17279 (0.9934) | mp=5106 (0.2955) pm=2295 (0.1328) mm=9878 (0.5717) pp=0 zx=0 unphys=0 | N_opp=7401 (0.428323) | 3N_opp-N_neg=+4924 [cons=+4924,lib=+4924] | flip_buf=1641 | post_odds=0.7492 vs_prior_odds=1.0000 | P(s1<0)=0.8643 P(s2<0)=0.7021 P(s1<0|m)=0.8672 P(s2<0|m)=0.7045 | PASS
+[ROBUST] GW250818_020858 | C00:IMRPhenomXPNR:Bilby | ref | N=17393 | N_neg=16420 (0.9441) | mp=4169 (0.2539) pm=1999 (0.1217) mm=10252 (0.6244) pp=0 zx=0 unphys=0 | N_opp=6168 (0.375639) | 3N_opp-N_neg=+2084 [cons=+2084,lib=+2084] | flip_buf=694 | post_odds=0.6016 vs_prior_odds=1.0000 | P(s1<0)=0.8525 P(s2<0)=0.7193 P(s1<0|m)=0.8783 P(s2<0|m)=0.7461 | PASS
+[ROBUST] GW250818_020858 | C00:IMRPhenomXPNR:Bilby | inf | N=17393 | N_neg=16422 (0.9442) | mp=4226 (0.2573) pm=1977 (0.1204) mm=10219 (0.6223) pp=0 zx=0 unphys=0 | N_opp=6203 (0.377725) | 3N_opp-N_neg=+2187 [cons=+2187,lib=+2187] | flip_buf=729 | post_odds=0.6070 vs_prior_odds=1.0000 | P(s1<0)=0.8536 P(s2<0)=0.7163 P(s1<0|m)=0.8796 P(s2<0|m)=0.7427 | PASS
+[ROBUST] GW250818_020858 | C00:SEOBNRv5PHM:Bilby | ref | N=18365 | N_neg=17073 (0.9296) | mp=3946 (0.2311) pm=2343 (0.1372) mm=10784 (0.6316) pp=0 zx=0 unphys=0 | N_opp=6289 (0.368359) | 3N_opp-N_neg=+1794 [cons=+1794,lib=+1794] | flip_buf=598 | post_odds=0.5832 vs_prior_odds=1.0000 | P(s1<0)=0.8320 P(s2<0)=0.7325 P(s1<0|m)=0.8628 P(s2<0|m)=0.7689 | PASS
+[ROBUST] GW250818_020858 | C00:SEOBNRv5PHM:Bilby | inf | N=18365 | N_neg=17073 (0.9296) | mp=3959 (0.2319) pm=2327 (0.1363) mm=10787 (0.6318) pp=0 zx=0 unphys=0 | N_opp=6286 (0.368184) | 3N_opp-N_neg=+1785 [cons=+1785,lib=+1785] | flip_buf=595 | post_odds=0.5827 vs_prior_odds=1.0000 | P(s1<0)=0.8330 P(s2<0)=0.7313 P(s1<0|m)=0.8637 P(s2<0|m)=0.7681 | PASS
+[ROBUST] GW250818_020858 | C00:SEOBNRv5PHM:RIFT | ref | N=20000 | N_neg=18400 (0.9200) | mp=4700 (0.2554) pm=2548 (0.1385) mm=11152 (0.6061) pp=0 zx=0 unphys=0 | N_opp=7248 (0.393913) | 3N_opp-N_neg=+3344 [cons=+3344,lib=+3344] | flip_buf=1114 | post_odds=0.6499 vs_prior_odds=1.0000 | P(s1<0)=0.8232 P(s2<0)=0.7078 P(s1<0|m)=0.8615 P(s2<0|m)=0.7446 | PASS
+[ROBUST] GW250818_020858 | C00:SEOBNRv5PHM:RIFT | inf | N=20000 | N_neg=18401 (0.9201) | mp=4706 (0.2557) pm=2598 (0.1412) mm=11097 (0.6031) pp=0 zx=0 unphys=0 | N_opp=7304 (0.396935) | 3N_opp-N_neg=+3511 [cons=+3511,lib=+3511] | flip_buf=1170 | post_odds=0.6582 vs_prior_odds=1.0000 | P(s1<0)=0.8206 P(s2<0)=0.7077 P(s1<0|m)=0.8588 P(s2<0|m)=0.7443 | PASS
+GLOBAL_VERDICT=PASS_ALL_18_GROUPS
+STRONGEST_COUNTEREXAMPLE=GW250818_020858 | C00:SEOBNRv5PHM:Bilby | inf | N_opp/N_neg=6286/17073 (0.368184) | 3N_opp-N_neg=+1785 | flips_to_fail=596
+EVENT_MIN[GW250813_021200]=C00:IMRPhenomXPNR:Bilby | ref | N_opp/N_neg=6954/17731 (0.392194) | 3N_opp-N_neg=+3131
+EVENT_MIN[GW250818_020858]=C00:SEOBNRv5PHM:Bilby | inf | N_opp/N_neg=6286/17073 (0.368184) | 3*N_opp-N_neg=+1785
+=== 3. PAIRED TRANSITION AUDIT (REF -> INFINITY ON BOTH-NEGATIVE ROWS) ===
+GW250813_021200 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | chi_flip(m->nonm=0,nonm->m=1,pats=pmpmmp:1) | both_neg=19693 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=5283,pm=129,mm=1170) | pm->(mp=125,pm=1384,mm=873) | mm->(mp=1079,pm=1284,mm=8366)
+
+⚬ comp_sign_chg=4660/19693 (0.236632) [s1_only=2157,s2_only=2249,both=254] | mm->opp=2363 opp->mm=2043 net=+320
+GW250818_020858 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | chi_flip(m->nonm=0,nonm->m=0,pats=none) | both_neg=16765 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=4093,pm=4,mm=325) | pm->(mp=6,pm=2099,mm=251) | mm->(mp=304,pm=240,mm=9443)
+
+⚬ comp_sign_chg=1130/16765 (0.067402) [s1_only=491,s2_only=629,both=10] | mm->opp=544 opp->mm=576 net=-32
+GW250813_021200 | C00:IMRPhenomXPNR:Bilby | chi_flip(m->nonm=0,nonm->m=1,pats=pmpmmp:1) | both_neg=17731 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=4430,pm=67,mm=1037) | pm->(mp=81,pm=738,mm=601) | mm->(mp=907,pm=796,mm=9074)
+
+⚬ comp_sign_chg=3489/17731 (0.196774) [s1_only=1397,s2_only=1944,both=148] | mm->opp=1703 opp->mm=1638 net=+65
+GW250813_021200 | C00:NRSur7dq4:Bilby | chi_flip(m->nonm=0,nonm->m=1,pats=pmpmpm:1) | both_neg=17787 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=3696,pm=65,mm=860) | pm->(mp=120,pm=1543,mm=1078) | mm->(mp=848,pm=1043,mm=8534)
+
+⚬ comp_sign_chg=4014/17787 (0.225670) [s1_only=2121,s2_only=1708,both=185] | mm->opp=1891 opp->mm=1938 net=-47
+GW250813_021200 | C00:SEOBNRv5PHM:Bilby | chi_flip(m->nonm=0,nonm->m=0,pats=none) | both_neg=17725 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=4048,pm=41,mm=977) | pm->(mp=88,pm=1119,mm=936) | mm->(mp=992,pm=965,mm=8559)
+
+⚬ comp_sign_chg=3999/17725 (0.225614) [s1_only=1901,s2_only=1969,both=129] | mm->opp=1957 opp->mm=1913 net=+44
+GW250813_021200 | C00:SEOBNRv5PHM:RIFT | chi_flip(m->nonm=0,nonm->m=0,pats=none) | both_neg=17279 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=4213,pm=45,mm=688) | pm->(mp=75,pm=1324,mm=999) | mm->(mp=818,pm=926,mm=8191)
+
+⚬ comp_sign_chg=3551/17279 (0.205510) [s1_only=1925,s2_only=1506,both=120] | mm->opp=1744 opp->mm=1687 net=+57
+GW250818_020858 | C00:IMRPhenomXPNR:Bilby | chi_flip(m->nonm=0,nonm->m=2,pats=pmpmmp:2) | both_neg=16420 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=3888,pm=7,mm=274) | pm->(mp=4,pm=1753,mm=242) | mm->(mp=332,pm=217,mm=9703)
+
+⚬ comp_sign_chg=1076/16420 (0.065530) [s1_only=459,s2_only=606,both=11] | mm->opp=549 opp->mm=516 net=+33
+GW250818_020858 | C00:SEOBNRv5PHM:Bilby | chi_flip(m->nonm=1,nonm->m=1,pats=mmppmp:1,pmpmmp:1) | both_neg=17072 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=3688,pm=2,mm=255) | pm->(mp=5,pm=2095,mm=243) | mm->(mp=265,pm=230,mm=10289)
+
+⚬ comp_sign_chg=1000/17072 (0.058575) [s1_only=473,s2_only=520,both=7] | mm->opp=495 opp->mm=498 net=-3
+GW250818_020858 | C00:SEOBNRv5PHM:RIFT | chi_flip(m->nonm=0,nonm->m=1,pats=pmpmmp:1) | both_neg=18400 bound_pp=0
+
+⚬ 3x3[ref->inf]: mp->(mp=4385,pm=7,mm=308) | pm->(mp=4,pm=2282,mm=262) | mm->(mp=316,pm=309,mm=10527)
+
+⚬ comp_sign_chg=1206/18400 (0.065543) [s1_only=571,s2_only=624,both=11] | mm->opp=625 opp->mm=570 net=+55
+MAX_ROW_SIGN_CHANGE=GW250813_021200 | C00:IMRPhenomXPHM-SpinTaylor:Bilby | 4660/19693 (0.236632)
+MOST_NEGATIVE_NET_SHIFT=GW250813_021200 | C00:NRSur7dq4:Bilby | net=-47 (mm->opp=1891,opp->mm=1938)
+=== 4. SYMMETRIC ISOTROPIC PRIOR BENCHMARK (CONDITIONAL ON CHI_EFF < 0) ===
+Exact distribution-free prior: P_prior(opp | chi_eff<0) = 1/2 = 0.500000, Odds_prior = 1.0000
+
+⚬ equal_mass_q=1.0000: P_prior(mp|m)=0.250000 P_prior(pm|m)=0.250000 P_prior(s1<0|m)=0.750000 P_prior(s2<0|m)=0.750000
+
+⚬ GW250813_q=28.8/34.2: P_prior(mp|m)=0.271384 P_prior(pm|m)=0.228616 P_prior(s1<0|m)=0.771384 P_prior(s2<0|m)=0.728616
+
+⚬ GW250818_q=9.1/18.6: P_prior(mp|m)=0.333969 P_prior(pm|m)=0.166031 P_prior(s1<0|m)=0.833969 P_prior(s2<0|m)=0.666031
