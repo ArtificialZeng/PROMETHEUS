@@ -4,6 +4,8 @@
 
 **For GW250830_102418, which part of the sky would each alert have put first?** Take the highest-density 4 square degrees from each alert and score that region against four later catalog maps. The region chosen from the alert issued about 24 seconds after the event contained **less than 0.21%** of the probability in each later map, in expectation. For the alert issued about five minutes after the event, the range was **67.75% to 89.99%**.
 
+A [follow-up on eight other events](../PairedSkyAlerts/README.md) excluded this case. At 4 deg², six events improved under all four maps, below the required seven.
+
 ![Coverage of four later sky maps at a fixed area of 4 square degrees. The first map falls below 1% in expectation. Both subsequent maps exceed 67%.](skymaps.svg)
 
 The [GWTC-6.0 paper](https://arxiv.org/abs/2612.23563) reported a 90% localization area of about 3 square degrees for this event. That describes a later analysis. The replay asks what information was available **at the time of each alert**.

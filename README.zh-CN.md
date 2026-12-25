@@ -14,10 +14,11 @@
 
 ## 公开数据研究
 
-十一项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+十二项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
 
 |研究|结论类型|主要结果|
 |---|---|---|
+| [八次引力波事件的双初报](studies/PairedSkyAlerts/README.zh-CN.md) | 跨事件检验 | 固定 4 平方度时，六例在四份事后图上均有改善，未达到七例的要求。扩大到 40 平方度，八例均改善。 |
 | [引力波警报的四平方度](studies/AlertSkyCoverage/README.zh-CN.md) | 单个事件回顾 | 在同一面积下，约 24 秒首报对四份事后图的期望覆盖均低于 0.21%，约五分钟的第二张图为 67.75% 至 89.99%。 |
 | [二维 TMD 谱可辨识性与 $G_1$–$G_2$ 能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 解析定理、$G_1$–$G_2$ 基准与配对实验数据 | 证明非对称并峰 $(\Delta/g_1)^2 = r^3/(2r+1)$、四次方 $D_{\mathrm{KL}}=\frac{1}{16}(\Delta/g)^4$（$N^{-1/4}$ 克拉默–拉奥界）与最小三元组（$\mathrm{rank}\,J=1\to 2\to 3$）；严格守恒 Karlsson–Stefanucci $G_1$–$G_2$ 通过零泵浦与层选择消融（$t_\perp=0\to 1.4\times 10^{-26}\%$）；配对真实 $\mathrm{Au/WSe}_2$ tr-ARPES+FED 显示 $141\;\mathrm{fs}$ 展宽峰 vs. $1188\;\mathrm{fs}$ 晶格 MSD；原始 $\mathrm{MoS}_2$ FED 显示 $9.8\times$ $K/\Gamma$ 选择性；二维模型采用参数化紧束缚顶点。 |
 | [DAMA 到 ANAIS 的反冲谱转移](studies/RecoilTransfer/README.zh-CN.md) | 条件估计 | 报告最小值约 6.72，门槛 4.6。源码摘要有差异，待复现。 |

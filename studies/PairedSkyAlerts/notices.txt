@@ -1,0 +1,9 @@
+id event sid issuedUTC_A file_A issuedUTC_B file_B
+1 GW250830_032709 S250830m 2025-08-30T03:27:32Z amplfi.multiorder.fits,0 2025-08-30T03:32:08Z bayestar.multiorder.fits,0
+2 GW250901_185941 S250901cb 2025-09-01T19:00:06Z amplfi.multiorder.fits,0 2025-09-01T19:04:41Z bayestar.multiorder.fits,0
+3 GW250904_102208 S250904br 2025-09-04T10:22:35Z amplfi.multiorder.fits,0 2025-09-04T10:27:11Z bayestar.multiorder.fits,1
+4 GW251018_152547 S251018bi 2025-10-18T15:26:11Z amplfi.multiorder.fits,0 2025-10-18T15:30:48Z bayestar.multiorder.fits,0
+5 GW251021_032215 S251021u 2025-10-21T03:22:41Z amplfi.multiorder.fits,0 2025-10-21T03:27:15Z bayestar.multiorder.fits,0
+6 GW251103_220526 S251103f 2025-11-03T22:05:47Z amplfi.multiorder.fits,0 2025-11-03T22:10:22Z bayestar.multiorder.fits,0
+7 GW251116_232221 S251116en 2025-11-16T23:22:47Z amplfi.multiorder.fits,0 2025-11-16T23:27:21Z bayestar.multiorder.fits,0
+8 GW251117_213833 S251117dq 2025-11-17T21:38:53Z amplfi.multiorder.fits,0 2025-11-17T21:43:27Z bayestar.multiorder.fits,0
