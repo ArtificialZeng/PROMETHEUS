@@ -1,0 +1,24 @@
+[CHECK 1] Exact vs Ehrenfest Peierls-SSH operator diff = 3.553e-15 eV (PASS < 1e-14)
+[CHECK 2] 2H-MoTe2 Gamma_v [0.4-1.5 ps] power laws:
+          |dE(n)| = (9.22) * n^(0.475 +/- 0.068) meV
+          dG(n)   = (1.82) * n^(1.502 +/- 0.159) meV
+          D(n)    = (0.192) * n^(1.032 +/- 0.174), chi2/dof=0.64, n_c=4.95e13 cm^-2
+          z(beta_G > beta_E) = +5.93 sigma
+[CHECK 3] Ultra-late control [1.5-4.0 ps] Run 5: dG = +22.6 meV (+10.2 sigma)
+[CHECK 4] Td-MoTe2 Gamma [0.25-1.5 ps]: dG=+10.1 meV (+5.4 sig), D=19.4x
+          Au/WSe2 K_v1   [0.15-1.5 ps]: dG=+23.5 meV (+12.5 sig)
+          1T-TiSe2 shadow [-0.62,-0.26]: -4.01% (-3.4 sig), MDC dk_r=-0.0109 (-3.8 sig)
+          MoS2 FED (t=50 fs): unscreened/screened peak dT ratio = 10.49x
+[CHECK 5] Exact Peierls Krylov (A0=0.05, resonant 1.785 eV, n_ph=56):
+          Exact <x>/x0=+0.303, rms/rms0=0.810, P(x<0)=55.4%, dE=3.88e-07 eV
+          Ehrenfest X/X0=+0.563, min=+0.151, dE=7.64e-05 eV
+[CHECK 6] 2D 1T'->1T WS2 3-level TD-G1-G2: max trace err = 1.69e-14 (PASS < 1e-13)
+          Causal order @ A0=0.085: L2 dtau = +32.0 fs vs L3 dtau = -18.0 fs
+          Band-selective hw=2.30 eV: L1 X_min=+0.587 (stalls) vs L3 X_min=-0.708 (tau_el=64 fs)
+[CHECK 7] Type-II MoS2/WS2 (E0=0.12): L1 CT=1.6% (dG=0.0) vs L3 CT=73.4% (tau=24 fs, dG=+41.8 meV, tr=1.1e-14)
+[CHECK 8] Regenerating all 4 publication figures from data/*.json...
+  Saved fig1_experimental_dissipative_dominance.png & .pdf
+  Saved fig2_exact_quantum_vs_ehrenfest_peierls.png & .pdf
+  Saved fig3_ws2_1tp_to_1t_3levels.png & .pdf
+  Saved fig4_vdw_interlayer_and_universal_collapse.png & .pdf
+[ALL CHECKS PASSED]

@@ -1,0 +1,122 @@
+{
+  "4632480": {
+    "doi": "10.5281/zenodo.4632481",
+    "title": "Time- and angle-resolved photoemission spectroscopy (trARPES) data of Td-MoTe2 across an ultrafast dynamical Lifshitz transition",
+    "files": [
+      {
+        "key": "thumbnail.png",
+        "size_mb": 1.07,
+        "url": "https://zenodo.org/api/records/4632481/files/thumbnail.png/content",
+        "checksum": "md5:817e66b16fb5edc2d56680a969dd8a67"
+      },
+      {
+        "key": "201905_MoTe2.nxs",
+        "size_mb": 232.84,
+        "url": "https://zenodo.org/api/records/4632481/files/201905_MoTe2.nxs/content",
+        "checksum": "md5:ae3bc025435163276912b1a74386362e"
+      }
+    ]
+  },
+  "17813602": {
+    "doi": "10.5281/zenodo.17813602",
+    "title": "Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics",
+    "files": [
+      {
+        "key": "data for zenodo.zip",
+        "size_mb": 427.63,
+        "url": "https://zenodo.org/api/records/17813602/files/data%20for%20zenodo.zip/content",
+        "checksum": "md5:cbb1c425b9c431b4186944573932dda6"
+      }
+    ]
+  },
+  "15791674": {
+    "doi": "10.5281/zenodo.15791674",
+    "title": "Ultrafast Nonequilibrium Enhancement of Electron-Phonon Interaction in 2H-MoTe2",
+    "files": [
+      {
+        "key": "Zenodo.tar.xz",
+        "size_mb": 985.42,
+        "url": "https://zenodo.org/api/records/15791674/files/Zenodo.tar.xz/content",
+        "checksum": "md5:1a6a6b2ffd36464a592501ecec507c56"
+      }
+    ]
+  },
+  "7441232": {
+    "doi": "10.5281/zenodo.7441232",
+    "title": "Time and momentum resolved characterization of hybrid plasmonic heterostructure Au/WSe2",
+    "files": [
+      {
+        "key": "TEM.zip",
+        "size_mb": 20.79,
+        "url": "https://zenodo.org/api/records/7441232/files/TEM.zip/content",
+        "checksum": "md5:566d615a36fd7a2d7ec1af78f69874c7"
+      },
+      {
+        "key": "Optical_Absorbance.zip",
+        "size_mb": 2.11,
+        "url": "https://zenodo.org/api/records/7441232/files/Optical_Absorbance.zip/content",
+        "checksum": "md5:110496af3d15fe053530dd0ac9a9957b"
+      },
+      {
+        "key": "FED.zip",
+        "size_mb": 1859.42,
+        "url": "https://zenodo.org/api/records/7441232/files/FED.zip/content",
+        "checksum": "md5:4fcc6aef284f2dee2fb20633ba943971"
+      },
+      {
+        "key": "trARPES.zip",
+        "size_mb": 380.2,
+        "url": "https://zenodo.org/api/records/7441232/files/trARPES.zip/content",
+        "checksum": "md5:30c59625d82025a259959bfa05f14fe4"
+      }
+    ]
+  },
+  "14971881": {
+    "doi": "10.5281/zenodo.14971881",
+    "title": "Femtosecond electron diffraction and theoretical study of phonon dynamics in bulk MoS2 crystal",
+    "files": [
+      {
+        "key": "simulated_diffuse_scattering.tar.gz",
+        "size_mb": 44.53,
+        "url": "https://zenodo.org/api/records/14971881/files/simulated_diffuse_scattering.tar.gz/content",
+        "checksum": "md5:61cf7afd24191a0570a8bdf1c3e78977"
+      },
+      {
+        "key": "nonthermal_phonon_temperature.tar.gz",
+        "size_mb": 320.31,
+        "url": "https://zenodo.org/api/records/14971881/files/nonthermal_phonon_temperature.tar.gz/content",
+        "checksum": "md5:eeec81c18a5dfeded16cb9cf61fcabcb"
+      },
+      {
+        "key": "description_of_simulation.txt",
+        "size_mb": 0.0,
+        "url": "https://zenodo.org/api/records/14971881/files/description_of_simulation.txt/content",
+        "checksum": "md5:31b79f45147ffe8cb778cc65cb480cf4"
+      },
+      {
+        "key": "measurement_1_metadata.txt",
+        "size_mb": 0.0,
+        "url": "https://zenodo.org/api/records/14971881/files/measurement_1_metadata.txt/content",
+        "checksum": "md5:d130a602bb09e5081d44602cd6595a5e"
+      },
+      {
+        "key": "measurement_1.hdf5",
+        "size_mb": 1639.32,
+        "url": "https://zenodo.org/api/records/14971881/files/measurement_1.hdf5/content",
+        "checksum": "md5:db2c73acb45428cdd8bcd640570eb5e3"
+      }
+    ]
+  },
+  "15221633": {
+    "doi": "10.5281/zenodo.15221633",
+    "title": "Floquet-Bloch Valleytronics in 2H-WSe$_2$",
+    "files": [
+      {
+        "key": "Floquet_Bloch_Valleytronics.zip",
+        "size_mb": 1500.05,
+        "url": "https://zenodo.org/api/records/15221633/files/Floquet_Bloch_Valleytronics.zip/content",
+        "checksum": "md5:0084fafc2e49c71d6775d2c1f32d6261"
+      }
+    ]
+  }
+}

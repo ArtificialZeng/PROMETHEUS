@@ -14,10 +14,11 @@
 
 ## 公开数据研究
 
-九项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+十项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
 
 |研究|结论类型|主要结果|
 |---|---|---|
+| [二维 TMD 非厄米能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 实证标度律与模型基准 | 跨五套 32 GB 公开 `tr-ARPES`/`FED` 数据，`2H-MoTe₂` 呈现 $\Delta\Gamma/|\Delta E| \propto n^{1.032}$ 并在 $4.95\times 10^{13}\,\mathrm{cm}^{-2}$ 跨越 1（$+5.93\sigma$；1.5–4.0 ps 仍 $+10.2\sigma$）；精确 Peierls 基准与二维 `TD-G₁-G₂` 揭示 Ehrenfest 遗漏的波包分叉与因果反转，二维 `WS₂` 数值依赖有效模型。 |
 | [DAMA 到 ANAIS 的反冲谱转移](studies/RecoilTransfer/README.zh-CN.md) | 条件估计 | 报告最小值约 6.72，门槛 4.6。源码摘要有差异，待复现。 |
 | [W 玻色子质量与质子结构](studies/WMassMixture/README.zh-CN.md) | 条件界 | 其余跨实验误差不相关时，报告最小差距为 3.196 个合成标准差。源码校验值有差异，待复现。 |
 | [碘化钠年调制](studies/AnnualModulation/README.zh-CN.md) | 有条件的数值估计 | 三组实验共用可见能谱时，报告的反向分量下限为每天每公斤约 0.097 次。源码摘要不符，待独立复核。 |
