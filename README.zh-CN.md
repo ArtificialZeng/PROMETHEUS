@@ -14,10 +14,11 @@
 
 ## 公开数据研究
 
-十二项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+十三项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
 
 |研究|结论类型|主要结果|
 |---|---|---|
+| [Gaia DR4 短周期休眠致密星双星普查](studies/GaiaDR4ShortPeriodCompacts/README.zh-CN.md) | 跨航天器公开档案与联合贝叶斯推断 | 联合 Gaia DR4 原始单历元 RV/测光/RVS 光谱、NASA TESS、2MASS/AllWISE 与 HEASARC 开展全天核验：LOO 剔除 4/4 例高偏心率短周期 `SB1` 假阳性，确证 34 例短周期暗双星（含 14 例未认领新发现与 4 例基准）；6 例超短周期双星（$1.18\text{--}3.04\;\mathrm{d}$，均未收入 GAMS）在 Gaia 与 TESS 呈现严格锁相椭球变光（$\max|\Delta\phi_T|=11.1^\circ$、零掩食、跨星验证 $A_2\propto P^{-2}$）；抢救补充表候选体 `5923041483554674048`（$1.47\,M_\odot$），并在 $15\text{--}55\;\mathrm{d}$ 非潮汐圆化走廊发现亚 Blaauw 偏心率跃迁（$76.5\% < e_\nu$，中位 $e=0.037$ vs. $P>55\;\mathrm{d}$ 的 $0.389$，$p=3.34\times 10^{-4}$）。 |
 | [八次引力波事件的双初报](studies/PairedSkyAlerts/README.zh-CN.md) | 跨事件检验 | 固定 4 平方度时，六例在四份事后图上均有改善，未达到七例的要求。扩大到 40 平方度，八例均改善。 |
 | [引力波警报的四平方度](studies/AlertSkyCoverage/README.zh-CN.md) | 单个事件回顾 | 在同一面积下，约 24 秒首报对四份事后图的期望覆盖均低于 0.21%，约五分钟的第二张图为 67.75% 至 89.99%。 |
 | [二维 TMD 谱可辨识性与 $G_1$–$G_2$ 能带反折叠](studies/NonHermitianUnfolding/README.zh-CN.md) | 解析界、收敛 $G_1$–$G_2$ 基准与公开实验数据 | 将 Norman–Ren 非对称并峰条件应用于能带反折叠，推导实轴精确闭式 $D_{\mathrm{KL}}^{\min}(d)=\ln[(1+\sqrt{1+d^2})^2/(4\sqrt{1+d^2})]=\frac{1}{16}d^4+O(d^6)$（修正 $[-6\bar{g},6\bar{g}]$ 窗 $N^{-1/4}$ 统计尺度与 $51.9\%$ MC 功效）及一致的三参数汇总雅可比零空间；完成 Fock 基收敛（$N_{\mathrm{ph}}=160,224$）Peierls–SSH、二维 $\mathrm{WS}_2$ 纯电声 vs. 附加 $g_{ee}$ 敏感性审计及 $\Delta t=0.0625\;\mathrm{fs}$ 解耦 $\Sigma/\Gamma$ 双层消融（$t_\perp=0\to 0\%$，完整 $51.1\%$），并透明报告 GKBA 正定性漂移与实验溯源。 |

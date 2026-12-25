@@ -1,0 +1,2 @@
+obs_time_rv,radial_velocity,radial_velocity_error,rv_validity_flag,rv_outlier_probability,rv_assumed_sb2,expected_sig_to_noise,vbroad,grvs_mag
+1695.550109840599,,,False,,False,0.035146423,,15.403105
