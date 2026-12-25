@@ -1,0 +1,15 @@
+{
+  "coaims_full_2d_L2": 0.016890399786284926,
+  "exact_adiab_pop_no_coh_2d_L2": 0.03663722852528208,
+  "voigt_inc_aims_2d_L2": 0.062226827777752215,
+  "voigt_inc_aims_pure_dyncore_L2": 0.06741884584463657,
+  "lor_inc_aims_2d_L2": 0.14217436686617707,
+  "voigt_fssh_edc_2d_L2": 0.13726627108244233,
+  "lor_fssh_edc_2d_L2": 0.17085914207400382,
+  "fair_gain_coaims_over_voigt_aims": 3.6841536355036815,
+  "fair_gain_coaims_over_voigt_fssh": 8.126881117041593,
+  "tau12_coaims_L2": 0.0018328672206944106,
+  "tau12_voigt_aims_L2": 0.030794646354456143,
+  "tau12_voigt_fssh_L2": 0.22797999472697916,
+  "runtime_sec": 5.17
+}

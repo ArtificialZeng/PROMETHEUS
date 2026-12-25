@@ -1,0 +1,199 @@
+{
+  "zenodo_record": 19776116,
+  "reference": "Schr\u00f6der, Hack, Edwards, Zhang, Kenyon, Wang, Wang, Neumark & Leone, Phys. Rev. Res. 8, L022033 (2026)",
+  "pyscf_ch3i": {
+    "umbrella_scan": [
+      {
+        "theta_deg": 0.0,
+        "E_gs_Ha": -39.55865669968364,
+        "E_c1s_Ha": -29.080103946895193,
+        "dE_c1s_eV": 285.13594625508716,
+        "shift_eV": 0.0,
+        "converged": true
+      },
+      {
+        "theta_deg": 8.0,
+        "E_gs_Ha": -39.55807900856996,
+        "E_c1s_Ha": -29.081840128924814,
+        "dE_c1s_eV": 285.0729825592607,
+        "shift_eV": -0.06296369582645411,
+        "converged": true
+      },
+      {
+        "theta_deg": 16.0,
+        "E_gs_Ha": -39.553486738852826,
+        "E_c1s_Ha": -29.084789949517198,
+        "dE_c1s_eV": 284.8677518267462,
+        "shift_eV": -0.2681944283409621,
+        "converged": true
+      },
+      {
+        "theta_deg": 22.0,
+        "E_gs_Ha": -39.543875272162346,
+        "E_c1s_Ha": -29.084419048214208,
+        "dE_c1s_eV": 284.6163032328559,
+        "shift_eV": -0.5196430222312642,
+        "converged": true
+      },
+      {
+        "theta_deg": 28.0,
+        "E_gs_Ha": -39.52629208729918,
+        "E_c1s_Ha": -29.07854309237171,
+        "dE_c1s_eV": 284.29773330210435,
+        "shift_eV": -0.8382129529828148,
+        "converged": true
+      },
+      {
+        "theta_deg": 34.0,
+        "E_gs_Ha": -39.49859546393823,
+        "E_c1s_Ha": -29.06417292674998,
+        "dE_c1s_eV": 283.9351019132716,
+        "shift_eV": -1.200844341815582,
+        "converged": true
+      }
+    ],
+    "rci_scan": [
+      {
+        "R_ci_ang": 2.14,
+        "theta_deg": 21.6,
+        "dE_3Q0_to_C1s_eV": 286.72572056036944,
+        "converged": true
+      },
+      {
+        "R_ci_ang": 2.35,
+        "theta_deg": 14.744573737127805,
+        "dE_3Q0_to_C1s_eV": 285.9767899312328,
+        "converged": true
+      },
+      {
+        "R_ci_ang": 2.6,
+        "theta_deg": 9.358917932705431,
+        "dE_3Q0_to_C1s_eV": 285.534617069677,
+        "converged": true
+      },
+      {
+        "R_ci_ang": 3.0,
+        "theta_deg": 4.522463877880496,
+        "dE_3Q0_to_C1s_eV": 285.271851768641,
+        "converged": true
+      },
+      {
+        "R_ci_ang": 3.6,
+        "theta_deg": 1.5191452788375048,
+        "dE_3Q0_to_C1s_eV": 285.1526052101704,
+        "converged": true
+      }
+    ],
+    "c2_eV_per_rad2": -3.6599388651642872,
+    "c4_eV_per_rad4": 0.6406700799378392,
+    "z1_pyramidal_well_depth_eV": 0.12751262729709728,
+    "rci_dissoc_shift_eV": 1.573115350199032
+  },
+  "exp_raw_ch3i": {
+    "exp_noise_sigma": 0.002038485173234448,
+    "exp_peak_signal": 0.0119572101926323,
+    "exp_snr": 5.865733216818001,
+    "ci_window_fwhm_max_eV": 2.2701927302874565,
+    "ci_window_fwhm_mean_eV": 2.0044047607542943,
+    "late_e0_mean_eV": 281.64261979354006,
+    "late_fwhm_mean_eV": 0.940728739035187,
+    "ci_broadening_ratio": 2.413227784043007,
+    "dom_umb_freq_e0_cm1": 538.8343076277841,
+    "dom_umb_amp_e0": 2.0762996663023006,
+    "dom_umb_freq_fw_cm1": 538.8343076277841,
+    "dom_umb_amp_fw": 6.204018578140194,
+    "fw_to_e0_beat_amp_ratio": 2.9880169413064457
+  },
+  "exp_raw_cd3i": {
+    "exp_noise_sigma": 0.0012980130412448884,
+    "exp_peak_signal": 0.009681838128495606,
+    "exp_snr": 7.458968300665164,
+    "ci_window_fwhm_max_eV": 4.709572917539199,
+    "ci_window_fwhm_mean_eV": 2.9094539220245803,
+    "late_e0_mean_eV": 281.52160344545854,
+    "late_fwhm_mean_eV": 0.9125132726358992,
+    "ci_broadening_ratio": 5.161100730003693,
+    "dom_umb_freq_e0_cm1": 846.739626272232,
+    "dom_umb_amp_e0": 2.1470069275241936,
+    "dom_umb_freq_fw_cm1": 1154.6449449166803,
+    "dom_umb_amp_fw": 10.50178519978755,
+    "fw_to_e0_beat_amp_ratio": 4.891360649635915
+  },
+  "exact_2d_ch3i_final_Istar_pct": 76.00415472145275,
+  "exact_2d_cd3i_final_Istar_pct": 72.2962604856471,
+  "exact_2d_ch3i_peak_coh": 0.35434100199432983,
+  "exact_2d_ch3i_late_coh_120fs": 0.10502686459022662,
+  "exact_2d_ch3i_ci_fwhm_dyn_eV": 1.6229660263936396,
+  "exact_2d_ch3i_late_fwhm_dyn_eV": 0.39658618784004684,
+  "exact_2d_ch3i_late_fwhm_stat_eV": 0.4051701569406857,
+  "dyn_coaims_n_ic": 100,
+  "dyn_coaims_n_spawned": 100,
+  "dyn_coaims_mean_spawn_fs": 12.1875,
+  "dyn_coaims_norm_err": 3.1086244689504383e-15,
+  "dyn_coaims_pop3q0_rmse": 0.04947714229678441,
+  "fssh_edc_pop3q0_rmse": 0.03973876857522828,
+  "fssh_bare_pop3q0_rmse": 0.044859472120119544,
+  "coh_120fs_exact_2d": 0.10502686459022662,
+  "coh_120fs_coaims_gated": 6.557412523692223e-16,
+  "coh_120fs_coaims_bare_elec": 0.3893359383670349,
+  "coh_120fs_fssh_bare": 0.42529459117085505,
+  "coh_120fs_fssh_edc": 6.123233995736765e-17,
+  "coh_120fs_Snuc_mean": 1.7937497951311608e-15,
+  "honest_facility_table": [
+    {
+      "facility": "LCLS 2026 (Gra\u00dfl+2026)",
+      "eff_irf_fs": 50.0,
+      "published_spec": "45 fs UV + 10 fs X-ray (50 fs IRF)",
+      "measured_snr": 14.9,
+      "coh_contrast_pct": 3.42,
+      "req_snr_5sigma": 146.2,
+      "measured_sigma": 0.51
+    },
+    {
+      "facility": "Berkeley HHG (Schr\u00f6der+2026)",
+      "eff_irf_fs": 36.0,
+      "published_spec": "36 +- 6 fs cross-corr IRF",
+      "measured_snr": 5.9,
+      "coh_contrast_pct": 3.99,
+      "req_snr_5sigma": 125.4,
+      "measured_sigma": 0.24
+    },
+    {
+      "facility": "ETH HHG (Chang+2025)",
+      "eff_irf_fs": 32.0,
+      "published_spec": "30 fs UV + ~12 fs SXR",
+      "measured_snr": null,
+      "coh_contrast_pct": 4.25,
+      "req_snr_5sigma": 117.6,
+      "measured_sigma": null
+    },
+    {
+      "facility": "SXFEL (raw unsorted jitter)",
+      "eff_irf_fs": 90.3,
+      "published_spec": "90.3 fs RMS jitter (published test)",
+      "measured_snr": null,
+      "coh_contrast_pct": 2.84,
+      "req_snr_5sigma": 175.8,
+      "measured_sigma": null
+    },
+    {
+      "facility": "SXFEL (timing-sorted scenario)",
+      "eff_irf_fs": 8.0,
+      "published_spec": "Arrival-time-tool sorted target",
+      "measured_snr": null,
+      "coh_contrast_pct": 27.18,
+      "req_snr_5sigma": 18.4,
+      "measured_sigma": null
+    },
+    {
+      "facility": "Gap-matched optimum (LCLS-II / HHG)",
+      "eff_irf_fs": 6.6,
+      "published_spec": "Optimal tau_pr=4.0 fs (6.6 fs FWHM)",
+      "measured_snr": null,
+      "coh_contrast_pct": 27.6,
+      "req_snr_5sigma": 18.1,
+      "measured_sigma": null
+    }
+  ],
+  "runtime_sec": 51.86
+}
