@@ -1,0 +1,33 @@
+{
+  "sympy_proofs": {
+    "ht_sympy_diff": 0,
+    "ht_benchmark_val": 0.38940039153570244,
+    "symplectic_verified": true
+  },
+  "counterexample_and_recoherence": {
+    "qtr_analytic_M": 0.47673106486883066,
+    "qtr_grid_M": 0.4767310648688104,
+    "qtr_old_bound": 0.01831563888873418,
+    "qtr_violation_factor": 26.028634205167933,
+    "qtr_new_thm1a_bound": 0.4767315243767515,
+    "qtr_new_thm1a_tightness": 0.9999990361284757,
+    "qtr_new_thm1b_bound": 0.6755995303034221,
+    "max_ratio_scan_1a": 0.9999990361284763,
+    "max_ratio_scan_1b": 0.7056414983810059
+  },
+  "adversarial_50k": {
+    "total_samples": 50000,
+    "n_quadratic": 30000,
+    "n_ht": 15000,
+    "n_anharmonic": 5000,
+    "violations_1a_symplectic": 0,
+    "violations_1b_quad": 0,
+    "violations_1c_ht": 0,
+    "violations_1b_anharmonic": 0,
+    "max_ratio_1a_symplectic": 0.999999999999999,
+    "max_ratio_1b_quad": 0.992170709390623,
+    "max_ht_grid_err": 1.7024853748992541e-12,
+    "max_ratio_1b_anharmonic": 0.9557751515621313
+  },
+  "runtime_sec": 7.65
+}

@@ -1,0 +1,115 @@
+{
+  "zero_coupling_spawn_count": 0,
+  "adaptive_aims_n_ic": 160,
+  "adaptive_aims_n_spawned": 158,
+  "adaptive_aims_mean_spawn_fs": 12.449367088607595,
+  "adaptive_aims_max_spawn_E_err_eV": 8.881784197001252e-16,
+  "exact_2d_final_pop1_pct": 73.37000218166465,
+  "benchmark_5method": {
+    "CoAIMS_XAS": {
+      "pop_rmse": 0.06473370300124176,
+      "spec_2d_L2_pct": 7.683217096719912,
+      "spec_ci_win_L2_pct": 8.963034689396675,
+      "final_pop1": 0.80386292607464
+    },
+    "Std_Inc_AIMS_same_TBFs": {
+      "pop_rmse": 0.06473370300124176,
+      "spec_2d_L2_pct": 10.629968983834184,
+      "spec_ci_win_L2_pct": 13.9751820493137,
+      "final_pop1": 0.80386292607464
+    },
+    "MASH_Voigt": {
+      "pop_rmse": 0.03899282302238926,
+      "spec_2d_L2_pct": 12.23616692980331,
+      "spec_ci_win_L2_pct": 16.078817226299265,
+      "final_pop1": 0.7398774914161155
+    },
+    "MR_FSSH_EDC_Voigt": {
+      "pop_rmse": 0.040534049194400956,
+      "spec_2d_L2_pct": 12.229354580667138,
+      "spec_ci_win_L2_pct": 15.99681369281214,
+      "final_pop1": 0.7305
+    },
+    "Exact_2D_Static_Voigt": {
+      "pop_rmse": 0.0,
+      "spec_2d_L2_pct": 11.133489081210502,
+      "spec_ci_win_L2_pct": 14.549644718792537,
+      "final_pop1": 0.7337000218166464
+    }
+  },
+  "h2co_parallel_pyscf_ensemble": {
+    "n_ic": 8,
+    "n_spawn_triggered": 5,
+    "spawn_threshold_fs_inv": 0.025,
+    "min_gap_eV": 0.06722725343475751,
+    "median_energy_drift_mHa": 1.5013576863651679,
+    "max_energy_drift_mHa": 2.4460873365512725,
+    "trajectories": [
+      {
+        "ic": 0,
+        "min_gap_eV": 0.3067812316152988,
+        "max_vd_fs_inv": 0.034490617021808,
+        "energy_drift_mHa": 1.5435193754882448,
+        "spawn_triggered": true,
+        "t_spawn_fs": 7.0
+      },
+      {
+        "ic": 1,
+        "min_gap_eV": 0.34632921361685143,
+        "max_vd_fs_inv": 0.0240918001422414,
+        "energy_drift_mHa": 1.459195997242091,
+        "spawn_triggered": false,
+        "t_spawn_fs": null
+      },
+      {
+        "ic": 2,
+        "min_gap_eV": 0.15433830931328882,
+        "max_vd_fs_inv": 0.047898198979299055,
+        "energy_drift_mHa": 1.3331888795136138,
+        "spawn_triggered": true,
+        "t_spawn_fs": 7.0
+      },
+      {
+        "ic": 3,
+        "min_gap_eV": 0.3095223559298698,
+        "max_vd_fs_inv": 0.021211677958770877,
+        "energy_drift_mHa": 0.903271585116272,
+        "spawn_triggered": false,
+        "t_spawn_fs": null
+      },
+      {
+        "ic": 4,
+        "min_gap_eV": 0.281635573977174,
+        "max_vd_fs_inv": 0.13553055236099473,
+        "energy_drift_mHa": 1.7804821621467681,
+        "spawn_triggered": true,
+        "t_spawn_fs": 10.0
+      },
+      {
+        "ic": 5,
+        "min_gap_eV": 0.7643391708957752,
+        "max_vd_fs_inv": 0.022474142558452797,
+        "energy_drift_mHa": 2.4460873365512725,
+        "spawn_triggered": false,
+        "t_spawn_fs": null
+      },
+      {
+        "ic": 6,
+        "min_gap_eV": 0.06722725343475751,
+        "max_vd_fs_inv": 0.1117501454855947,
+        "energy_drift_mHa": 1.050336325008061,
+        "spawn_triggered": true,
+        "t_spawn_fs": 8.5
+      },
+      {
+        "ic": 7,
+        "min_gap_eV": 0.7198562514664849,
+        "max_vd_fs_inv": 0.03036683131729616,
+        "energy_drift_mHa": 1.6973290051680578,
+        "spawn_triggered": true,
+        "t_spawn_fs": 0.0
+      }
+    ]
+  },
+  "runtime_sec": 77.48
+}
