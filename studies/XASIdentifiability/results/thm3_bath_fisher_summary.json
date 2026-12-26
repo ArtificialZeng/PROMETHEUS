@@ -1,0 +1,152 @@
+{
+  "part1_bath_nogo_and_2d_cls": {
+    "gas_mod": 0.28143643346326064,
+    "gas_r": -0.9550377370590126,
+    "gas_period_fs": 68.80000000000001,
+    "gas_nocoh_r": -0.9610445381046268,
+    "gas_nocoh_period_fs": 69.20000000000002,
+    "static_shift_mod": 0.1901096401740396,
+    "dynamic_ou_mod": 0.03441592104553579,
+    "frozen_disorder_mod": 0.02255640656407612,
+    "dynamic_suppression": 8.177506947755122,
+    "frozen_suppression": 12.477006595167651,
+    "motional_narrowing_fwhm_dyn_eV": 0.8319800249027584,
+    "motional_narrowing_fwhm_frz_eV": 0.8562124528125475,
+    "cls_2d_dyn_0fs": 0.7449552716932243,
+    "cls_2d_dyn_40fs": 0.08296489633924602,
+    "cls_2d_frz_40fs": 0.9674327740481508,
+    "cls_separation_40fs": 11.660748301212701
+  },
+  "part2_continuous_fisher": {
+    "auger_4x_scan": {
+      "11.45fs": {
+        "tau_opt_fs": 4.25,
+        "peak_vis": 0.30017236981082296
+      },
+      "5.72fs": {
+        "tau_opt_fs": 4.25,
+        "peak_vis": 0.2747193517607254
+      },
+      "2.86fs": {
+        "tau_opt_fs": 4.25,
+        "peak_vis": 0.23256100009878428
+      }
+    },
+    "auger_4x_spread_pct": 0.0,
+    "extended_delay_fs": [
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0
+    ],
+    "extended_topt_fs": [
+      13.5,
+      4.75,
+      4.0,
+      4.25,
+      5.5,
+      7.75,
+      11.0,
+      11.75,
+      18.0
+    ],
+    "extended_peak_vis": [
+      0.19270040062427407,
+      0.21539900846285662,
+      0.2591986289249845,
+      0.2747193517607254,
+      0.2546472844639311,
+      0.22619848079407723,
+      0.20374543169002715,
+      0.17772979124017488,
+      0.13281495184017814
+    ],
+    "continuity_jump_11p5fs": 3.987176134534476e-07,
+    "facilities": [
+      {
+        "name": "LCLS 2026 (Gra\u00dfl+2026)",
+        "tau_pr_fs": 6.0056453065881925,
+        "fwhm_jit_fs": 45.0,
+        "eff_irf_fwhm_fs": 46.1,
+        "meas_snr": 14.9,
+        "peak_contrast_pct": 11.16,
+        "req_snr_1pix_5sig": 44.8,
+        "fisher_2d_gain": 3.32,
+        "req_snr_2d_mf_5sig": 13.5,
+        "meas_1pix_sig": 1.66,
+        "meas_2d_mf_sig": 5.52
+      },
+      {
+        "name": "Berkeley HHG (Schr\u00f6der+2026)",
+        "tau_pr_fs": 6.0056453065881925,
+        "fwhm_jit_fs": 34.6,
+        "eff_irf_fwhm_fs": 36.0,
+        "meas_snr": 5.9,
+        "peak_contrast_pct": 12.13,
+        "req_snr_1pix_5sig": 41.2,
+        "fisher_2d_gain": 3.14,
+        "req_snr_2d_mf_5sig": 13.1,
+        "meas_1pix_sig": 0.72,
+        "meas_2d_mf_sig": 2.25
+      },
+      {
+        "name": "ETH HHG (Chang+2025)",
+        "tau_pr_fs": 7.206774367905831,
+        "fwhm_jit_fs": 30.0,
+        "eff_irf_fwhm_fs": 32.3,
+        "meas_snr": null,
+        "peak_contrast_pct": 12.83,
+        "req_snr_1pix_5sig": 39.0,
+        "fisher_2d_gain": 3.07,
+        "req_snr_2d_mf_5sig": 12.7,
+        "meas_1pix_sig": null,
+        "meas_2d_mf_sig": null
+      },
+      {
+        "name": "SXFEL raw jitter (90.3 fs RMS)",
+        "tau_pr_fs": 4.0,
+        "fwhm_jit_fs": 212.64,
+        "eff_irf_fwhm_fs": 212.7,
+        "meas_snr": null,
+        "peak_contrast_pct": 6.29,
+        "req_snr_1pix_5sig": 79.5,
+        "fisher_2d_gain": 5.69,
+        "req_snr_2d_mf_5sig": 14.0,
+        "meas_1pix_sig": null,
+        "meas_2d_mf_sig": null
+      },
+      {
+        "name": "SXFEL timing-sorted (8 fs)",
+        "tau_pr_fs": 4.0,
+        "fwhm_jit_fs": 4.4,
+        "eff_irf_fwhm_fs": 8.0,
+        "meas_snr": null,
+        "peak_contrast_pct": 16.99,
+        "req_snr_1pix_5sig": 29.4,
+        "fisher_2d_gain": 2.63,
+        "req_snr_2d_mf_5sig": 11.2,
+        "meas_1pix_sig": null,
+        "meas_2d_mf_sig": null
+      },
+      {
+        "name": "Optimal gap-matched (6.7 fs)",
+        "tau_pr_fs": 4.0,
+        "fwhm_jit_fs": 0.0,
+        "eff_irf_fwhm_fs": 6.7,
+        "meas_snr": null,
+        "peak_contrast_pct": 17.4,
+        "req_snr_1pix_5sig": 28.7,
+        "fisher_2d_gain": 2.56,
+        "req_snr_2d_mf_5sig": 11.2,
+        "meas_1pix_sig": null,
+        "meas_2d_mf_sig": null
+      }
+    ]
+  },
+  "runtime_sec": 293.83
+}

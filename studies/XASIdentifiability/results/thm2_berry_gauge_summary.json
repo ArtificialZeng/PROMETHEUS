@@ -1,0 +1,69 @@
+{
+  "so3_4th_order": {
+    "avg_zz_zz": "cos(2*Th)/15 + 2/15",
+    "avg_zz_xx": "sin(Th)**2/15 + 1/15",
+    "avg_zz_xz_isotropic": 0,
+    "R_aniso_parallel": 0.4,
+    "R_aniso_perp": -0.2,
+    "unaligned_pm45_diff": 0
+  },
+  "gauge_1d_err": 0.0,
+  "pure_gauge_pop_err": 0.0,
+  "pure_gauge_dens_err": 0.0,
+  "cut_rot_pop_err": 2.14250045815767e-05,
+  "cut_rot_dens_l2_pct": 0.06155429491084822,
+  "y_CI": -3.5433070866141727,
+  "isospectral_berry_scan": [
+    {
+      "eps_eV": 0.0,
+      "adiab_pes_diff_eV": 0.0,
+      "pure_berry_iso_L2_pct": 20.031942097477227,
+      "pure_berry_s1_density_L2_pct": 41.51981469734616,
+      "pure_berry_pop2_max_diff": 0.1067944147745391,
+      "dic12_gamma_pi_norm": 9.949599586657687e-13,
+      "dic12_gamma_0_norm": 7.296883831134251e-13,
+      "same_state_22_frac_in_shared_dichro": 0.0
+    },
+    {
+      "eps_eV": 0.02,
+      "adiab_pes_diff_eV": 0.0,
+      "pure_berry_iso_L2_pct": 19.240130839073835,
+      "pure_berry_s1_density_L2_pct": 41.015380710639675,
+      "pure_berry_pop2_max_diff": 0.10303578839377031,
+      "dic12_gamma_pi_norm": 3.273434374587495,
+      "dic12_gamma_0_norm": 2.3616587708113728,
+      "same_state_22_frac_in_shared_dichro": 0.6780263444215519
+    },
+    {
+      "eps_eV": 0.06,
+      "adiab_pes_diff_eV": 0.0,
+      "pure_berry_iso_L2_pct": 14.67104578128349,
+      "pure_berry_s1_density_L2_pct": 38.998057468543564,
+      "pure_berry_pop2_max_diff": 0.0881311614179002,
+      "dic12_gamma_pi_norm": 8.25462780373233,
+      "dic12_gamma_0_norm": 6.505160562644822,
+      "same_state_22_frac_in_shared_dichro": 0.6958570773997994
+    },
+    {
+      "eps_eV": 0.12,
+      "adiab_pes_diff_eV": 0.0,
+      "pure_berry_iso_L2_pct": 9.356394287659294,
+      "pure_berry_s1_density_L2_pct": 33.8358240957951,
+      "pure_berry_pop2_max_diff": 0.046072753402817634,
+      "dic12_gamma_pi_norm": 10.718952451634152,
+      "dic12_gamma_0_norm": 9.862086118956267,
+      "same_state_22_frac_in_shared_dichro": 0.8489227520551409
+    },
+    {
+      "eps_eV": 0.2,
+      "adiab_pes_diff_eV": 0.0,
+      "pure_berry_iso_L2_pct": 6.009623940134812,
+      "pure_berry_s1_density_L2_pct": 19.07468823021121,
+      "pure_berry_pop2_max_diff": 0.02643632115069927,
+      "dic12_gamma_pi_norm": 10.330595703482714,
+      "dic12_gamma_0_norm": 10.34216896964647,
+      "same_state_22_frac_in_shared_dichro": 1.3985627564757472
+    }
+  ],
+  "runtime_sec": 2.01
+}
