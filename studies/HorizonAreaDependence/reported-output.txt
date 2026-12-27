@@ -1,0 +1,52 @@
+=== GW250114 HAWKING AREA LAW ARBITRARY-DEPENDENCE VERIFICATION ===
+Provenance record: https://zenodo.org/records/16877102
+Sample counts: nI=8175, nR=4000, nP=2000, aggregated_rank_groups=45
+--- 1. Exact Full-Sample Independent Pairing ---
+Mixture M (0.5 R + 0.5 P) strict increase: 16348709/16350000 (0.9999210398, 99.99210398%)
+Mixture M (0.5 R + 0.5 P) non-increase   : 1291/16350000 (0.0000789602, 0.00789602%)
+Ringdown R (220_10.5M)    strict increase: 1634813/1635000 (0.9998856269, 99.98856269%)
+Reweighted pyRing P       strict increase: 2043661/2043750 (0.9999564526, 99.99564526%)
+--- 2. Worst-Case Arbitrary-Dependence Bounds & Solver-Free Dual Certificates ---
+Case: Primary Unconstrained Mixture M
+Min strict increase P(Af > Ai) : 103919/104640 (0.9931097095, 99.31097095%)
+Max non-increase    P(Af <= Ai): 721/104640 (0.0068902905, 0.68902905%)
+Dual bottleneck g*=11, row=(11,2,2), F_I(t*)=8134/8175
+Zero duality gap verified; block_edges=106; max_marginal_err=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+Case: Ringdown R Alone (220_10.5M)
+Min strict increase P(Af > Ai) : 25957/26160 (0.9922400612, 99.22400612%)
+Max non-increase    P(Af <= Ai): 203/26160 (0.0077599388, 0.77599388%)
+Dual bottleneck g*=10, row=(10,2,9), F_I(t*)=8132/8175
+Zero duality gap verified; block_edges=86; max_marginal_err=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+Case: Reweighted pyRing P Alone
+Min strict increase P(Af > Ai) : 162673/163500 (0.9949418960, 99.49418960%)
+Max non-increase    P(Af <= Ai): 827/163500 (0.0050581040, 0.50581040%)
+Dual bottleneck g*=21, row=(23,4,1), F_I(t*)=8150/8175
+Zero duality gap verified; block_edges=64; max_marginal_err=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+--- 3. Constrained Equal-Initial-Condition Mixture (X|R == X|P == I) ---
+Min strict increase P(Af > Ai) : 1299617/1308000 (0.9935909786, 99.35909786%)
+Max non-increase    P(Af <= Ai): 8383/1308000 (0.0064090214, 0.64090214%)
+Extra violation when unconstrained: 1259/2616000 (0.0004812691, 0.04812691%)
+TV(X|Z=R, X|Z=P) in primary witness: 779/21800 (0.0357339450, 3.57339450%)
+--- 4. Full Atom-Level (8175 x 6000) Mass-Splitting Witness Audit ---
+Nonzero atom-pair edges=14162, exact strict increase=103919/104640
+Atom-level max marginal residuals (I, R, P)=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+--- 5. Primary Witness Violating Block Edges (Count=67, Mass=721/104640) ---
+head 00: I_group=01 <- R_block=01, mass=1/8000
+head 01: I_group=02 <- R_block=02, mass=1/8000
+head 02: I_group=03 <- R_block=03, mass=1/8000
+head 03: I_group=04 <- R_block=04, mass=1/8000
+head 04: I_group=05 <- R_block=05, mass=1/8000
+head 05: I_group=06 <- P_block=06, mass=1/4000
+head 06: I_group=07 <- R_block=07, mass=1/8000
+head 07: I_group=08 <- R_block=08, mass=1/4000
+head 08: I_group=09 <- R_block=09, mass=2/8175
+head 09: I_group=10 <- R_block=09, mass=7/1308000
+tail 62: I_group=42 <- R_block=28, mass=9/436000
+tail 63: I_group=43 <- R_block=28, mass=91/872000
+tail 64: I_group=43 <- R_block=29, mass=47/2616000
+tail 65: I_group=44 <- R_block=29, mass=7/65400
+tail 66: I_group=44 <- P_block=29, mass=1/65400
+--- 6. Frozen Hypothesis Decision ---
+Threshold: 99/100 (99.00000000%)
+Margin   : +1627/523200 (+0.31097095 percentage points)
+VERDICT  : SUPPORTED

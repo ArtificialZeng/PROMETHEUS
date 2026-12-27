@@ -1,0 +1,44 @@
+=== PRIMARY RAW ROUNDED 3-SIGMA BOXES ===
+Monotonicity & global corner-extremum conditions: CERTIFIED
+Set A I_forall: lo=62.539922918 (width=1.95e-61) meV, hi=65.593035695 (width=2.00e-61) meV
+Set A I_exists: lo=60.121037167 (width=5.00e-62) meV, hi=69.494887288 (width=2.50e-62) meV
+Set B I_forall: lo=62.647142302 (width=1.50e-62) meV, hi=65.775686811 (width=1.00e-61) meV
+Set B I_exists: lo=60.210634800 (width=5.00e-62) meV, hi=69.709346229 (width=1.00e-61) meV
+Set C I_forall: lo=62.533833601 (width=5.00e-62) meV, hi=65.688361858 (width=1.05e-61) meV
+Set C I_exists: lo=60.141692422 (width=2.05e-61) meV, hi=69.562947475 (width=1.95e-61) meV
+Combined I_forall lower (B corner 1,0,1,1): 62.647142302 (width=1.50e-62) meV
+Combined I_forall upper (A corner 0,0,0,0): 65.593035695 (width=2.00e-61) meV
+Combined I_exists lower (A corner 0,1,0,0): 60.121037167 (width=5.00e-62) meV
+Combined I_exists upper (B corner 1,1,1,1): 69.709346229 (width=1.00e-61) meV
+Reference 64.2 meV strictly inside certified I_forall: True
+Certified max symmetric half-width around 64.2 meV: >= 1.393035695 meV
+At 64.2 meV Set A: max_theta max(g1,g2,g3) <= -0.475752312 meV < 0; phases(0,0,0,0)=(163.3721 deg, 229.8335 deg), res=9.99e-16 meV
+At 64.2 meV Set B: max_theta max(g1,g2,g3) <= -0.537192116 meV < 0; phases(0,0,0,0)=(162.4128 deg, 232.9073 deg), res=1.94e-15 meV
+At 64.2 meV Set C: max_theta max(g1,g2,g3) <= -0.506605718 meV < 0; phases(0,0,0,0)=(162.8925 deg, 231.3080 deg), res=3.14e-16 meV
+Boundary check lo - 1e-3 meV (infeasible): m_bb_min >= 4.212491158e-04 meV > 0
+Boundary check lo + 1e-3 meV (feasible):   g2 <= -4.212051875e-04 meV < 0 => m_bb_min = 0
+Boundary check hi - 1e-3 meV (feasible):   g1 <= -3.279368903e-04 meV < 0 => m_bb_min = 0
+Boundary check hi + 1e-3 meV (infeasible): m_bb_min >= 3.279190276e-04 meV > 0
+=== SENSITIVITY: +-0.5 ULP EXPANDED BOXES ===
+Monotonicity & global corner-extremum conditions: CERTIFIED
+Set A I_forall: lo=62.551390070 (width=7.95e-61) meV, hi=65.580021216 (width=2.50e-62) meV
+Set A I_exists: lo=60.110300887 (width=2.05e-61) meV, hi=69.509589213 (width=5.00e-62) meV
+Set B I_forall: lo=62.654310030 (width=5.00e-62) meV, hi=65.766756280 (width=2.00e-61) meV
+Set B I_exists: lo=60.203905538 (width=5.00e-62) meV, hi=69.719695900 (width=7.90e-61) meV
+Set C I_forall: lo=62.541012041 (width=1.00e-61) meV, hi=65.679431490 (width=1.05e-61) meV
+Set C I_exists: lo=60.134956466 (width=1.00e-61) meV, hi=69.573292946 (width=2.00e-61) meV
+Combined I_forall lower (B corner 1,0,1,1): 62.654310030 (width=5.00e-62) meV
+Combined I_forall upper (A corner 0,0,0,0): 65.580021216 (width=2.50e-62) meV
+Combined I_exists lower (A corner 0,1,0,0): 60.110300887 (width=2.05e-61) meV
+Combined I_exists upper (B corner 1,1,1,1): 69.719695900 (width=7.90e-61) meV
+Reference 64.2 meV strictly inside certified I_forall: True
+Certified max symmetric half-width around 64.2 meV: >= 1.380021216 meV
+At 64.2 meV Set A: max_theta max(g1,g2,g3) <= -0.471263914 meV < 0; phases(0,0,0,0)=(163.4386 deg, 229.5798 deg), res=1.57e-16 meV
+At 64.2 meV Set B: max_theta max(g1,g2,g3) <= -0.534178550 meV < 0; phases(0,0,0,0)=(162.4560 deg, 232.7504 deg), res=1.78e-15 meV
+At 64.2 meV Set C: max_theta max(g1,g2,g3) <= -0.503595708 meV < 0; phases(0,0,0,0)=(162.9375 deg, 231.1475 deg), res=3.14e-16 meV
+Boundary check lo - 1e-3 meV (infeasible): m_bb_min >= 4.211241823e-04 meV > 0
+Boundary check lo + 1e-3 meV (feasible):   g2 <= -4.210802765e-04 meV < 0 => m_bb_min = 0
+Boundary check hi - 1e-3 meV (feasible):   g1 <= -3.280325045e-04 meV < 0 => m_bb_min = 0
+Boundary check hi + 1e-3 meV (infeasible): m_bb_min >= 3.280146275e-04 meV > 0
+Quantifier check at 64.2 meV: phases cancelling A(0,0,0,0) yield m_bb = 0.936448 meV > 0 at A(1,0,1,1)
+FINAL VERDICT: SUPPORTED

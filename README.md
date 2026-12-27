@@ -14,7 +14,13 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These eighteen studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twenty studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+### Gravitational waves and neutrinos
+
+[Hawking’s area law and sample pairing](studies/HorizonAreaDependence/README.md) · With fixed empirical distributions for GW250114, even the least favorable pairing gives a **99.311%** probability of a strict increase in area.
+
+[Total neutrino mass and phase cancellation](studies/NeutrinoCancellation/README.md) · For normal ordering and standard light-neutrino exchange, every tested parameter point admits cancellation at total masses of approximately **62.647–65.593 meV**.
 
 ### Ultrafast X-ray absorption spectroscopy
 
