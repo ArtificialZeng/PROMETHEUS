@@ -14,7 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These twenty-one studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twenty-two studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+### Optomechanics
+
+[Micromirror readout delay](studies/MirrorReadoutDelay/README.md) · An ideal model allows a conditional variance of 0.868 despite a 500 ns delay. Actual feedback latency remains unknown.
 
 ### Quantum annealing
 
@@ -36,7 +40,7 @@ If different molecular motions produce similar spectra, how can we tell them apa
 | [What spectra can distinguish](studies/XASIdentifiability/README.md) · [PDF](studies/XASIdentifiability/paper/manuscript.pdf) | **Distinguish mechanisms.** Examine whether one-dimensional spectra distinguish static disorder from environmental fluctuations, then see what a two-dimensional echo adds. |
 | [Inference under a photon budget](studies/QuantumXASInference/README.md) · [PDF](studies/QuantumXASInference/paper/manuscript.pdf) | **Design a measurement.** Separate ambiguity in the model from limited precision, then compare one and two absorption edges at the same total photon count. |
 
-### All 18 studies
+### Earlier studies
 
 | Study | Evidence | Finding |
 | --- | --- | --- |
