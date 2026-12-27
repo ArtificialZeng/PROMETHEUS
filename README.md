@@ -14,7 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These twenty studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twenty-one studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+### Quantum annealing
+
+[One readout rate for 22 comparisons](studies/SpinReadout/README.md) · With relaxed input distributions and pooled moments, 15% independent flips can match all the central values. Hardware calibration remains open.
 
 ### Gravitational waves and neutrinos
 
