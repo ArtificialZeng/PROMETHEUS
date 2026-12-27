@@ -1,0 +1,28 @@
+=== QM01 OFFLINE VERIFICATION: DELAYED CONDITIONAL SQUEEZING ===
+1. CARE & RK4 Check (k=3.5, eta=0.42, tau=500ns): max_err_S0=3.997e-14, max_err_St=2.487e-14
+   det(Sigma_0)=2.380952380952 (1/eta=2.380952380952), Hurwitz Tr(F_cl)=-4.031868<0, det(F_cl)=9.127979>0
+2. Primary Hypothesis Test (f=113.7 kHz, eta=0.42, tau=500 ns):
+   Rational Witness k=7/2, u=(12/13,-5/13): Var in (0.867817185251670, 0.867817185251670), <1: True
+   50-digit Optimum: k*=3.565482163571289, lambda_min*=0.865771139456236
+   Near-opt Rational Witness Var_hi=0.865771139456258 (<1: True)
+   Global Bernstein LB >= 0.865771 across ALL k in (0,inf): certified=True (subintervals=19)
+   VERDICT FOR PRE-FROZEN HYPOTHESIS: REFUTED
+3. Certified Two-Sided Critical Delay Thresholds tau_crit(eta):
+   eta=0.42: certified bracket (586.23, 586.25) ns (mid~586.24 ns, width=0.02 ns << 5 ns)
+      tau_lo witness Var_hi=0.9999865024 (<1: True); tau_hi global >1 for all k>0: True (13 subs)
+   eta=0.60: certified bracket (721.85, 721.87) ns (mid~721.86 ns, width=0.02 ns << 5 ns)
+      tau_lo witness Var_hi=0.9999906328 (<1: True); tau_hi global >1 for all k>0: True (15 subs)
+   eta=0.80: certified bracket (870.51, 870.53) ns (mid~870.52 ns, width=0.02 ns << 5 ns)
+      tau_lo witness Var_hi=0.9999927151 (<1: True); tau_hi global >1 for all k>0: True (15 subs)
+   eta=1.00: certified bracket (1055.75, 1055.78) ns (mid~1055.76 ns, width=0.03 ns << 5 ns)
+      tau_lo witness Var_hi=0.9999952630 (<1: True); tau_hi global >1 for all k>0: True (13 subs)
+4. Sensitivity Table across eta in {0.42, 0.60, 0.80, 1.00} and tau in {0, 125, 250, 500, 1000} ns:
+   tau=   0 ns: inf_{k>0} lambda_min = 0.000000000000 (asymptotic k->inf) for all eta in {0.42,0.60,0.80,1.00}
+   tau= 125 ns: eta=0.42:min=0.224308639(k*=62.578195) | eta=0.60:min=0.187670072(k*=52.356674) | eta=0.80:min=0.162527050(k*=45.342210) | eta=1.00:min=0.145368612(k*=40.555305)
+   tau= 250 ns: eta=0.42:min=0.445508005(k*=15.383199) | eta=0.60:min=0.372738739(k*=12.870508) | eta=0.80:min=0.322801217(k*=11.146187) | eta=1.00:min=0.288722186(k*=9.969452)
+   tau= 500 ns: eta=0.42:min=0.865771139(k*=3.565482) | eta=0.60:min=0.724356105(k*=2.983096) | eta=0.80:min=0.627310788(k*=2.583437) | eta=1.00:min=0.561083826(k*=2.310697)
+   tau=1000 ns: eta=0.42:min=1.505721721(k*=0.448422) | eta=0.60:min=1.259777175(k*=0.375176) | eta=0.80:min=1.090999037(k*=0.324912) | eta=1.00:min=0.975819204(k*=0.290610)
+   tau=1000 ns certificates: eta=0.42 global LB>=1.50572 (True,15 subs); eta=1.00 witness Var_hi=0.9758192111 (<1: True)
+5. Dual-Convention Check for Table C1 Unit Discrepancy (tau=500 ns, eta=0.42):
+   Table C1 cyclic f=113.7 Hz: theta=3.571990847e-4 rad, witness k=3.5 gives lambda_min=0.361943178867 (<1)
+   Table C1 angular Omega=113.7 s^-1: theta=5.685000000e-5 rad, witness k=3.5 gives lambda_min=0.361723992447 (<1)

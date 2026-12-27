@@ -14,7 +14,11 @@
 
 ## 公开数据研究
 
-二十一项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+二十二项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+
+### 光力学
+
+[微镜读出延迟](studies/MirrorReadoutDelay/README.zh-CN.md) · 在理想模型中，500 纳秒延迟仍允许条件方差达到 0.868。实际反馈延迟未知。
 
 ### 量子退火
 
@@ -36,7 +40,7 @@
 | [光谱能辨别什么](studies/XASIdentifiability/README.zh-CN.md) · [PDF](studies/XASIdentifiability/paper/manuscript.pdf) | **从光谱辨别机制。** 考察一维光谱能否区分静态无序与环境涨落，再检验二维回波能增加哪些信息。 |
 | [有限光子下的反演](studies/QuantumXASInference/README.zh-CN.md) · [PDF](studies/QuantumXASInference/paper/manuscript.pdf) | **设计测量。** 区分模型本身的歧义和有限精度的影响，并在总光子数固定时比较单吸收边与双吸收边测量。 |
 
-### 全部 18 项研究
+### 早期研究
 
 |研究|结论类型|主要结果|
 |---|---|---|
