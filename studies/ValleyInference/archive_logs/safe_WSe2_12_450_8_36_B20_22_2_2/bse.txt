@@ -1,0 +1,62 @@
+----------------------------------------------------------
+BSE Hamiltonian
+----------------------------------------------------------
+Started at:  Thu Dec 31 05:45:33 2026
+
+Atoms                          : Se2W
+Ground state XC functional     : PBE
+Valence electrons              : 26
+Spinor calculations            : True
+Number of bands                : 36
+Number of spins                : 1
+Number of k-points             : 144
+Number of irreducible k-points : 19
+Number of q-points             : 144
+Number of irreducible q-points : 19
+
+    q: [-0.0000 -0.0000 0.0000]
+    q: [0.0833 -0.0000 0.0000]
+    q: [0.1667 -0.0833 0.0000]
+    q: [0.1667 -0.0000 0.0000]
+    q: [0.2500 -0.0833 0.0000]
+    q: [0.2500 -0.0000 0.0000]
+    q: [0.3333 -0.1667 0.0000]
+    q: [0.3333 -0.0833 0.0000]
+    q: [0.3333 -0.0000 0.0000]
+    q: [0.3333 0.3333 0.0000]
+    q: [0.4167 -0.1667 0.0000]
+    q: [0.4167 -0.0833 0.0000]
+    q: [0.4167 -0.0000 0.0000]
+    q: [0.4167 0.3333 0.0000]
+    q: [0.4167 0.4167 0.0000]
+    q: [0.5000 0.2500 0.0000]
+    q: [0.5000 0.3333 0.0000]
+    q: [0.5000 0.4167 0.0000]
+    q: [0.5000 0.5000 0.0000]
+
+Response PW cutoff             : 20.0 eV
+Screening bands included       : 22
+Valence bands                  : range(24, 26)
+Conduction bands               : range(26, 28)
+Tamm-Dancoff approximation     : True
+Number of pair orbitals        : 576
+
+Truncation of Coulomb kernel   : 2D
+Coulomb integration scheme     : reciprocal
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Parallelization - Total number of CPUs   : 1
+  Screened potential
+    K-point/band decomposition           : 1
+  Hamiltonian
+    Pair orbital decomposition           : 1
+Diagonalizing spin-orbit Hamiltonian
+Calculating screened potential
+  Finished 3 q-points in 0:00:31 - Estimated 0:02:46 left
+  Finished 7 q-points in 0:01:13 - Estimated 0:02:05 left
+  Finished 11 q-points in 0:02:00 - Estimated 0:01:27 left
+  Finished 15 q-points in 0:02:50 - Estimated 0:00:45 left
+  Finished 19 q-points in 0:03:49 - Estimated 0:00:00 left
+Calculating BSE matrix elements at q_c = [0.0, 0.0, 0.0]

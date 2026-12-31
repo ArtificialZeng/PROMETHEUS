@@ -14,7 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These twenty-two studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twenty-three studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+### Optical computing and valley dynamics
+
+[Valley population inference](studies/ValleyInference/README.md) · [PDF in Chinese](studies/ValleyInference/paper/manuscript.pdf) · A simulated 256-unit filter tracked a posterior over one million symbols with RMSE 0.03544. A separate feedback mode tests one-bit retention. Probe backaction and pumping rates still need experimental validation.
 
 ### Optomechanics
 

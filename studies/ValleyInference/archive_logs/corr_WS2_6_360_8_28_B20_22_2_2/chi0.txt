@@ -1,0 +1,104 @@
+Using integrator: PointIntegrator
+FrequencyDescriptor(from 0.000 to 0.000 eV, 1 points)
+Nonperiodic BCs:  [False False  True]
+Using integrator: PointIntegrator
+FrequencyDescriptor(from 0.000 to 0.000 eV, 1 points)
+Nonperiodic BCs:  [False False  True]
+
+Thu Dec 31 05:42:31 2026
+Calculating chi0 body with:
+    Ground state adapter containing:
+    Number of spins: 1
+    Number of kpoints: 36
+    Number of irreducible kpoints: 7
+    Number of completely occupied states: 13
+    Number of partially occupied states: 13
+    Occupied states memory: 3.265869140625 M / cpu
+
+    Linear response parametrization:
+    q_c: [1.3877787807814457e-17, 1.3877787807814457e-17, 0.0]
+    Number of frequency points: 1
+    Planewave cutoff: 20.0
+    Number of bands: 22
+    Number of planewaves: 13
+    Broadening (eta): 0.001
+    comm.size: 1
+    kncomm.size: 1
+    blockcomm.size: 1
+
+    Memory estimate of potentially large arrays:
+        chi0_wGG: 0.0025787353515625 M / cpu
+        Memory usage before allocation: 103.578125 M / cpu
+Integrating chi0 body.
+
+Symmetries of q_c:
+    Direct symmetries (Uq -> q): 12
+    Indirect symmetries (TUq -> q): 12
+In total 24 allowed symmetries.
+
+  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)  ( 0  1  0)  ( 0  1  0)
+  ( 0 -1  0)  ( 0 -1  0)  ( 0  1  0)  ( 0  1  0)  (-1 -1  0)  (-1 -1  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  ( 0 -1  0)  ( 0 -1  0)  (-1  0  0)  (-1  0  0)  (-1 -1  0)  (-1 -1  0)
+  (-1  0  0)  (-1  0  0)  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)  ( 0 -1  0)  ( 0 -1  0)
+  ( 0  1  0)  ( 0  1  0)  ( 0 -1  0)  ( 0 -1  0)  ( 1  1  0)  ( 1  1  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+  ( 0  1  0)  ( 0  1  0)  ( 1  0  0)  ( 1  0  0)  ( 1  1  0)  ( 1  1  0)
+  ( 1  0  0)  ( 1  0  0)  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+7 groups of equivalent kpoints. 80.55555555555556% reduction.
+
+Integral kind: response function
+0.8796679973602295s |----------------------------------------| Time: 0.860s
+
+Thu Dec 31 05:42:35 2026
+Calculating chi0 optical extensions with:
+    Ground state adapter containing:
+    Number of spins: 1
+    Number of kpoints: 36
+    Number of irreducible kpoints: 7
+    Number of completely occupied states: 13
+    Number of partially occupied states: 13
+    Occupied states memory: 3.265869140625 M / cpu
+
+    Linear response parametrization:
+    Number of frequency points: 1
+    Planewave cutoff: 20.0
+    Number of bands: 22
+    Number of planewaves: 13
+    Broadening (eta): 0.001
+Integrating chi0 head and wings.
+
+Symmetries of q_c:
+    Direct symmetries (Uq -> q): 12
+    Indirect symmetries (TUq -> q): 12
+In total 24 allowed symmetries.
+
+  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)  ( 0  1  0)  ( 0  1  0)
+  ( 0 -1  0)  ( 0 -1  0)  ( 0  1  0)  ( 0  1  0)  (-1 -1  0)  (-1 -1  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  ( 0 -1  0)  ( 0 -1  0)  (-1  0  0)  (-1  0  0)  (-1 -1  0)  (-1 -1  0)
+  (-1  0  0)  (-1  0  0)  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)  ( 0 -1  0)  ( 0 -1  0)
+  ( 0  1  0)  ( 0  1  0)  ( 0 -1  0)  ( 0 -1  0)  ( 1  1  0)  ( 1  1  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+  ( 0  1  0)  ( 0  1  0)  ( 1  0  0)  ( 1  0  0)  ( 1  1  0)  ( 1  1  0)
+  ( 1  0  0)  ( 1  0  0)  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+7 groups of equivalent kpoints. 80.55555555555556% reduction.
+
+Integral kind: response function wings
+3.2045576572418213s |----------------------------------------| Time: 2.233s
+
+Finished calculating chi0

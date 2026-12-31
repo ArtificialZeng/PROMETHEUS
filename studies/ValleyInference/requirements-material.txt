@@ -1,0 +1,4 @@
+-r requirements.txt
+ase==3.30.0
+gpaw==25.7.0
+gpaw-data==1.2.1
