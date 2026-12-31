@@ -1,0 +1,54 @@
+----------------------------------------------------------
+BSE Hamiltonian
+----------------------------------------------------------
+Started at:  Thu Dec 31 05:47:09 2026
+
+Atoms                          : Se2W
+Ground state XC functional     : PBE
+Valence electrons              : 26
+Spinor calculations            : True
+Number of bands                : 36
+Number of spins                : 1
+Number of k-points             : 81
+Number of irreducible k-points : 12
+Number of q-points             : 81
+Number of irreducible q-points : 12
+
+    q: [0.0000 0.0000 0.0000]
+    q: [0.1111 0.0000 0.0000]
+    q: [0.2222 -0.1111 0.0000]
+    q: [0.2222 0.0000 0.0000]
+    q: [0.3333 -0.1111 0.0000]
+    q: [0.3333 0.0000 0.0000]
+    q: [0.3333 0.3333 0.0000]
+    q: [0.4444 -0.2222 0.0000]
+    q: [0.4444 -0.1111 0.0000]
+    q: [0.4444 0.0000 0.0000]
+    q: [0.4444 0.3333 0.0000]
+    q: [0.4444 0.4444 0.0000]
+
+Response PW cutoff             : 20.0 eV
+Screening bands included       : 22
+Valence bands                  : range(24, 26)
+Conduction bands               : range(26, 28)
+Tamm-Dancoff approximation     : True
+Number of pair orbitals        : 324
+
+Truncation of Coulomb kernel   : 2D
+Coulomb integration scheme     : reciprocal
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Parallelization - Total number of CPUs   : 1
+  Screened potential
+    K-point/band decomposition           : 1
+  Hamiltonian
+    Pair orbital decomposition           : 1
+Diagonalizing spin-orbit Hamiltonian
+Calculating screened potential
+  Finished 3 q-points in 0:00:14 - Estimated 0:00:41 left
+  Finished 6 q-points in 0:00:33 - Estimated 0:00:33 left
+  Finished 9 q-points in 0:00:49 - Estimated 0:00:16 left
+  Finished 12 q-points in 0:01:10 - Estimated 0:00:00 left
+Calculating BSE matrix elements at q_c = [0.0, 0.0, 0.0]

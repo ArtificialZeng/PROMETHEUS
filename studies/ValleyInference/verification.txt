@@ -1,0 +1,25 @@
+PASS 9 SCF/SOC outputs
+PASS K mesh, electron count, both relaxed forces
+PASS 7 BSE calculations
+PASS spectra, quadrature, antisymmetric helicity, direct full rebuild
+PASS negative uncorrected root retained
+PASS rank update vs direct
+PASS integral and endpoint identity
+PASS passivity for sampled two-port spectra
+PASS embedding and retention
+PASS dephasing null test & transverse counterexample
+PASS 14-bit exhaustive and particle scaling
+PASS birth/death generator and programmed drift
+PASS million-step independent posterior reconstruction
+PASS 24 independent repeats
+PASS mean hitting time independent linear system
+PASS absorbing endpoint quadrature refinement
+PASS continuous absorption dominates endpoint-only absorption and kernels are ordered
+PASS five-model monotone margin
+PASS killed chain million-time upper estimate
+PASS absorption convex mixture
+PASS absorption primal feasibility
+PASS absorption dual bound
+PASS nominal readout primal/dual
+PASS joint minimax dual certificates reconstructed
+24 checks passed

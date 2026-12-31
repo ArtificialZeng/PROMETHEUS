@@ -1,0 +1,59 @@
+----------------------------------------------------------
+BSE Hamiltonian
+----------------------------------------------------------
+Started at:  Thu Dec 31 05:38:26 2026
+
+Atoms                          : S2W
+Ground state XC functional     : PBE
+Valence electrons              : 26
+Spinor calculations            : True
+Number of bands                : 36
+Number of spins                : 1
+Number of k-points             : 81
+Number of irreducible k-points : 12
+Number of q-points             : 81
+Number of irreducible q-points : 12
+
+    q: [0.0000 0.0000 0.0000]
+    q: [0.1111 0.0000 0.0000]
+    q: [0.2222 -0.1111 0.0000]
+    q: [0.2222 0.0000 0.0000]
+    q: [0.3333 -0.1111 0.0000]
+    q: [0.3333 0.0000 0.0000]
+    q: [0.3333 0.3333 0.0000]
+    q: [0.4444 -0.2222 0.0000]
+    q: [0.4444 -0.1111 0.0000]
+    q: [0.4444 0.0000 0.0000]
+    q: [0.4444 0.3333 0.0000]
+    q: [0.4444 0.4444 0.0000]
+
+Response PW cutoff             : 20.0 eV
+Screening bands included       : 22
+Valence bands                  : range(24, 26)
+Conduction bands               : range(26, 28)
+Tamm-Dancoff approximation     : True
+Number of pair orbitals        : 324
+
+Truncation of Coulomb kernel   : 2D
+Coulomb integration scheme     : reciprocal
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Parallelization - Total number of CPUs   : 1
+  Screened potential
+    K-point/band decomposition           : 1
+  Hamiltonian
+    Pair orbital decomposition           : 1
+Diagonalizing spin-orbit Hamiltonian
+Calculating screened potential
+  Finished 3 q-points in 0:00:13 - Estimated 0:00:39 left
+  Finished 6 q-points in 0:00:30 - Estimated 0:00:30 left
+  Finished 9 q-points in 0:00:43 - Estimated 0:00:14 left
+  Finished 12 q-points in 0:00:58 - Estimated 0:00:00 left
+Calculating BSE matrix elements at q_c = [0.0, 0.0, 0.0]
+  Finished 4 pair orbitals in 0:00:05 - Estimated 0:06:11 left
+  Finished 72 pair orbitals in 0:01:15 - Estimated 0:04:22 left
+  Finished 140 pair orbitals in 0:02:30 - Estimated 0:03:17 left
+  Finished 208 pair orbitals in 0:04:17 - Estimated 0:02:23 left
+  Finished 276 pair orbitals in 0:05:37 - Estimated 0:00:59 left
