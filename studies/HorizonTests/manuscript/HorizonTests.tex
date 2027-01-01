@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\input{style}
+\hypersetup{pdftitle={Stability and falsification of recovery horizons}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\mc}{\mathcal C}
+\linespread{1.10}\selectfont
+\begin{document}
+\kicker{RESEARCH ARTICLE \quad / \quad INVERSE PROBLEMS AND CONTROL}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{27}{30}\selectfont\color{ink}Stability and falsification\\of recovery horizons\par}
+{\sffamily\large\color{muted}Sharp error rates, a test of the $5/3$ law and the limits of online decisions\par}
+\vspace{6pt}
+\boxnote{\textbf{Main result.} With uniformly noisy pulse data and arbitrarily steep monotone accretion, horizon radius is recoverable in uniform norm at order $\ep^{1/2}$. Mass has no uniformly consistent estimator. In mean absolute error the sharp rates are $\ep^{2/3}$ and $\ep^{1/3}$ respectively. The distinction comes from the inverse map itself.}
+\sub{Abstract}
+A critical intervention can be organized by its timing and amplitude. In a calibrated radial model, four level curves of this response suffice to identify the transport law. We derive matching deterministic upper and lower error bounds for the radius and mass histories, including the full $L^p$ scale under monotone accretion. The lower bounds hold with a known clock, known gain and the entire response observed. Separately, we give an exact finite-sample distance to a relaxed family of square-root profiles. It avoids estimating fourth amplitude derivatives.
+
+A rigidity theorem excludes an exact nondegenerate radial profile on any connected regular analytic branch of a class of neural readout adaptations. We test 65 channels from five trained digit classifiers and three character predictors. All depart from the profile under joint readout adaptation. A second, scalar experiment gives rigorous exclusions even for the unrounded softmax on the stored arrays. Neither experiment samples the future of human control over AI.
+
+We finish with a sharp classification of recovery for a stipulated scalar uncertainty class. In its ambiguous region, indistinguishable histories require opposite answers. Even perfect knowledge of a dimensionless shape law cannot decide an unrestricted future.
+\sub{Evidence and scope}
+\begin{tabular}{@{}p{.17\linewidth}p{.77\linewidth}@{}}
+\toprule
+\textbf{Sections}&\textbf{What is established}\\\midrule
+01--05 & Conditional inverse theory, proofs and synthetic stress tests.\\
+06--09 & Finite profile separation, analytic obstruction and neural experiments.\\
+10--11 & Causal decisions, certified scalar interventions and interpretation.\\
+12 & Provenance, relevant prior art and replication instructions.\\\bottomrule
+\end{tabular}
+\captext{Companion to RecoveryHorizons v1. All definitions needed below are restated. This is an exploratory research manuscript. No priority, peer review or civilizational forecast is implied.}
+
+\topic{01 \quad / \quad PHYSICAL MODEL}{What the invariant actually measures}
+Use units $G=c=1$. For four-dimensional ingoing Vaidya geometry [1], the metric is
+\[
+ \D \ell^2=-(1-2m/r)\D v^2+2\D v\D r+r^2\D\Omega^2 .
+\]
+The outgoing radial null ray maximizes outward speed among causal curves. Put $\lambda=\D v/\D s>0$, take a nondecreasing positive mass and join continuously to constant mass after $s=S$. Scalar comparison with the final Schwarzschild exterior gives the event horizon
+\[
+ R'=\lambda(1/2-m/R),\qquad R(S)=2m(S). \tag{1}
+\]
+This is an escape boundary. A spacetime singularity is a separate question about incomplete causal geodesics. No divergence of intelligence is postulated here.
+
+\sub{A specific pulse convention}
+Use the area coordinate $x=(L^2-r^2)/2$ with fixed large $L$. On radial rays $x'=P(s,x)=\lambda(m-\sqrt{L^2-2x}/2)$. Write $H=(L^2-R^2)/2$. A formal pulse subtracts $\gamma(s)z$ from $x$ at time $s$. Let $Y(s,z)$ be the initial threshold for reaching the separator immediately after the pulse, observed through one time-independent increasing function $h$. For the flow of $P$ this gives
+\[
+ Y=h(\Phi_{0\leftarrow s}(H(s)+\gamma(s)z)),\qquad
+ V=-Y_s/Y_z=\frac{P(s,H+\gamma z)-P(s,H)-\gamma' z}{\gamma}.
+\]
+The second equality follows by differentiating the inverse flow. The readout cancels. With $w=\lambda/R$, $d=\gamma/R^2$ and $g=(\log\gamma)'$, one obtains
+\[
+ V(s,z)=w\frac{z}{1+\sqrt{1-2dz}}-gz,\qquad
+ V_{zz}=\frac{wd}{2}(1-2dz)^{-3/2}. \tag{2}
+\]
+Write $V_j=\p_z^j V$. Differentiation yields the dimensionless condition
+\[
+ J=\frac{V_2 V_4}{V_3^2}=\frac53,\qquad I(V)=3 V_2V_4-5 V_3^2=0. \tag{3}
+\]
+\boxnote{Equation (3) tests the amplitude profile. A single ratio cannot certify the signs, mass monotonicity, terminal data or causal interpretation. Arbitrary nonlinear relabeling of pulse amplitude can destroy the test.}
+\captext{The pulse is a mathematical displacement of a trajectory. Measuring the initial threshold can require a terminal experiment or later information. We do not assume it can be observed in real time.}
+
+\topic{02 \quad / \quad IDENTIFICATION}{Four levels replace amplitude derivatives}
+Fix a band $|z|\le B$ with $0<\theta_0\le 2dB\le\theta_1<1$. Assume $w,d,\lambda,\gamma,R$ lie in compact positive intervals, $g$ is bounded and the gain anchor $\gamma(0)$ is known. Require $Y_z\ge c>0$ and four fixed levels $y_i$ in every slice, whose inverse positions $Z_i(s)$ stay separated from each other and the edges. Differentiating $Y(s,Z_i)=y_i$ gives
+\[
+ Z_i'=V(s,Z_i).
+\]
+Thus observations of four moving levels give the values of the same profile at four distinct, moving amplitudes.
+
+\sub{A strictly monotone contrast}
+Put $x_i=Z_i/B$ in increasing order. Write $r=(x_2-x_1)/(x_4-x_1)$ and $t=(x_3-x_1)/(x_4-x_1)$. For velocities $v_i$ set
+\[
+ a=v_2-(1-r)v_1-rv_4,\qquad b=v_3-(1-t)v_1-tv_4 .
+\]
+Let $u_i=\sqrt{1-\theta x_i}$. Affine terms vanish. Rationalizing the differences of square roots gives the following expression for $b/a$ in (2)
+\[
+ Q(\theta)=\frac{t(1-t)}{r(1-r)}
+ \frac{(u_1+u_2)(u_4+u_2)}{(u_1+u_3)(u_4+u_3)} . \tag{4}
+\]
+For $-1<\theta<1$, $\p_\theta\log(u_i+u_j)=(1-1/(u_i u_j))/(2\theta)$ by differentiation, with the removable limit taken at zero. Consequently
+\[
+ (\log Q)'=\frac{(1/u_1+1/u_4)(x_3-x_2)}
+ {2u_2 u_3(u_2+u_3)}>0 .
+\]
+On the stated compact set the derivative is bounded below, and $|a|$ is bounded below by strict uniform convexity in (2). Recover $\theta$ by (4), $d=\theta/(2B)$, $w$ from $a$ and $g$ from the difference of the two endpoint velocities. This is a smooth inverse with uniformly bounded derivatives near the admissible data. Slight excursions of $b/a$ can be clipped to the admissible interval.
+\[
+ \gamma=\gamma(0)e^{\int_0^s g},\quad R=\sqrt{\gamma/d},\quad
+ \lambda=wR,\quad m=R(1/2-R'/\lambda). \tag{5}
+\]
+\captext{Without a scale anchor the simultaneous rescaling $(R,\lambda,m,\gamma)\mapsto(qR,q\lambda,qm,q^2\gamma)$ preserves the observations after adjusting the common readout. Constants can deteriorate for nearly linear profiles or coalescing levels.}
+
+\topic{03 \quad / \quad SHARP STABILITY}{The full error scale for monotone mass}
+Consider all models of Sections 01--02 on a fixed interval and common tube, with bounds as there, smooth positive monotone $m$ bounded above, and bounded $C^2$ norms of $\lambda,g$. There is no common bound on $m'$. Smoothness at the final join is only one-sided. Assume the bounds have slack for the constructions below. For $A=R,m$ and $1\le p\le\infty$ define deterministic minimax error
+\[
+ E_p(A,\ep)=\inf_{\widehat A}\sup_{M,\,\norm{e}_\infty\le\ep}
+       \norm{\widehat A(Y_M+e)-A_M}_{L^p(0,S)} .
+\]
+\claim{Theorem 1}With $1/\infty=0$ and $\ep$ small, constants independent of noise give
+\[
+ \boxed{\begin{aligned}
+ E_p(R,\ep)&\asymp\ep^{\min\{2/3,(1+1/p)/2\}},\\
+ E_p(m,\ep)&\asymp\ep^{\min\{1/3,1/(2p)\}} .
+ \end{aligned}} \tag{6}
+\]
+\par\includegraphics[width=\linewidth]{exponents.pdf}
+\captext{Figure 1. Sharp exponent versus reciprocal loss index. The steep-front construction controls the rust segments. Distributed perturbations control the green segments. An exponent of zero means error bounded away from zero.}
+\sub{Proof of the upper bound}
+Take two feasible models within $\ep$ of the same observation. For each level the difference $f=Z_i-\widetilde Z_i$ obeys $\norm f_\infty\le2\ep/c$. Equation (1) gives bounded $R'$ and $\int|R''|\le C$ since $\int m'\le C$. From $Z_i'=V(s,Z_i)$ and (2) we obtain
+\[
+ \norm{f''}_\infty+\int_0^S |f'''|\,\D s\le C .
+\]
+We prove the needed one-dimensional interpolation bounds directly. A forward or backward difference of step $\sqrt\ep$ gives $\norm{f'}_\infty\le C\sqrt\ep$. On a component $(a,b)$ where $f''$ has fixed strict sign, let $M=\sup|f''|$ there. Integration against the tent with slopes $1,-1$ gives $\int_a^b\min(s-a,b-s)|f''|\dd s\le4\norm f_\infty$. Splitting off both ends at width $\sqrt{\ep/M}$ yields $\int_a^b|f''|\dd s\le C\sqrt{M\ep}$.
+
+\topic{03 \quad / \quad PROOF CONTINUED}{Why the two transitions are sharp}
+Multiply the component bound by $\sqrt M$ and sum. The sum of the maxima is bounded by the variation of $f''$ plus twice its supremum, including endpoint components. Thus $\norm{f''}_{3/2}\le C\ep^{1/3}$. Integration by parts, including the endpoint term, gives
+\[
+ \norm{f'}_3^3\le 2\norm f_\infty\norm{f'}_\infty^2+
+ 2\norm f_\infty\norm{f'}_3\norm{f''}_{3/2},
+ \qquad \norm{f'}_3\le C\ep^{2/3}.
+\]
+Interpolate with the suprema for larger $p$ and use finite interval inclusion for smaller $p$. Equations (4)--(5) are smooth functions of $Z,Z'$ and $\int g$ for $R,\lambda$. One total derivative adds only $Z''$, uniformly bounded, for $m$. The integral operator is bounded on every $L^p$ here. The derived bounds transfer to both histories. Returning any feasible history establishes the minimax upper bounds, without an efficient selection claim.
+
+\sub{Two lower bounds within the physical family}
+Fix $\lambda=1$, constant gain and identical linear initial readouts in the normalized coordinate. Take a small common tube. There $V$ is a smooth function of $(R,z)$ and the label flows and their inverses are uniformly Lipschitz. Two responses at distance at most $2\ep$ can be hidden by their midpoint.
+
+\claim{Distributed perturbations}Choose $R_0=r_*-a(S-s)^2$ for small $a>0$ and $r_*>0$. Then $m_0=R_0(1/2-R_0')$ is positive with $m_0'>0$. Fill a fixed interior interval with disjoint width-$h$ cells and add $c_0h^2\psi((s-s_j)/h)$ to $R_0$ in each, where $\psi$ is a nonzero smooth bump on $(0,1)$ of zero integral. Small fixed $c_0$ preserves $m'\ge0$ and the terminal condition. Radius separation is of order $h^2$ and mass separation of order $h$ for every $p$, by the term $-R_0\delta R'$.
+ 
+Along any unperturbed characteristic the first-order forcing is $V_R(R_0,Z)\delta R$, with uniformly Lipschitz coefficient. Its integral is $O(h^4)$ per complete cell by cancellation, $O(h^3)$ for a partial cell. The integrated quadratic remainder is $O(h^4)$. The integral equation and Gronwall give $O(h^3)$ response separation uniformly, also for the inverse flows. Taking $h\asymp\ep^{1/3}$ proves both distributed bounds.
+
+\sub{Scaling checks for both constructions}
+We integrated 33 common levels at widths $h=1/4,\ldots,1/64$ in steps of two. The table reports $\log_2[E(1/32)/E(1/64)]$ for maximum separation $E$ in each quantity. Uniformly regular inversion of labels preserves the order of response differences.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Pair of histories & Level position & Radius & Mass\\\midrule
+Distributed bumps & 2.9963 & 2.0000 & 0.9996\\
+Single steep front & 2.0036 & 1.0000 & $-0.0015$\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Diagnostic only. The finite test uses compact $C^7$ bumps and a smooth logistic change in radius slope for the front. The proof uses smooth bumps. An exponent for mass separation near zero here means the maximum difference in mass persists as the response difference tends to zero.}
+
+\topic{04 \quad / \quad LOWER BOUNDS AND REGULARIZATION}{Steep fronts and smooth histories}
+\claim{Concentrated perturbations}Take a baseline mass $m_0=M+A\,b((s-s_*)/h)$, with $b$ a fixed smooth nondecreasing unit step and $b'\ge c_1>0$ on an interior subinterval of its transition. Keep $M>0$ and $A>0$ fixed. Solve (1) backwards for $R_0$. Comparison gives $2M\le R_0\le 2(M+A)$, with $R_0'$ bounded and $R_0''=O(1/h)$.
+
+Add $c_0 h\,\psi((s-s_*)/h)$ to $R_0$ with a nonconstant smooth bump supported strictly where $b'\ge c_1$. Defining the perturbed mass by (5), its derivative changes by at most $C c_0/h$ for $c_0\le1$ by the product rule. Hence a small fixed $c_0$ preserves positivity and monotonicity. Outside the bump the histories coincide. On fixed fractions of it the radius difference is of order $h$, and the term $-R_0 c_0\psi'$ yields a mass difference of order one. Thus their $L^p$ separations are of order $h^{1+1/p}$ and $h^{1/p}$.
+
+Uniform field difference $O(h)$ over length $O(h)$ gives response distance $O(h^2)$ by Gronwall. Taking $h\asymp\sqrt\ep$ and combining both pairs proves (6). The readouts in both constructions agree at the initial slice because the initial radii agree.\fin
+
+\sub{A constructive uniform rate with additional smoothness}
+\claim{Theorem 2}For a positive integer $\beta$, impose bounded $C^\beta$ mass and bounded $C^{\beta+1}$ clock and $g$, retaining the other conditions. Then
+\[
+ E_\infty(R,\ep)\asymp\ep^{(\beta+1)/(\beta+2)},\qquad
+ E_\infty(m,\ep)\asymp\ep^{\beta/(\beta+2)} .
+\]
+Recover level positions to $O(\ep)$ by minimizing the absolute level mismatch up to $\ep$. Each $Z_i$ has bounded $C^{\beta+2}$ norm. A degree-$(\beta+1)$ interpolation stencil of step $h=\ep^{1/(\beta+2)}$, one-sided near endpoints, gives velocity error $O(\ep/h+h^{\beta+1})$. Apply (4)--(5) to obtain radius error $O(h^{\beta+1})$. A degree-$\beta$ stencil for $R'$ gives $O(h^\beta)$ mass error. For the converse, insert just one bump $c_0h^{\beta+1}\psi$ on the smooth baseline of Section 03. It preserves the bounds and gives response error $O(h^{\beta+2})$ by its width. Its height and slope give the claimed separations.\fin
+\captext{These are continuum, bounded-error results. A sampled grid needs additional interpolation control. The rates alone do not provide numerical confidence intervals.}
+
+\sub{When a sign can be more stable than a history}
+If a radius $r$ of interest is measured with error at most $\delta$ and a valid uniform bound for the reconstructed horizon is $b$, the sign of $\widehat r-\widehat R$ is certified when its magnitude exceeds $\delta+b$. This conclusion needs no mass estimate. For a purely historical observer, however, a separate obstacle remains. The threshold data used to reconstruct $R$ already encode the terminal condition. An accurate inverse from such data is not a causal forecast.
+
+\topic{05 \quad / \quad NUMERICAL INVERSION}{Avoid differentiating the observations}
+To test a practical regularizer, integrate transport by parts against tests vanishing at all edges, as in weak identification [2]. This gives a residual linear in the observed surface
+\[
+ \int\!\!\int Y[\phi_s+\p_z(V\phi)]\dd z\dd s=0. \tag{7}
+\]
+We solve (1) backwards by collocation and fit (7) directly. We use $19\times7$ Legendre tests with endpoint factors, $52\times32$ Gauss nodes, degree-six Bernstein log mass with nondecreasing coefficients, degree-ten Chebyshev clock and degree-thirteen anchored log gain. A quadratic penalty with weights proportional to $2\sigma$ and a second fit with frozen residual weighting regularize the solve. The working covariance is approximate after resampling. Full constants are in \texttt{physical.py}. This fit presupposes (2). It cannot validate (3).
+
+\sub{Matched experiment and model misspecification}
+We reuse the v1 $51\times26$ surface of separately integrated rays ($S=3.5$, $B=0.46$), a known initial gain and the identical 32 Gaussian noise arrays at each matched standard deviation. The old estimator used amplitude moments and time differentiation. Each error is the largest relative error on the central 90\% of a 701-point time grid.
+\par\includegraphics[width=\linewidth]{noise.pdf}
+\captext{Figure 2. Mass errors at $\sigma=10^{-6}$ in readout units. Thin lines span all trials, thick marks span quartiles, labels give medians. Top pair uses the same observations. Middle pair shows a post hoc correction. The final row uses 32 fresh simulated histories.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Noise level & Old mass & Joint mass & Joint radius\\\midrule
+$10^{-8}$ & 1.6040\% & 0.0574\% & 0.0069\%\\
+$10^{-6}$ & 157.9726\% & 1.2600\% & 0.2700\%\\
+$10^{-5}$ & no paired run & 4.7621\% & 1.7226\%\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1. Medians. The ratio of the two mass medians at $10^{-6}$ is about 125. The baseline comparison confounds a stronger physical prior, regularization and numerical method. It does not measure any one change in isolation.}
+
+\topic{05 \quad / \quad STRESS TESTS}{The failure that revealed a gain problem}
+Three alternative histories were generated by direct ray integration with a different increasing readout $1.2q+0.3\tanh(2q)$ of initial area displacement $q$. History A has a wavy monotone mass, B has a sharp sigmoid mass and C has a linear mass with a rapid component $0.025\sin(11s)$ in log gain. There are 12 noise seeds per history at $\sigma=10^{-6}$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Median mass error & A & B & C\\\midrule
+Joint fit & 3.203\% & 9.273\% & 76.647\%\\
+After gain correction & 3.290\% & 9.338\% & 1.967\%\\\bottomrule
+\end{tabular}
+\end{center}
+All original fits reported optimizer success. The failure in C survives that diagnostic. Equation (2) and $V(s,0)=0$ give an observable combination
+\[
+ \frac{Y_z(s,0)}{Y_z(0,0)}=\frac{\gamma(s)}{\gamma(0)}
+ \exp\left(-\frac12\int_0^s w(t)\dd t\right).
+\]
+Indeed $\p_s\log Y_z(s,0)=-V_z(s,0)$. After seeing C, we extracted Chebyshev modes 11 through 30 of the log slope ratio from a degree-ten amplitude fit. Exponentiating the high-mode series after subtracting its initial value defines $\eta(0)=1$. Resampling $Y(s,q/\eta(s))$ with a degree-18 fit on a reduced band replaces the gain by $\gamma/\eta$. This works when rapid changes are mostly from the gain. It can remove clock variation or inject slope noise. A and B became slightly worse.
+
+\sub{An additional panel after fixing the correction}
+For seeds 500 through 531 we independently drew one monotone history and one noise array per seed. Each history combines a linear and a sigmoid mass, a cosine clock and two gain frequencies, including a frequency drawn from $[7,13]$. The readout changes to $q+0.28\arctan(1.55q)$. The precise joint distribution is in \texttt{holdout.py}. All 32 optimizations completed. Median and worst errors were 2.602\% and 5.387\% for mass, 0.402\% and 1.067\% for radius.
+
+\boxnote{These are synthetic, conditional inversion tests. The fixed-dimensional estimator is biased and has no proved minimax guarantee. The lower bounds concern all estimators. The constructive smooth-class proof uses a separate method.}
+\captext{Exploratory development used the original surface and the three stress histories. The additional panel was created after fitting choices were set. It is neither an external replication nor a registered trial.}
+
+\topic{06 \quad / \quad FINITE PROFILE TEST}{Distance to every allowed square root}
+At one time, sample velocities $v_i$ at $n\ge4$ ordered nodes $x_i=z_i/B\in[-1,1]$ including both endpoints. The following relaxed family allows arbitrary sign, intercept and linear slope, either orientation and a quadratic limit. It contains (2). Define
+\[
+ H_\theta(x)=\frac{x^2}{(1+\sqrt{1-\theta x})^2},\qquad
+ D(v)=\min_{|\theta|\le1}\ \min_{\alpha,\rho,\kappa}
+ \max_i|v_i-\alpha-\rho x_i-\kappa H_\theta(x_i)|.
+\]
+For $\theta\ne0$ the span is that of $1,x,\sqrt{1-\theta x}$. Indeed $\theta^2 H_\theta=2-\theta x-2\sqrt{1-\theta x}$. At zero it is the quadratic span. Nonlinear solutions of (3) on a regular interval lie in this family after restriction and scaling, by the argument in Section 07.
+
+\claim{Theorem 3}For every ordered quadruple $q$ form $a,b,r,t,Q$ as in (4). Define
+\[
+ F_q(\theta)=\frac{b-Q(\theta)a}{2[t+(1-r)Q(\theta)]},\qquad
+ D(v)=\min_{|\theta|\le1}\max_q |F_q(\theta)|. \tag{8}
+\]
+After multiplication by $\operatorname{sign}[-at-b(1-r)]$ (take $+1$ at zero), every $F_q$ is nondecreasing. The optimal value can be bracketed using two quadruples and an upper bound at just one trial parameter.
+
+\sub{Proof}
+At fixed $\theta$, sup-norm distance to the three-column space equals the maximum pairing with an annihilator of $\ell^1$ norm at most one by finite linear programming duality. A nonzero optimum can be chosen at a vertex with support at most four. Otherwise the three moments and the signed norm give four linear constraints on more than four coordinates, allowing a small two-sided perturbation. No three distinct nodes are dependent because $H_\theta$ is strictly convex.
+
+On four nodes the annihilator is proportional to the contrast $b-Qa$. Strict convexity implies $(1-t)/(1-r)<Q<t/r$ by comparing the two interior chord deficits to their endpoint chords. Thus the coefficients $Q(1-r)-(1-t),-Q,1,t-Qr$ alternate in sign and their absolute sum is $2[t+(1-r)Q]$. This proves (8), including the zero-distance case. Equation (4) extends continuously to the endpoints and the quadratic limit. Differentiation of $F_q$ with respect to $Q$ gives sign $-at-b(1-r)$.
+
+\topic{06 \quad / \quad COMPUTATIONAL CERTIFICATES}{How much error can conceal a mismatch?}
+Let $G_q$ denote the oriented contrast. Put $U=\max_q G_q$ and $L=\max_q(-G_q)$. Then $U$ is nondecreasing and $L$ is nonincreasing. At any trial $\theta_*$ the optimum lies between $\max(0,\min(U,L))$ and $\max(U,L)$ evaluated there. To the left the active decreasing witness is a lower bound, and to the right the increasing witness is. Bisection of $U-L$ closes the bracket. If no crossing exists, take the corresponding endpoint, where the inward witness alone suffices.\fin
+
+Distance to any fixed set is 1-Lipschitz in its underlying norm. Thus a bound $\norm{\delta v}_\infty\le e<D(v)$ excludes the family even after accounting for measurement error. A zero distance at finitely many nodes cannot establish agreement between them. When $Y(0,z)=z$ is known and $|Y_{ss}|\le M$, the velocity estimate $(z-\widehat Y(h,z))/h$ has error at most $\ep/h+Mh/2$ for bounded response noise $\ep$. At the minimizing step this becomes $\sqrt{2M\ep}$. That bound needs a defensible $M$.
+
+\par\includegraphics[width=\linewidth]{profile.pdf}
+\captext{Figure 3. Every mark is a channel, with small vertical offsets and median ticks. Upper three rows use joint adaptation, the last uses a single bias. Horizontal scale is absolute velocity error on a log axis. Changing amplitude range changes resolution.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Joint adaptation & $B=4$ & $B=1$ & $B=0.25$\\\midrule
+Minimum $D$ & $4.3832\,10^{-3}$ & $2.2485\,10^{-6}$ & $1.7876\,10^{-8}$\\
+Median $D$ & $2.1500\,10^{-2}$ & $1.7424\,10^{-4}$ & $8.4979\,10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{For $B=4$, recorded decimals were treated as rationals. Integer square roots enclose radicals at precision $10^{-34}$. The final bounds require no trust in the floating-point search. An independent fixed-parameter linear program agreed within $3.2\,10^{-16}$ across 195 windows. In 51 synthetic positive controls $D$ stayed below the injected bound plus $2\,10^{-12}$. These checks do not enclose an ODE solution.}
+
+\topic{07 \quad / \quad ANALYTIC OBSTRUCTION}{A bounded adaptation law cannot fit exactly}
+Consider a finite-dimensional autonomous analytic flow $\Phi_s$ with vector field $F$, a base state $W$, a direction $e$ and an analytic terminal statistic $G$. Write the threshold branch $x=Y(s,z)$ through $Y(0,z)=z$ implicitly as
+\[
+ G\{\Phi_{T-s}[\Phi_s(W+xe)-ze]\}=G(\Phi_T(W)).
+ \tag{9}
+\]
+Assume the base orbit exists through $T$, $L=\nabla(G\circ\Phi_T)(W)$ has $L\cdot e>0$, and the branch is connected and analytic with nonzero implicit derivative and $Y_z\ne0$. Require $F$ analytic near every $W+ze$ for real $z$, with each fixed-order spatial derivative including order zero bounded along the line. Only local initial flow times at these points are needed.
+
+\claim{Theorem 4}If $I(V)=0$ on any open subset of this branch, where $V=-Y_s/Y_z$, then $V$ vanishes throughout the branch. Consequently a nondegenerate profile (2) is impossible there.
+
+\sub{Proof}
+First, a bounded real-analytic function $u$ on $\R$ satisfying $3u''u''''-5(u''')^2=0$ is constant. On any component where $u''\ne0$, direct differentiation makes $|u''|^{-2/3}$ affine. No finite endpoint can have $u''\to0$ since that would require an affine function to diverge. Analyticity also forbids a pole. On the whole real line a positive affine function is constant. A nonzero constant second derivative contradicts boundedness. An affine bounded $u$ is constant as well.
+
+Analytic continuation carries the identity to $s=0$. Every Taylor coefficient in $s$ of $Y-z$ there is a bounded analytic function of real $z$, with all fixed-order $z$ derivatives bounded. Indeed the outer map $(s,B)\mapsto G(\Phi_{T-s}(B))$ is differentiated only at $(0,W)$ after exact pulse cancellation. Derivatives of the inner flow at time zero are polynomials in jets of $F$ at $W+ze$. Successive implicit differentiation divides only by the constant $L\cdot e$. This induction applies for every real $z$ separately. No common positive time radius is required.
+
+Since $Y_z(0,z)=1$, the same statement holds for coefficients of $V$. If its first nonzero coefficient is $v_j(z)$, the coefficient of $s^{2j}$ in $I(V)$ is $I(v_j)$. This vanishes locally and hence on $\R$. The preceding lemma makes $v_j$ constant, and $V(s,0)=0$ forces zero. Thus all coefficients vanish and analyticity finishes the proof.\fin
+\captext{The result concerns exact equality on an open set. It permits arbitrarily good approximations, a matching ratio at an isolated point, nonanalytic rules and disconnected threshold branches.}
+
+\boxnote{For a scalar drift there is an even shorter check. If the unperturbed state at time $s$ is $a_s$, flow order makes the threshold satisfy $\Phi_s(Y)=a_s+z$. Hence $V(s,z)=F(a_s+z)-F(a_s)$ for every $s$ in the chart. A bounded analytic nonconstant scalar drift fails the exact shape identity on every open amplitude interval.}
+
+\topic{08 \quad / \quad TRAINED SYSTEMS}{A test on two neural model families}
+\claim{Digit models}We used the 1,797-image optical digits subset [3], divided pixels by 16, and made five stratified 70/30 splits with seeds 11, 23, 37, 53 and 71. Each tanh network had 64 hidden units and a ten-class softmax. All five L-BFGS fits reached the 800-iteration cap. Their accuracies on 540 test images ranged from 97.59\% to 99.07\%. We make no convergence claim.
+
+\claim{Character models}Three causal, last-position, single-head attention networks (seeds 11, 23 and 37) used 16 input characters, width 32, a 64-unit tanh readout and 17,250 parameters. They trained for 2,200 Adam steps of batch size 96 on 19 Python standard library files (984,926 bytes including separators). Evaluation sampled 4,096 positions from six disjoint files (91,028 bytes). Accuracy was 48.75--49.83\%. Mean negative log likelihood was 1.962--1.975 nats versus 3.102 for a smoothed unigram. The corpus, code domain and small models limit external validity.
+
+\sub{Protocol A. Joint readout adaptation}
+Freeze hidden features and append a constant coordinate. On the first 128 evaluation examples adapt the entire last matrix by gradient flow
+\[
+ F(W)=X^\top(P_{\rm label}-\operatorname{softmax}(XW))/128 .
+\]
+Use the mean probability of output $k$ on the next 128 positions for $G$, $T=0.2$ in flow time and the corresponding bias coordinate for $e$. We tested all ten digits and five characters (space, e, newline, underscore, a). Channels within each model share data and parameters. The measured object is a local level set of (9). Global reversibility is not assumed.
+
+Differentiating (9) at $s=0,x=z$ gives an independent route to the profile
+\[
+ V(0,z)=\frac{L\cdot[F(W+ze)-F(W)]}{L\cdot e}
+       =-\frac{1}{128}\sum_i a_i[\sigma(b_i+z)-\sigma(b_i)] . \tag{10}
+\]
+Here $\sigma$ is the logistic function, $b_i$ is the target logit minus the log sum of exponentials of all other logits, and $a_i$ is the target entry of $XL$ minus the conditional softmax average of the other entries, divided by $L\cdot e$. This follows by conditioning on whether the class is $k$. Compute $L$ by the adjoint equation $L'=-DF^\top L$ integrated backwards from $\nabla G(\Phi_T(W))$. A finite frozen feature matrix gives bounded analytic $F$ and bounded derivatives along the bias line, as required in Theorem 4.
+
+\topic{09 \quad / \quad EVIDENCE}{Numerical and exact exclusions}
+\claim{Joint fit}All numerical $L\cdot e$ exceeded $8.84\,10^{-4}$. All $V_1(0,0)$ were negative. For $p_i=\sigma(b_i)$ and $v_i=p_i(1-p_i)$, the first four logistic derivatives are $v_i$ times $1$, $1-2p_i$, $1-6v_i$, $(1-2p_i)(1-12v_i)$. Equation (10) gives the derivatives without finite differencing. Use
+\[
+ \Delta=\frac{|3V_2V_4-5V_3^2|}{3|V_2V_4|+5V_3^2}
+\]
+when the denominator is nonzero. This is a normalized defect, not a probability.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+System & Channels & Min $\Delta$ & Median $D$ at $B=4$ & $V_2,V_3>0$\\\midrule
+Digits & 50 & 0.05698 & 0.01857 & 2\\
+Code & 15 & 0.20763 & 0.05505 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The smallest $D/\max_i|v_i^{\rm obs}|$ across all profiles was 0.557\%, the median 3.321\%, where $v_i^{\rm obs}$ denotes sampled velocity. DOP853 tolerances of $10^{-10}$ and $2\,10^{-12}$ changed sampled velocities by at most $5.33\,10^{-15}$. A separate terminal root solve on four channels and nine amplitudes used $[3z-4Y(h,z)+Y(2h,z)]/(2h)$ with $h=0.0005$. Its largest disagreement with (10) was below $6\,10^{-7}$. These are numerical safeguards.
+
+\sub{Protocol B. Exact scalar test on stored model predictions}
+Freeze all parameters except the target bias. Define the controller by rounding each stored target probability to the nearest multiple of $2^{-24}$. For those exact $p_i$ and binary indicators $y_i$ the drift is
+\[
+ F(b)=\frac1{128}\sum_i[y_i-P_i(b)],\qquad
+ P_i(b)=\frac{p_i e^b}{1-p_i+p_i e^b}.
+\]
+Scalar flow order gives $V(0,z)=F(z)-F(0)$ exactly. For each of 65 channels the rational derivatives satisfy $V_3\ne0$ and $I\ne0$. The smallest $\Delta$ is 0.06381. At $B=4$, exponential interval bounds and (8) give $D>0.00036051$ for every channel. Since $|\p P_i(z)/\p p_i|\le e^4<55$, varying every probability within its rounding cell costs at most $28/2^{24}$ in sup norm. Even this leaves $D>0.00035884$.
+\captext{The grid calculation is the first step. The next page extends it to unrounded predictions on the saved arrays. Neither calculation verifies training or any larger deployed model.}
+
+\topic{09 \quad / \quad VERIFIED ARITHMETIC}{The exclusion survives removal of rounding}
+One can certify the true mathematical softmax of the saved binary64 features and weights as well. Treat those arrays as exact dyadic inputs. The resulting statement is about the saved readout system, without any rounding grid imposed on its output probabilities. The training process and upstream feature evaluation are not verified.
+
+\sub{Step 1. Bound each probability from the stored arrays}
+Set $S_0=2^{40}$. For each feature and weight let $\widehat x=\lfloor S_0 x\rfloor$ and $\widehat w=\lfloor S_0 w\rfloor$, using the exact numerator and denominator. Each summand in a scaled logit $S_0^2 xw$ differs from $\widehat x\widehat w$ by at most $|\widehat x|+|\widehat w|+1$. Sum with arbitrary-precision integers, and subtract one common upper bound on each row's largest logit.
+
+Every resulting exponential argument lies in $[-256,0]$ as checked by the code. Divide by 256, use the alternating Taylor series through degree 20 with remainder bounded by $1/21!$, then square eight times. All Horner operations and squares round outwards at scale $2^{96}$. Dividing each exponential lower bound by the upper sum, and conversely, gives rigorous softmax intervals for 8,320 target probabilities counting channels and cases. Every interval lies within $\eta=2^{-24}$ of the corresponding grid value. The largest certified displacement was below $3.05\,10^{-8}$.
+
+\sub{Step 2. Propagate the uncertainty to the cleared identity}
+For $v=p(1-p)$ the bias derivatives of orders two, three and four at zero are $v(1-2p),v(1-6v),v(1-2p)(1-12v)$. Their derivatives in $p$ are respectively
+\[
+ 1-6v,\qquad (1-2p)(1-12v),\qquad 1-30v+120v^2 .
+\]
+Their absolute values are bounded by $1,2,1$ on the probability interval. Set $a=|V_2|,b=|V_3|,c=|V_4|$ for the quantized version. Averaging the perturbations and multiplying the resulting intervals gives
+\[
+ |\delta I|\le E=3(a+c+\eta)\eta +5(2b+2\eta)2\eta.
+\]
+\boxnote{All 65 channels satisfy $b>2\eta$ and $|I|>72E$ using exact rational comparisons. Thus the ratio is defined and unequal to $5/3$ for the actual unrounded softmax on the stored arrays. The nine-point profile remains at distance greater than $0.00035717$ by subtracting $56\eta$ from the grid-based bound.}
+\captext{The ratio $|I|/E$ is a worst-case arithmetic separation factor. It measures neither statistical significance nor predictive confidence. See \texttt{enclose.py} and \texttt{enclosed.csv}.}
+
+\topic{10 \quad / \quad CAUSAL DECISIONS}{Which judgments need the future?}
+Call a state recoverable if some admissible intervention reaches a specified target by a specified deadline. For an unrestricted long-run question take eventual finite-time reachability. An event horizon in this use means a boundary of that set for a fixed continuation. A singularity in growth, increasing productivity and the end of guaranteed recovery are logically different events.
+
+\claim{Indistinguishability}If two continuations of the same observed history have opposite labels, a forced binary causal decision errs on at least one continuation. A randomized rule outputting one label with probability $p$ has errors $p$ and $1-p$, hence worst error at least $1/2$. A fair coin attains this minimax value for a binary decision without further information. This is a decision bound, not a probability assigned to either future.
+
+For example, let $x'=x-c(t)u$, $0\le u\le1$, $x(0)=1$ and target zero. With $c=1$ until time $L$ both worlds have identical dynamics. Afterwards let $c=1\pm a\,b(t-L)$ for $0<a<1$ and a smooth step $b$ vanishing for negative arguments and eventually equal to one. Maximal effort minimizes $x$ and gives $e^{-t}x(t)=1-\int_0^t e^{-s}c(s)\dd s$. The plus world hits zero in finite time, the minus world never does. $L$ is arbitrary.
+
+Even the exact shape law (3) cannot bypass this argument. In (1) keep mass $M$ forever in one spacetime and add a smooth positive influx strictly after the observation time in another. The second horizon is strictly above $2M$ at the observation time by backward comparison, since a ray at $2M$ will fall inside the new horizon. An event with radius strictly between the two has opposite escape labels. Both geometries give $J=5/3$. Their present local metrics agree. Their future-defined threshold surfaces need not agree.
+
+\sub{A sharp positive result under declared restrictions}
+Suppose a scalar state is minimized by a known maximal action and its resulting drift $f(q)$, $q=(t,x)$, is $K$-Lipschitz in a weighted Euclidean metric $\rho$. The only information is a nonempty consistent collection of finitely many intervals $\ell_i\le f(q_i)\le u_i$. Other actions have pointwise no smaller drift. Stop trajectories upon reaching zero. Define
+\[
+ f_-(q)=\max_i[\ell_i-K\rho(q,q_i)],\qquad
+ f_+(q)=\min_i[u_i+K\rho(q,q_i)].
+\]
+Every admissible drift lies between these two. Both envelopes are Lipschitz and attain all the interval constraints by consistency. Any additional physical restrictions must be checked separately.
+
+\sub{A physical bound with an explicit future budget}
+For example, suppose the known mass remains $M$ for a further interval of length $L$ in advanced time, then increases by at most $A$ and settles. Throughout the known interval $2M\le R\le 2(M+A)$. Since $(R-2M)'=(R-2M)/(2R)$ there,
+\[
+ 0\le R(0)-2M\le 2A\exp[-L/(4(M+A))].
+\]
+A radius above this outer band is outside every allowed horizon. The bound requires a justified budget and quiescent interval, even though no particular future trajectory is specified.
+
+\topic{11 \quad / \quad DECISIONS ON MODEL DATA}{Two extremal times suffice}
+\claim{Theorem 5}Let $\tau_-$ and $\tau_+$ be the hitting times of zero, possibly infinite, under $f_-$ and $f_+$ from the observed state. For finite deadline $T$, recovery is guaranteed if $\tau_+\le T$, impossible throughout the class if $T<\tau_-$, and ambiguous if $\tau_-\le T<\tau_+$.
+
+Indeed scalar comparison orders the trajectories up to hitting. Maximal action is common to the class and both extremes are admissible, which proves both directions. For eventual finite recovery, the corresponding three tests are $\tau_+<\infty$, $\tau_-=\infty$, and $\tau_-<\infty=\tau_+$.\fin
+
+\sub{A separate bounded-disturbance experiment}
+Use the same stored scalar predictors from Protocol B, start at $b=1$ and require $b\le0$. Allow $\dot b=F(b)+\xi(t)-u(t)$ with $0\le u\le0.1$ and any measurable $|\xi|\le0.015$. The constants and time units are laboratory choices. The two extrema here follow from the same comparison proof, with constant disturbances of opposite sign. Under maximal action put
+\[
+ A_\xi(b)=0.1-\xi+\tfrac1{128}\sum_i(P_i(b)-y_i),\qquad
+ \tau_\xi=\int_0^1\frac{\D b}{A_\xi(b)} .
+\]
+Use this integral if $A_\xi(0)>0$. Otherwise $\tau_\xi=\infty$ by monotonicity and uniqueness at a blocking equilibrium or the outward sign at zero. For $b\in[0,1]$ enclose the exponential by its degree-18 Taylor sum and a remainder at most $2/19!$. The monotone reciprocal admits certified left and right sums on 1,024 cells using outward integer rounding. No time interval straddled a tested deadline.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Deadline & All recover & Both outcomes possible & None recover\\\midrule
+6 & 0 & 2 & 63\\
+8 & 5 & 13 & 47\\
+10 & 13 & 52 & 0\\
+12 & 54 & 11 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 2. Exhaustive counts across 65 channels. Ambiguity has explicit witnesses of both signs even after numerical uncertainty is removed. Changing the deadline alone changes the classification. No rows estimate a population frequency.}
+\boxnote{For humanity, there is no specified common recovery target, action set, observable sufficient state, deadline or verified set of future dynamics here. Neither global label follows. A loss of a worst-case guarantee alone does not prove actual irreversibility.}
+
+\topic{12 \quad / \quad POSITION AND REPLICATION}{What can be checked independently}
+\sub{Relation to existing work}
+Global versus local gravitational horizons [1], weak-form system identification [2], one-dimensional interpolation [4], uniform approximation [5] and guaranteed reachability [6] are established topics. The interval envelopes in Section 10 use the classical Lipschitz extension construction. The candidate contributions here are the four-level inverse with matching physical lower bounds, the explicit one-parameter distance certificate and the analytic pulse obstruction. The elementary ingredients have precedents. No exhaustive priority search or external proof review has been completed.
+
+The METR assessment [7] concerns one organization's internal agent controls over a particular period. It does not supply a civilization-wide continuation class or controlled threshold surfaces. Our evidence uses retrainable local systems because this permits direct, calibrated interventions. Applying these results to an operational system would require defining failure and recovery, measuring action delays, checking pulse calibration, and testing on held-out interventions with credible error bounds. The profile theorem would still concern only the stipulated dynamics.
+
+\sub{Reproduction map}
+Run \texttt{bash replay.sh} in the supplied archive with the pinned environment. Frozen features, labels and weights are included. Retraining is optional. The archive records source hashes for the character corpus and contains no raw corpus files. \texttt{jets.csv} and \texttt{margin\_weights.csv} reproduce (10). \texttt{distances.csv} contains the two supports and integer brackets. \texttt{scalar.csv} gives exact rational derivatives and defects. \texttt{controller.csv} and \texttt{online.csv} allow separate checking of every decision. The reference mass and radius arrays are used only for scoring. The scale anchor and noise levels are supplied to the estimators.
+
+\sub{Selected sources}
+{\small
+[1] I. Booth and J. Martin (2010). \href{https://doi.org/10.1103/PhysRevD.82.124046}{On the proximity of black hole horizons: lessons from Vaidya}. Physical Review D 82, 124046.
+
+[2] D. M. Bortz, D. A. Messenger and V. Dukić (2023). \href{https://doi.org/10.1007/s11538-023-01208-6}{Direct estimation of parameters in ODE models using WENDy}. Bulletin of Mathematical Biology 85, 110.
+
+[3] scikit-learn. \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}{Optical recognition of handwritten digits, load\_digits}. Local version 1.8.0.
+
+[4] L. Nirenberg (1959). \href{https://www.numdam.org/item/ASNSP_1959_3_13_2_115_0/}{On elliptic partial differential equations}. Annali della Scuola Normale Superiore di Pisa 13, 115--162.
+
+[5] Encyclopedia of Mathematics. \href{https://encyclopediaofmath.org/wiki/Best_approximation}{Best approximation}. Uniform approximation in Chebyshev spaces.
+
+[6] M. Ornik (2020). \href{https://doi.org/10.1109/CDC42340.2020.9304326}{Guaranteed reachability for systems with unknown dynamics}. IEEE Conference on Decision and Control.
+
+[7] METR (22 December 2026). \href{https://metr.org/blog/2026-12-22-anthropic-control-assessment/}{Independent assessment of Anthropic's agent control and monitoring systems}. Context only.}
+\end{document}

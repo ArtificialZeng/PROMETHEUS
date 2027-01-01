@@ -14,7 +14,11 @@
 
 ## 公开数据研究
 
-二十三项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+二十四项研究与下方 96 项手稿分别统计。点击研究名查看输入、方法和局限。
+
+### 黑洞与不确定条件下的系统恢复
+
+[AI 事件视界能否被观测？](studies/HorizonTests/README.zh-CN.md) · [中文报告](studies/HorizonTests/manuscript/HorizonTests-ZH.pdf) · [英文证明稿](studies/HorizonTests/manuscript/HorizonTests.pdf) · 在给定标定条件下，四条等值线可用于反演径向逃逸边界。独立的单偏置实验在 8 个已训练模型的 65 个通道上均排除了径向模型的 $5/3$ 等式。
 
 ### 光学计算与谷动力学
 

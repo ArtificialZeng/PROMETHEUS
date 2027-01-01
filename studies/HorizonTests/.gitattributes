@@ -1,0 +1,10 @@
+*.csv -text linguist-generated=true
+*.npz binary linguist-generated=true
+*.pdf binary
+*.py text eol=lf
+*.tex text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+SHA256SUMS text eol=lf

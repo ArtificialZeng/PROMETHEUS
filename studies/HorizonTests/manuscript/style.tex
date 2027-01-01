@@ -1,0 +1,27 @@
+\usepackage[a4paper,top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=14pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,fontspec}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{102F44}\definecolor{teal}{HTML}{00736D}\definecolor{rust}{HTML}{AB4920}\definecolor{mist}{HTML}{E9F4F2}\definecolor{muted}{HTML}{486275}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{ink}\textbf{CAUSAL BOUNDARIES}\hspace{8pt}\color{teal} Mathematical physics and control}
+\fancyhead[R]{\sffamily\small\color{muted}31 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research manuscript \quad / \quad v2.0 \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\raggedbottom\setlength{\emergencystretch}{1.6em}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\topic}[2]{\clearpage\kicker{#1}\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\claim}[1]{\textcolor{ink}{\bfseries #1.}\ }
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\captext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\D}{\mathrm d}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\partial}
+\renewcommand{\arraystretch}{1.18}
