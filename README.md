@@ -14,7 +14,11 @@ Scientific statements and manuscript titles retain their source language. Naviga
 
 ## Public data studies
 
-These twenty-three studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+These twenty-four studies are separate from the 96-entry manuscript catalog. Open a study for data, methods and limits.
+
+### Black holes and recovery under uncertainty
+
+[Stability and falsification of recovery horizons](studies/HorizonTests/README.md) · [Paper](studies/HorizonTests/manuscript/HorizonTests.pdf) · [中文报告](studies/HorizonTests/manuscript/HorizonTests-ZH.pdf) · Four levels of a noisy pulse response can identify a radial escape law under calibration assumptions. A separate test on eight trained neural models excludes its $5/3$ identity in all 65 single-bias channels.
 
 ### Optical computing and valley dynamics
 

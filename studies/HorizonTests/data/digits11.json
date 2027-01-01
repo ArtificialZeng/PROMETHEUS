@@ -1,0 +1,22 @@
+{
+  "seed": 11,
+  "sklearn": "1.8.0",
+  "train": 1257,
+  "steps": 800,
+  "dataset": "UCI Optical Recognition subset, locally resplit",
+  "acc": 0.9777777777777777,
+  "nll": 0.06751183704091161,
+  "N": 540,
+  "targets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}
